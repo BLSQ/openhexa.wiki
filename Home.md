@@ -1,4 +1,4 @@
-Welcome to the openhexa wiki!
+Welcome to the OpenHexa wiki!
 
 # What is OpenHexa?
 
