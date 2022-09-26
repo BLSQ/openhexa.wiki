@@ -1,0 +1,2 @@
+# OpenHexa user manual
+
