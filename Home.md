@@ -12,6 +12,10 @@ The major features of OpenHexa are:
 1. A **notebooks** environment, consisting in a customized Jupyterhub setup
 1. A **pipelines** environment, allowing users to automate and run advanced data workflows
 
-# User manual
+# Using OpenHexa
 
-The [user manual](manual) is a work in progress.
+You can find more information on how to use OpenHexa in the [user manual](User-manual). This manual doesn't cover yet all the aspects of the platform, so in the meantime, feel free to reach out in the [Discussions section](https://github.com/BLSQ/openhexa/discussions).
+
+# Installing and deploying OpenHexa
+
+You can find more information on how to install OpenHexa in the [installation instructions](Installation-instructions). The installation document is not 100% complete yet - don't hesitate to reach out using the [Discussions section](https://github.com/BLSQ/openhexa/discussions) if you need assistance.
