@@ -1,0 +1,1 @@
+# OpenHexa installation instructions
