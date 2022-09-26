@@ -11,3 +11,7 @@ The major features of OpenHexa are:
 1. A **data catalog**, where users can explore and search for data
 1. A **notebooks** environment, consisting in a customized Jupyterhub setup
 1. A **pipelines** environment, allowing users to automate and run advanced data workflows
+
+# User manual
+
+The [user manual](manual) is a work in progress.
