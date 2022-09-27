@@ -44,3 +44,20 @@ First, go to `DHIS2 connector > DHIS2 API Credentials` in the admin panel and cl
 
 After saving the credentials, go to `DHIS2 connector > DHIS2 Instances` and click on `Add DHIS2 instance`.
 
+<img width="600" alt="Screenshot 2022-09-27 at 14 21 06" src="https://user-images.githubusercontent.com/690667/192525063-257b2fc7-69c0-4bdb-8fe0-494939fd6fa7.png">
+
+You just need to select the API credentials created above, provide the API URL and a name for the instance. Save the form and you are done : you have added your first datasources in OpenHexa.
+
+You may want to add other data sources at this point, for example an AWS S3 bucket - the process is almost the same as for a DHIS2 instance, except for the credentials part.
+
+## Using the catalog
+
+TBC
+
+## Using notebooks
+
+TBC
+
+## Using data pipelines
+
+TBC
