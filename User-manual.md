@@ -7,7 +7,6 @@ Once you or someone in your organization has gone through the [installation proc
 1. Create a team
 1. Invite a few users
 1. Add your first data sources
-1. Create permissions for your datasources
 
 Let's go through the process.
 
@@ -32,3 +31,16 @@ Now that your team is created, you can invite users. Simply go to the `User mana
 <img width="600" alt="Screenshot 2022-09-27 at 13 04 44" src="https://user-images.githubusercontent.com/690667/192509365-90d37c52-426c-4f36-91be-bbc40799ea9e.png">
 
 At this step, unless you really need to chose the password yourself, you should skip the password form: when you submit the user creation form, the system will send an invitation email to the user containing a link that will allow her to chose her own password.
+
+### Adding a first datasource
+
+Now that we have a team and a few users, let's add a datasource. We'll use the DHIS2 connector as an example, the process is almost identical for other datasources. We'll use the official [DHIS2 demo instance](https://play.dhis2.org/).
+
+The process is as follows:
+
+First, go to `DHIS2 connector > DHIS2 API Credentials` in the admin panel and click on `Add DHIS2 API Credentials`.
+
+<img width="600" alt="Screenshot 2022-09-27 at 14 16 00" src="https://user-images.githubusercontent.com/690667/192524122-d15c2754-f0e2-4a47-892c-97aefd40866d.png">
+
+After saving the credentials, go to `DHIS2 connector > DHIS2 Instances` and click on `Add DHIS2 instance`.
+
