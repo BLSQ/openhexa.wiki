@@ -53,4 +53,4 @@ The recommended way to deploy the OpenHexa notebooks component is to use the Hel
 
 #### Pipelines deployment
 
-The recommended way to deploy the OpenHexa pipeline component is to use the Helm Chart provided by [Airflow](https://airflow.apache.org/docs/helm-chart/stable/index.html.
+The recommended way to deploy the OpenHexa pipeline component is to use the Helm Chart provided by [Airflow](https://airflow.apache.org/docs/helm-chart/stable/index.html).
