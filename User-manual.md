@@ -60,9 +60,8 @@ Simply go to the main OpenHexa interface (i.e leave the admin panel if you are s
 
 From then, you can see the list of connected datasources, and explore them in a drill-down fashion.
 
-<img width="400" alt="Screenshot 2022-09-28 at 10 50 02" src="https://user-images.githubusercontent.com/690667/192734494-88edad37-669e-467f-9e75-737031286f3f.png">
-
-<img width="400" alt="Screenshot 2022-09-28 at 10 50 16" src="https://user-images.githubusercontent.com/690667/192734511-a37287fc-8a3f-47a3-93bb-c8fb94d24d6c.png">
+<img height="300" alt="Screenshot 2022-09-28 at 10 50 02" src="https://user-images.githubusercontent.com/690667/192734494-88edad37-669e-467f-9e75-737031286f3f.png">
+<img height="300" alt="Screenshot 2022-09-28 at 10 50 16" src="https://user-images.githubusercontent.com/690667/192734511-a37287fc-8a3f-47a3-93bb-c8fb94d24d6c.png">
 
 ### Searching for data
 
@@ -73,13 +72,19 @@ To use the OpenHexa search engine, simply click on search in the main menu or pr
 
 The advanced search feature will allow you to filter your search result by content type and/or by data source.
 
-<img width="400" alt="Screenshot 2022-09-28 at 10 52 50" src="https://user-images.githubusercontent.com/690667/192736910-edaf0d1b-5e8c-426f-b608-f8559c7d7b28.png">
-<img width="400" alt="Screenshot 2022-09-28 at 10 59 53" src="https://user-images.githubusercontent.com/690667/192736931-d236d98c-4199-4213-9c82-574191465358.png">
-
+<img height="300" alt="Screenshot 2022-09-28 at 10 52 50" src="https://user-images.githubusercontent.com/690667/192736910-edaf0d1b-5e8c-426f-b608-f8559c7d7b28.png">
+<img height="300" alt="Screenshot 2022-09-28 at 10 59 53" src="https://user-images.githubusercontent.com/690667/192736931-d236d98c-4199-4213-9c82-574191465358.png">
 
 ## Using notebooks
 
-TBC
+The notebooks environment is a customized [Jupyter](https://jupyter.org/) environment.
+
+For most of the features, you can refer to the [official Jupyterlab documentation](https://jupyterlab.readthedocs.io/en/stable/).
+
+OpenHexa brings a few useful additions to the standard Jupyter features:
+
+- Provisioning of environment variables for the credentials of your datasources
+- 
 
 ## Using data pipelines
 
