@@ -52,7 +52,30 @@ You may want to add other data sources at this point, for example an AWS S3 buck
 
 ## Using the catalog
 
-TBC
+The **data catalog** can be used to explore and search for data across your datasources.
+
+### Exploring data
+
+Simply go to the main OpenHexa interface (i.e leave the admin panel if you are still there) and go to `Catalog`.
+
+From then, you can see the list of connected datasources, and explore them in a drill-down fashion.
+
+<img width="400" alt="Screenshot 2022-09-28 at 10 50 02" src="https://user-images.githubusercontent.com/690667/192734494-88edad37-669e-467f-9e75-737031286f3f.png">
+
+<img width="400" alt="Screenshot 2022-09-28 at 10 50 16" src="https://user-images.githubusercontent.com/690667/192734511-a37287fc-8a3f-47a3-93bb-c8fb94d24d6c.png">
+
+### Searching for data
+
+To use the OpenHexa search engine, simply click on search in the main menu or press `CMD-K`, which will open the *quick search* modal. From there, you can either:
+
+- Enter a search term and browse the results within the search modal
+- Switch to advanced search
+
+The advanced search feature will allow you to filter your search result by content type and/or by data source.
+
+<img width="400" alt="Screenshot 2022-09-28 at 10 52 50" src="https://user-images.githubusercontent.com/690667/192736910-edaf0d1b-5e8c-426f-b608-f8559c7d7b28.png">
+<img width="400" alt="Screenshot 2022-09-28 at 10 59 53" src="https://user-images.githubusercontent.com/690667/192736931-d236d98c-4199-4213-9c82-574191465358.png">
+
 
 ## Using notebooks
 
