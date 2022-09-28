@@ -87,6 +87,25 @@ OpenHexa brings a few useful additions to the standard Jupyter features:
 - Provisioning of environment variables for the credentials of your datasources
 - Pre-installation of a series of interesting Python & R libraries
 
+Additionally, the datasource pages in the data catalog usually provide code samples illustrating how you can use the datasource in a notebook.
+
+<img width="1326" alt="Screenshot 2022-09-28 at 12 00 24" src="https://user-images.githubusercontent.com/690667/192750757-06d597b0-d87b-477b-8053-41699a9be25c.png">
+
 ## Using data pipelines
 
-TBC
+🚧 *This section is still a work in progress*
+
+OpenHexa uses [Apache Airflow](https://airflow.apache.org/) to run data pipelines behind the scenes.
+
+Before being able to use a data pipeline, you need :
+
+- To provision an Airflow instance and to connect a Git repository for DAGs (see [installation instructions](Installation-instructions))
+- To configure a DAG Template and one or more DAGs using the admin panel in the `Airflow Connector` section
+- To configure the datasources that the pipeline can access (in `Airflow Connector > Dag authorized datasources`)
+
+One your DAG has been configured properly, you can view the corresponding pipeline in the main OpenHexa interface and run it with the desired configuration.
+
+<img width="600" alt="Screenshot 2022-09-28 at 12 10 48" src="https://user-images.githubusercontent.com/690667/192753050-9a305bd3-6fe7-49d8-9ecb-d52ea8d0670f.png">
+
+<img width="600" alt="Screenshot 2022-09-28 at 12 10 57" src="https://user-images.githubusercontent.com/690667/192753093-84f1b090-6860-42c8-ad21-28778436efda.png">
+
