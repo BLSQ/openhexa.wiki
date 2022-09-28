@@ -83,8 +83,9 @@ For most of the features, you can refer to the [official Jupyterlab documentatio
 
 OpenHexa brings a few useful additions to the standard Jupyter features:
 
+- Mounting of S3 / GCS buckets in your Jupyter server filesystem for easier data access
 - Provisioning of environment variables for the credentials of your datasources
-- 
+- Pre-installation of a series of interesting Python & R libraries
 
 ## Using data pipelines
 
