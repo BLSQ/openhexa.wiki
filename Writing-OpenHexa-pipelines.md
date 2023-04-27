@@ -119,17 +119,68 @@ if __name__ == "__main__":
     simple_etl()
 ```
 
-Nevertheless, this pipeline illustrates the basic building blocks of an OpenHexa pipeline.
+This example is quite basic, but it illustrates how you can coordinate the different steps of your data pipeline.
 
-First, the `simple_etl` function, decorated by the `@pipeline()` decorator, is the pipeline declaration itself. This function has a single purpose: orchestrating the tasks that are part of the pipeline.
+Each task is evaluated as soon as the pipeline is decorated by the `@pipeline`decorator, but the actual task will only be executed when the pipeline is run (in our case, the `simple_etl()` call at the bottom of the file.
 
-Then, the pipeline has two tasks, which are functions decorated by the `simple_etl.task` decorator. The purpose of pipeline tasks is to perform the actual data processing that your pipeline requires.
+The return values of each task is stored in a variable at runtime, and can be passed to the next task as a parameter: this is how the task execution dependencies are determined.
+
+Let's modify our pipeline to illustrate this further. Adapt your pipeline file as follows:
+
+```python
+from time import sleep
+
+from openhexa.sdk import current_run, pipeline
+
+
+@pipeline("simple-etl", name="Simple ETL")
+def simple_etl():
+    count = task_1()
+    count_2 = task_2(count)
+    count_3 = task_3(count)
+    task_4(count_2, count_3)
+
+
+@simple_etl.task
+def task_1():
+    current_run.log_info("In task 1...")
+
+    return 42
+
+
+@simple_etl.task
+def task_2(count):
+    current_run.log_info(f"In task 2... count is {count}")
+
+    return count * 2
+
+
+@simple_etl.task
+def task_3(count):
+    current_run.log_info(f"In task 3... count is {count}")
+    sleep(4)
+
+    return count * 3
+
+
+@simple_etl.task
+def task_4(count_2, count_3):
+    current_run.log_info(f"In task 4... total is {count_2 + count_3}")
+
+
+if __name__ == "__main__":
+    simple_etl()
+```
+
+Here is what happens when you run this modified pipeline:
+
+1. `task_1` does not depend on any other task (it does not take the return value of another task as argument), and will be executed immediately
+1. `task_2` and `task_3` both depend on the return value of `task_1` - as soon as `task_1` is completed, `task_2` and `task_3` will be run **in parallel**
+1. `task_4` depends on the return values of `task_2` and `task_3`, and will thus wait for both tasks to complete before running (the `sleep(4)` call in the example above is meant to simulate a blocking operation, such as an API request)
 
 You are free to organize your pipeline in tasks as you see fit, as long as you remember a few simple rules:
-
+- The pipeline function (the one decorated by `@pipeline` is used to created the Directed Acyclic Graph (DAG) of the pipeline
+- The tasks (decorated by `@simple_etl.task` are the actual units of work, this is where the data processing should happen
+- Don't perform data processing in the pipeline function - it should only be used to orchestrate tasks
 - Tasks can return values, as long as those values [can be pickled](https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled)
-- A task can take the return value of another task as an argument (the pipelines engine will detect that as a dependency in the graph), but it should be provided as a single argument, not as a list or in a dictionary (in our example `count`, returned by `task_1` is a valid argument for `task_2`, but `{"count": count}`or `[count]` would not work
-
-⚠️ **The pipeline function shouldn't do any data processing: it should only call tasks**. The reason behind this rule is that the pipeline runner will use this function to determine the *dependency graph* of your data pipeline, and will run the tasks depending on this graph. Attempting to process data in the main pipeline function will most likely have unexpected results.
-
-In short: `@pipeline` should only be used to orchestrate tasks, where the actual data processing occur.
+- As illustrated above, a task can take the return value of another task as an argument, as long as it is provided as an individual argument, not in a list or in a dictionary (in our example `count`, returned by `task_1` is a valid argument for `task_2`, but `{"count": count}`or `[count]` would not work)
