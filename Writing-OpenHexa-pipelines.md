@@ -121,9 +121,9 @@ if __name__ == "__main__":
 
 This example is quite basic, but it illustrates how you can coordinate the different steps of your data pipeline.
 
-Each task is evaluated as soon as the pipeline is decorated by the `@pipeline`decorator, but the actual task will only be executed when the pipeline is run (in our case, the `simple_etl()` call at the bottom of the file.
+Each task is evaluated as soon as the pipeline is decorated by the `@pipeline`decorator, but the actual task will only be executed when the pipeline is run (in our example, through the `simple_etl()` call at the bottom of the file).
 
-The return values of each task is stored in a variable at runtime, and can be passed to the next task as a parameter: this is how the task execution dependencies are determined.
+The return values of each task is stored in a variable at runtime, and can be passed to the next task as a parameter: this is how the task execution dependencies are determined (an OpenHexa pipeline is actually a [Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)).
 
 Let's modify our pipeline to illustrate this further. Adapt your pipeline file as follows:
 
@@ -178,9 +178,9 @@ Here is what happens when you run this modified pipeline:
 1. `task_2` and `task_3` both depend on the return value of `task_1` - as soon as `task_1` is completed, `task_2` and `task_3` will be run **in parallel**
 1. `task_4` depends on the return values of `task_2` and `task_3`, and will thus wait for both tasks to complete before running (the `sleep(4)` call in the example above is meant to simulate a blocking operation, such as an API request)
 
-You are free to organize your pipeline in tasks as you see fit, as long as you remember a few simple rules:
-- The pipeline function (the one decorated by `@pipeline` is used to created the Directed Acyclic Graph (DAG) of the pipeline
-- The tasks (decorated by `@simple_etl.task` are the actual units of work, this is where the data processing should happen
-- Don't perform data processing in the pipeline function - it should only be used to orchestrate tasks
+You are free to organize your pipeline and tasks as you see fit, as long as you remember a few key points:
+- The pipeline function (the one decorated by `@pipeline`) is used to created the Execution graph of the pipeline
+- The tasks (decorated by `@simple_etl.task`) are the actual units of work, this is where the data processing should happen
+- You shouldn't perform data processing in the pipeline function - it should only be used to orchestrate tasks
 - Tasks can return values, as long as those values [can be pickled](https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled)
 - As illustrated above, a task can take the return value of another task as an argument, as long as it is provided as an individual argument, not in a list or in a dictionary (in our example `count`, returned by `task_1` is a valid argument for `task_2`, but `{"count": count}`or `[count]` would not work)
