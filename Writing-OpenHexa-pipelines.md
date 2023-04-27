@@ -66,3 +66,7 @@ As it is the first time, the CLI will ask you to confirm the creation operation.
 output the link to the pipeline screen in the OpenHexa interface.
 
 You can now open the link and run the pipeline using the OpenHexa web interface.
+
+# Anatomy of an OpenHexa pipeline
+
+TBC
