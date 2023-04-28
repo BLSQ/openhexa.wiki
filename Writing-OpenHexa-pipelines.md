@@ -225,8 +225,14 @@ from openhexa.sdk import current_run, pipeline, parameter
 
 @pipeline("simple-etl", name="Simple ETL")
 @parameter("user_ids", name="User IDs", type=int, multiple=True)
-@parameter("activity_name", name="Activity name", type=str, required=False)
-@parameter("anonymize", name="Anonymize data", type=bool, default=True)
+@parameter(
+    "activity_name",
+    name="Activity name",
+    choices=["Activity 1", "Activity 2", "Activity 3"],
+    type=str,
+    required=False
+)
+@parameter("anonymize", name="Anonymize data", help="Hash the user first and last names", type=bool, default=True)
 def simple_etl(user_ids, activity_name, anonymize):
     people_data = extract_people_data(user_ids)
     activity_data = extract_activity_data(activity_name)
