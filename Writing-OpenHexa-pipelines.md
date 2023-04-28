@@ -68,6 +68,8 @@ As it is the first time, the CLI will ask you to confirm the creation operation.
 output the link to the pipeline screen in the OpenHexa interface.
 
 You can now open the link and run the pipeline using the OpenHexa web interface.
+ 
+<img width="622" alt="Screenshot 2023-04-28 at 16 29 14" src="https://user-images.githubusercontent.com/690667/235177254-e70b0f97-b0b0-4fb0-b412-5045cf5f8bb2.png">
 
 # Anatomy of an OpenHexa pipeline
 
@@ -325,3 +327,5 @@ python pipeline.py -f sample_config.json
 ```
 
 Great! Let's push this pipeline to the cloud so that we can run it with the web interface.
+
+<img width="618" alt="Screenshot 2023-04-28 at 16 35 15" src="https://user-images.githubusercontent.com/690667/235177316-4208df73-ec63-46ad-9cc3-1cef9d19e5c3.png">
