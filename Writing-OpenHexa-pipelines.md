@@ -224,9 +224,9 @@ from openhexa.sdk import current_run, pipeline, parameter
 
 
 @pipeline("simple-etl", name="Simple ETL")
-@parameter("user_ids", type=int, multiple=True)
-@parameter("activity_name", type=str, required=False)
-@parameter("anonymize", type=bool, default=True)
+@parameter("user_ids", name="User IDs", type=int, multiple=True)
+@parameter("activity_name", name="Activity name", type=str, required=False)
+@parameter("anonymize", name="Anonymize data", type=bool, default=True)
 def simple_etl(user_ids, activity_name, anonymize):
     people_data = extract_people_data(user_ids)
     activity_data = extract_activity_data(activity_name)
@@ -289,3 +289,33 @@ def load(transformed_data):
 if __name__ == "__main__":
     simple_etl()
 ```
+
+As you can see, adding parameter to your pipeline is as simple as decorating your pipeline function with the `@parameter` decorator.
+
+This decorator requires a `code` as its first argument: this will be used as the argument passed to the pipeline function.
+
+The `@parameter` decorator also requires the `type` keyword argument, which should be a basic Python scalar type (`int`, `float`, `str` or `bool`).
+
+The following keyword arguments are optional:
+- `name`: A human-readable name to be used for the form label in the web interface
+- `help`: An additional help text to be displayed in the form
+- `choices`: A list of valid values accepted for the parameter
+- `default`: an optional default value
+- `required`: whether the parameter is required, `True` by default
+- `multiple` whether the arguments should accept a list of values rather than a single value, `False` by default
+
+Now that our pipeline accepts parameter, let's run it with a valid configuration. The pipeline runner expects the configuration to be provided as a valid JSON string using the `-c` argument:
+
+```shell
+python pipeline.py -c '{"user_ids": [1, 2, 3], "activity_name": "Activity 2"}'
+python pipeline.py -c '{"user_ids": [2], "anonymize": false}'
+```
+
+Typing the JSON config manually everytime can be tedious, so the runner also accepts a `-f` argument that allows you to specify the path to a JSON config file:
+
+```shell
+echo '{"user_ids": [1, 2, 3], "activity_name": "Activity 2"}' > sample_config.json
+python pipeline.py -f sample_config.json
+```
+
+Great! Let's push this pipeline to the cloud so that we can run it with the web interface.
