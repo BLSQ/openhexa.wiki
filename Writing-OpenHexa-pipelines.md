@@ -56,6 +56,8 @@ openhexa workspaces add <workspace>
 
 You will be prompted for an authentication token, you can find it in the popup as well.
 
+Note: in case you have already configured one or more OpenHexa workspaces before, you can view the configured workspaces using the `openhexa workspaces list` command, and you can switch to another workspace using the `openhexa workspaces activate <workspace>` command.
+
 After adding the workspace using the CLI, you can now push your pipeline:
 
 ```shell
