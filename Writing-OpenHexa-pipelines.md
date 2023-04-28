@@ -208,3 +208,84 @@ You are free to organize your pipeline and tasks as you see fit, as long as you 
 - You shouldn't perform data processing in the pipeline function - it should only be used to orchestrate tasks
 - Tasks can return values, as long as those values [can be pickled](https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled)
 - As illustrated above, a task can take the return value of another task as an argument, as long as it is provided as an individual argument, not in a list or in a dictionary (in our example `count`, returned by `task_1` is a valid argument for `task_2`, but `{"count": count}`or `[count]` would not work)
+
+## Adding parameters
+
+OpenHexa pipelines can also take parameters. This is especially useful for pipelines that are run manually, using the web interface: users will be able to provide parameters for their pipeline run thanks to an easy-to-use form interface.
+
+Let's modify our pipeline so that it accepts a couple of parameters:
+
+```python
+import hashlib
+from time import sleep
+import pandas as pd
+
+from openhexa.sdk import current_run, pipeline, parameter
+
+
+@pipeline("simple-etl", name="Simple ETL")
+@parameter("user_ids", type=int, multiple=True)
+@parameter("activity_name", type=str, required=False)
+@parameter("anonymize", type=bool, default=True)
+def simple_etl(user_ids, activity_name, anonymize):
+    people_data = extract_people_data(user_ids)
+    activity_data = extract_activity_data(activity_name)
+    transformed_data = transform(people_data, activity_data, anonymize)
+    load(transformed_data)
+
+
+@simple_etl.task
+def extract_people_data(user_ids):
+    current_run.log_info("Extracting people data...")
+    sleep(2)  # Let's pretend we are querying an external system
+
+    return filter(
+        lambda p: p["id"] in user_ids,
+        [{"id": 1, "first_name": "Mary", "last_name": "Johnson"},
+         {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
+         {"id": 3, "first_name": "Taylor", "last_name": "Smith"}],
+    )
+
+
+@simple_etl.task
+def extract_activity_data(activity_name):
+    current_run.log_info(f"Extracting activity data...")
+    sleep(4)  # Let's pretend we are querying an external system
+
+    activities = [{"id": 1, "person": 1, "activity": "Activity 1"},
+                  {"id": 1, "person": 1, "activity": "Activity 1"},
+                  {"id": 1, "person": 1, "activity": "Activity 2"},
+                  {"id": 1, "person": 1, "activity": "Activity 3"},
+                  {"id": 1, "person": 2, "activity": "Activity 2"},
+                  {"id": 2, "person": 2, "activity": "Activity 3"},
+                  {"id": 2, "person": 3, "activity": "Activity 1"},
+                  {"id": 2, "person": 3, "activity": "Activity 2"}]
+    if activity_name is not None:
+        return filter(lambda a: a["activity"] == activity_name, activities)
+
+    return activities
+
+
+@simple_etl.task
+def transform(people_data, activity_data, anonymize):
+    current_run.log_info(f"Transforming data...")
+    people_df = pd.DataFrame(people_data, columns=["id", "first_name", "last_name"]).set_index("id")
+    activity_df = pd.DataFrame(activity_data, columns=["id", "person", "activity"]).set_index("id")
+    combined_df = activity_df.join(people_df, on="person", how="inner")
+
+    combined_df["user"] = combined_df["first_name"] + " " + combined_df["last_name"]
+    if anonymize:
+        combined_df["user"] = combined_df["user"].apply(lambda u: hashlib.sha256(u.encode("utf-8")).hexdigest())
+    combined_df = combined_df.drop(columns=["first_name", "last_name"])
+
+    return combined_df
+
+
+@simple_etl.task
+def load(transformed_data):
+    current_run.log_info(f"Loading data ({len(transformed_data)} records)")
+
+
+if __name__ == "__main__":
+    simple_etl()
+```
