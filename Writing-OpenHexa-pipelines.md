@@ -225,6 +225,18 @@ To illustrate this, let's adapt our pipeline so that it:
 - write the transformed data to the workspace filesystem
 - informs the OpenHexa backend that the transformed data is part of the pipeline output
 
+When running the pipeline online, within a workspace, your pipeline will use the actual workspace filesystem.
+
+But during development, we will simulate the workspace filesystem by creating a `activities.json` file in the `workspace` directory created next to your `pipeline.py` file when you ran `openhexa pipelines init` earlier.
+
+You can use the following command to create the `activities.json` file:
+
+```shell
+echo '{"activities":[{"id":1,"person":1,"activity":"Activity1"},{"id":1,"person":1,"activity":"Activity1"},{"id":1,"person":1,"activity":"Activity2"},{"id":1,"person":1,"activity":"Activity3"},{"id":1,"person":2,"activity":"Activity2"},{"id":2,"person":2,"activity":"Activity3"},{"id":2,"person":3,"activity":"Activity1"},{"id":2,"person":3,"activity":"Activity2"}]}' > workspace/activities.json
+```
+
+Then, adapt the code in `pipeline.py` as follows: 
+
 ```python
 import json
 from time import sleep
