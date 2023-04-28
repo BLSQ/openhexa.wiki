@@ -203,7 +203,7 @@ Here is what happens when you run this pipeline:
 1. The `load` task will be run as soon as the `transform` task has completed
 
 You are free to organize your pipeline and tasks as you see fit, as long as you remember a few key points:
-- The pipeline function (the one decorated by `@pipeline`) is used to created the Execution graph of the pipeline
+- The pipeline function (the one decorated by `@pipeline`) is used to created the execution graph of the pipeline
 - The tasks (decorated by `@simple_etl.task`) are the actual units of work, this is where the data processing should happen
 - You shouldn't perform data processing in the pipeline function - it should only be used to orchestrate tasks
 - Tasks can return values, as long as those values [can be pickled](https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled)
