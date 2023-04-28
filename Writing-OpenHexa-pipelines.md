@@ -133,10 +133,10 @@ The return values of each task is stored in a variable at runtime, and can be pa
 
 Let's modify our pipeline to illustrate this further. While we're at it, we'll turn this pipeline into something that actually looks like a proper ETL pipeline.
 
-First, let's install pandas library in our virtual environment:
+First, let's install a couple of additional libraries in our virtual environment:
 
 ```shell
-pip install pandas
+pip install pandas SQLAlchemy psycopg2
 ```
 
 Then, adapt `pipeline.py` as follows:
@@ -217,9 +217,13 @@ TBC
 
 # Input/Output
 
-## Reading and writing files
+Most data pipelines performs some kind of IO or another. The OpenHexa SDK offers a few utilities that will help you:
 
-Most data pipelines interact with the filesystem in one way or another.
+- Read and write files from/to the workspace filesystem
+- Interact with the workspace databases
+- Connect to external systems
+
+## Reading and writing files
 
 As OpenHexa pipelines are deployed in a workspace, the OpenHexa SDK offers a few utilities that will help you work with workspaces files.
 
@@ -236,7 +240,7 @@ But during development, we will simulate the workspace filesystem by creating a 
 You can use the following command to create the `activities.json` file:
 
 ```shell
-echo '{"activities":[{"id":1,"person":1,"activity":"Activity1"},{"id":1,"person":1,"activity":"Activity1"},{"id":1,"person":1,"activity":"Activity2"},{"id":1,"person":1,"activity":"Activity3"},{"id":1,"person":2,"activity":"Activity2"},{"id":2,"person":2,"activity":"Activity3"},{"id":2,"person":3,"activity":"Activity1"},{"id":2,"person":3,"activity":"Activity2"}]}' > workspace/activities.json
+echo '{"activities":[{"id":1,"person":1,"activity":"Activity 1"},{"id":1,"person":1,"activity":"Activity 1"},{"id":1,"person":1,"activity":"Activity 2"},{"id":1,"person":1,"activity":"Activity 3"},{"id":1,"person":2,"activity":"Activity 2"},{"id":2,"person":2,"activity":"Activity 3"},{"id":2,"person":3,"activity":"Activity 1"},{"id":2,"person":3,"activity":"Activity 2"}]}' > workspace/activities.json
 ```
 
 Then, adapt the code in `pipeline.py` as follows: 
@@ -311,7 +315,92 @@ As you can see, your output is now visible in the pipeline run screen!
 
 ## Using the workspace database
 
-TBC
+Reading from or writing to the workspace database can also be done using the `workspace` helper.
+
+Let's adapt our pipeline to write the transformed data to the workspace database, in addition to storing it as a CSV file.
+
+First, you will need to have an up-and-running Postgres server on your work computer. When you push your pipeline to the Cloud, it will use the actual workspace database, but we need a local database for development (see the [official Postgres documentation](https://www.postgresql.org/download/) for installation instructions).
+
+Then, create a database. If you use `psql`: 
+
+```shell
+CREATE DATABASE simple_etl;
+```
+
+Then, adapt you `workspace.yaml` file with the proper connection parameters in the `database` section.
+
+You can then change your pipeline code:
+
+```python
+import json
+from time import sleep
+import pandas as pd
+
+from openhexa.sdk import current_run, pipeline, workspace
+from sqlalchemy import create_engine
+
+
+@pipeline("simple-etl", name="Simple ETL")
+def simple_etl():
+    people_data = extract_people_data()
+    activity_data = extract_activity_data()
+    transformed_data = transform(people_data, activity_data)
+    load(transformed_data)
+
+
+@simple_etl.task
+def extract_people_data():
+    current_run.log_info("Extracting people data...")
+    sleep(2)  # Let's pretend we are querying an external system
+
+    return pd.DataFrame([{"id": 1, "first_name": "Mary", "last_name": "Johnson"},
+                         {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
+                         {"id": 3, "first_name": "Taylor", "last_name": "Smith"}]).set_index("id")
+
+
+@simple_etl.task
+def extract_activity_data():
+    current_run.log_info(f"Extracting activity data...")
+    with open(f"{workspace.files_path}/activities.json", "r") as activities_file:
+        return pd.DataFrame(json.load(activities_file)["activities"]).set_index("id")
+
+
+@simple_etl.task
+def transform(people_data, activity_data):
+    current_run.log_info(f"Transforming data...")
+    combined_df = activity_data.join(people_data, on="person")
+
+    return combined_df
+
+
+@simple_etl.task
+def load(transformed_data):
+    current_run.log_info(f"Loading data ({len(transformed_data)} records)")
+
+    output_path = f"{workspace.files_path}/transformed.csv"
+    transformed_data.to_csv(output_path)
+    current_run.add_file_output(output_path)
+
+    engine = create_engine(workspace.database_url)
+    transformed_data.to_sql("transformed", if_exists="replace", con=engine)
+    current_run.add_database_output("transformed")
+
+
+if __name__ == "__main__":
+    simple_etl()
+```
+
+Run the pipeline using `python pipeline.py`, and you can then query your local database:
+
+```sql
+SELECT * FROM transformed;
+```
+
+If all goes well, you should see the transformed data in the table content.
+
+Let's use `openhexa pipelines push` once again and run the new pipeline version online. Your run screen should contain an additional output for the `transformed` table that we have just populated.
+
+<img width="1064" alt="Screenshot 2023-04-28 at 17 37 21" src="https://user-images.githubusercontent.com/690667/235191863-b829cea5-3076-4550-b692-066bf32047a1.png">
 
 ## Using connections
 
@@ -329,10 +418,12 @@ Let's modify our pipeline so that it accepts a couple of parameters:
 
 ```python
 import hashlib
+import json
 from time import sleep
 import pandas as pd
 
-from openhexa.sdk import current_run, pipeline, parameter
+from openhexa.sdk import current_run, pipeline, workspace, parameter
+from sqlalchemy import create_engine
 
 
 @pipeline("simple-etl", name="Simple ETL")
@@ -354,42 +445,33 @@ def simple_etl(user_ids, activity_name, anonymize):
 
 @simple_etl.task
 def extract_people_data(user_ids):
-    current_run.log_info("Extracting people data...")
+    current_run.log_info(f"Extracting people data (ids {','.join(str(uid) for uid in user_ids)})...")
     sleep(2)  # Let's pretend we are querying an external system
 
-    return filter(
-        lambda p: p["id"] in user_ids,
-        [{"id": 1, "first_name": "Mary", "last_name": "Johnson"},
-         {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
-         {"id": 3, "first_name": "Taylor", "last_name": "Smith"}],
-    )
+    df = pd.DataFrame([{"id": 1, "first_name": "Mary", "last_name": "Johnson"},
+                       {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
+                       {"id": 3, "first_name": "Taylor", "last_name": "Smith"}])
+    df = df[df["id"].isin(user_ids)]
+
+    return df.set_index("id")
 
 
 @simple_etl.task
 def extract_activity_data(activity_name):
-    current_run.log_info(f"Extracting activity data...")
-    sleep(4)  # Let's pretend we are querying an external system
+    current_run.log_info(f"Extracting activity data ({activity_name if activity_name is not None else 'all'})...")
+    with open(f"{workspace.files_path}/activities.json", "r") as activities_file:
+        df = pd.DataFrame(json.load(activities_file)["activities"])
 
-    activities = [{"id": 1, "person": 1, "activity": "Activity 1"},
-                  {"id": 1, "person": 1, "activity": "Activity 1"},
-                  {"id": 1, "person": 1, "activity": "Activity 2"},
-                  {"id": 1, "person": 1, "activity": "Activity 3"},
-                  {"id": 1, "person": 2, "activity": "Activity 2"},
-                  {"id": 2, "person": 2, "activity": "Activity 3"},
-                  {"id": 2, "person": 3, "activity": "Activity 1"},
-                  {"id": 2, "person": 3, "activity": "Activity 2"}]
     if activity_name is not None:
-        return filter(lambda a: a["activity"] == activity_name, activities)
+        df = df[df["activity"] == activity_name]
 
-    return activities
+    return df.set_index("id")
 
 
 @simple_etl.task
 def transform(people_data, activity_data, anonymize):
-    current_run.log_info(f"Transforming data...")
-    people_df = pd.DataFrame(people_data, columns=["id", "first_name", "last_name"]).set_index("id")
-    activity_df = pd.DataFrame(activity_data, columns=["id", "person", "activity"]).set_index("id")
-    combined_df = activity_df.join(people_df, on="person", how="inner")
+    current_run.log_info(f"Transforming data ({'anonymized' if anonymize else 'not anonymized'})...")
+    combined_df = activity_data.join(people_data, on="person").reset_index()
 
     combined_df["user"] = combined_df["first_name"] + " " + combined_df["last_name"]
     if anonymize:
@@ -402,6 +484,14 @@ def transform(people_data, activity_data, anonymize):
 @simple_etl.task
 def load(transformed_data):
     current_run.log_info(f"Loading data ({len(transformed_data)} records)")
+
+    output_path = f"{workspace.files_path}/transformed.csv"
+    transformed_data.to_csv(output_path)
+    current_run.add_file_output(output_path)
+
+    engine = create_engine(workspace.database_url)
+    transformed_data.to_sql("transformed", if_exists="replace", con=engine)
+    current_run.add_database_output("transformed")
 
 
 if __name__ == "__main__":
