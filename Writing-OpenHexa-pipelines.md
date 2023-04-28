@@ -291,6 +291,20 @@ if __name__ == "__main__":
     simple_etl()
 ```
 
+You can run the pipeline again using `python pipeline.py`. Looking at the logs outputs, you will notice the `Sending output with path...` line in the console. This corresponds to the `current_run.add_file_output(output_path)` call, which has no effect in development mode.
+
+We can, however, look at the output file using `cat workspace/transformed.csv`.
+
+Let's run this pipeline online. We will need to:
+
+- Upload the `activities.json` file in the workspace (`Files > Upload files`)
+- Push the new version of the pipeline with `openhexa pipelines push` 
+- Run the pipeline using the web interface
+
+As you can see, your output is now visible in the pipeline run screen!
+
+<img width="1063" alt="Screenshot 2023-04-28 at 17 19 00" src="https://user-images.githubusercontent.com/690667/235187503-2b795825-5ab7-4fcd-8cd3-96a5abfd0d76.png">
+
 ## Using the workspace database
 
 TBC
