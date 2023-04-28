@@ -127,58 +127,80 @@ Each task is evaluated as soon as the pipeline is decorated by the `@pipeline`de
 
 The return values of each task is stored in a variable at runtime, and can be passed to the next task as a parameter: this is how the task execution dependencies are determined (an OpenHexa pipeline is actually a [Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)).
 
-Let's modify our pipeline to illustrate this further. Adapt your pipeline file as follows:
+Let's modify our pipeline to illustrate this further. While we're at it, we'll turn this pipeline into something that actually looks like a proper ETL pipeline.
+
+First, let's install pandas library in our virtual environment:
+
+```shell
+pip install pandas
+```
+
+Then, adapt `pipeline.py` as follows:
 
 ```python
 from time import sleep
+import pandas as pd
 
 from openhexa.sdk import current_run, pipeline
 
 
 @pipeline("simple-etl", name="Simple ETL")
 def simple_etl():
-    count = task_1()
-    count_2 = task_2(count)
-    count_3 = task_3(count)
-    task_4(count_2, count_3)
+    people_data = extract_people_data()
+    activity_data = extract_activity_data()
+    transformed_data = transform(people_data, activity_data)
+    load(transformed_data)
 
 
 @simple_etl.task
-def task_1():
-    current_run.log_info("In task 1...")
+def extract_people_data():
+    current_run.log_info("Extracting people data...")
+    sleep(2)  # Let's pretend we are querying an external system
 
-    return 42
-
-
-@simple_etl.task
-def task_2(count):
-    current_run.log_info(f"In task 2... count is {count}")
-
-    return count * 2
+    return [{"id": 1, "first_name": "Mary", "last_name": "Johnson"},
+            {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
+            {"id": 3, "first_name": "Taylor", "last_name": "Smith"}]
 
 
 @simple_etl.task
-def task_3(count):
-    current_run.log_info(f"In task 3... count is {count}")
-    sleep(4)
+def extract_activity_data():
+    current_run.log_info(f"Extracting activity data...")
+    sleep(4)  # Let's pretend we are querying an external system
 
-    return count * 3
+    return [{"id": 1, "person": 1, "activity": "Activity 1"},
+            {"id": 1, "person": 1, "activity": "Activity 1"},
+            {"id": 1, "person": 1, "activity": "Activity 2"},
+            {"id": 1, "person": 1, "activity": "Activity 3"},
+            {"id": 1, "person": 2, "activity": "Activity 2"},
+            {"id": 2, "person": 2, "activity": "Activity 3"},
+            {"id": 2, "person": 3, "activity": "Activity 1"},
+            {"id": 2, "person": 3, "activity": "Activity 2"}]
 
 
 @simple_etl.task
-def task_4(count_2, count_3):
-    current_run.log_info(f"In task 4... total is {count_2 + count_3}")
+def transform(people_data, activity_data):
+    current_run.log_info(f"Transforming data...")
+    people_df = pd.DataFrame(people_data).set_index("id")
+    activity_df = pd.DataFrame(activity_data).set_index("id")
+    combined_df = activity_df.join(people_df, on="person")
+
+    return combined_df
+
+
+@simple_etl.task
+def load(transformed_data):
+    current_run.log_info(f"Loading data ({len(transformed_data)} records)")
 
 
 if __name__ == "__main__":
     simple_etl()
 ```
 
-Here is what happens when you run this modified pipeline:
+Here is what happens when you run this pipeline:
 
-1. `task_1` does not depend on any other task (it does not take the return value of another task as argument), and will be executed immediately
-1. `task_2` and `task_3` both depend on the return value of `task_1` - as soon as `task_1` is completed, `task_2` and `task_3` will be run **in parallel**
-1. `task_4` depends on the return values of `task_2` and `task_3`, and will thus wait for both tasks to complete before running (the `sleep(4)` call in the example above is meant to simulate a blocking operation, such as an API request)
+1. The `extract_people_data` and `extract_activity_data` tasks don't depend on any other task (neither task does take the return value of another task as argument), and they will be both executed immediately, **in parallel**
+1. The `transform` task depends on the return values of `extract_people_data` and `extract_activity_data`, and will thus wait for both tasks to complete before running
+1. The `load` task will be run as soon as the `transform` task has completed
 
 You are free to organize your pipeline and tasks as you see fit, as long as you remember a few key points:
 - The pipeline function (the one decorated by `@pipeline`) is used to created the Execution graph of the pipeline
