@@ -211,6 +211,10 @@ You are free to organize your pipeline and tasks as you see fit, as long as you 
 - Tasks can return values, as long as those values [can be pickled](https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled)
 - As illustrated above, a task can take the return value of another task as an argument, as long as it is provided as an individual argument, not in a list or in a dictionary (in our example `count`, returned by `task_1` is a valid argument for `task_2`, but `{"count": count}`or `[count]` would not work)
 
+## Pipeline versions
+
+TBC
+
 # Input/Output
 
 ## Reading and writing files
