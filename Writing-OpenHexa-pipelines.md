@@ -213,7 +213,43 @@ You are free to organize your pipeline and tasks as you see fit, as long as you 
 
 ## Reading and writing files
 
-TBC
+Most data pipelines interact with the filesystem in one way or another.
+
+As OpenHexa pipelines are deployed in a workspace, the OpenHexa SDK offers a few utilities that will help you work with workspaces files.
+
+To illustrate this, let's adapt our pipeline so that it:
+
+- reads the activity list from a file in the workspace
+- write the transformed data to the workspace filesystem
+- informs the OpenHexa backend that the transformed data is part of the pipeline output
+
+```python
+from openhexa.sdk import current_run, pipeline
+
+
+@pipeline("skeletton-pipeline-code", name="Skeleton pipeline name")
+def skeleton_pipeline_name():
+    count = task_1()
+    task_2(count)
+
+
+@skeleton_pipeline_name.task
+def task_1():
+    current_run.log_info("In task 1...")
+
+    return 42
+
+
+@skeleton_pipeline_name.task
+def task_2(count):
+    current_run.log_info(f"In task 2... count is {count}")
+
+
+if __name__ == "__main__":
+    skeleton_pipeline_name()
+```
+
+```python 
 
 ## Using the workspace database
 
