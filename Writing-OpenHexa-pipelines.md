@@ -184,7 +184,7 @@ def extract_activity_data():
 @simple_etl.task
 def transform(people_data, activity_data):
     current_run.log_info(f"Transforming data...")
-    combined_df = activity_data.join(people_data, on="person")
+    combined_df = activity_data.join(people_data, on="person").reset_index()
 
     return combined_df
 
@@ -281,7 +281,7 @@ def extract_activity_data():
 @simple_etl.task
 def transform(people_data, activity_data):
     current_run.log_info(f"Transforming data...")
-    combined_df = activity_data.join(people_data, on="person")
+    combined_df = activity_data.join(people_data, on="person").reset_index()
 
     return combined_df
 
@@ -368,7 +368,7 @@ def extract_activity_data():
 @simple_etl.task
 def transform(people_data, activity_data):
     current_run.log_info(f"Transforming data...")
-    combined_df = activity_data.join(people_data, on="person")
+    combined_df = activity_data.join(people_data, on="person").reset_index()
 
     return combined_df
 
