@@ -249,8 +249,6 @@ if __name__ == "__main__":
     skeleton_pipeline_name()
 ```
 
-```python 
-
 ## Using the workspace database
 
 TBC
