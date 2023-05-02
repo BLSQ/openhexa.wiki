@@ -14,14 +14,14 @@ Here's a super minimal example to get you started. First, create a new directory
 ```shell
 mkdir openhexa-pipelines-tutorial
 cd openhexa-pipelines-tutorial
-virtualenv venv
+python -m venv venv
 source venv/bin/activate
 ```
 
 To write an OpenHexa pipeline, you need to install the [OpenHexa SDK](https://pypi.org/project/openhexa.sdk/):
 
 ```shell
-pip install openhexa.sdk
+pip install --upgrade openhexa.sdk
 ```
 
 Now that the SDK is installed withing your virtual environmentYou can now use the `openhexa` CLI utility to create 
