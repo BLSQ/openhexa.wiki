@@ -14,7 +14,7 @@ The major features of OpenHexa are:
 
 # Using OpenHexa
 
-You can find more information on how to use OpenHexa in the [user manual](User-manual). This manual doesn't cover yet all the aspects of the platform, so in the meantime, feel free to reach out in the [discussions section](https://github.com/BLSQ/openhexa/discussions).
+You can find more information on how to use OpenHexa in the [user manual](https://github.com/BLSQ/openhexa/wiki/Using-OpenHexa#openhexa-user-manual). This manual doesn't cover yet all the aspects of the platform, so in the meantime, feel free to reach out in the [discussions section](https://github.com/BLSQ/openhexa/discussions).
 
 # Installing and deploying OpenHexa
 
