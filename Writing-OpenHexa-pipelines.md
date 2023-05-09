@@ -529,3 +529,34 @@ python pipeline.py -f sample_config.json
 Great! Let's push this pipeline to the cloud so that we can run it with the web interface.
 
 <img width="618" alt="Screenshot 2023-04-28 at 16 35 15" src="https://user-images.githubusercontent.com/690667/235177316-4208df73-ec63-46ad-9cc3-1cef9d19e5c3.png">
+
+# Cheat sheet for the migration
+This file is intended to help the developers to migrate from the POC of the pipelines-v2 to the new supported version of the pipelines.
+
+
+## Commands migration
+
+
+| POC                                         |   Supported Version                                              | Remarks |
+| ------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------- |
+| `auth set_url`                              | `config set_url`                  | Sets the environement on which the API calls are done (default: https://api.openhexa.org) |
+| `auth get_url` | `config` | Displays the active configuration of the CLI |
+| `auth get_username` / `auth set_username` | / | No username is used with the new version. The authentication is made by workspace using a specific token |
+| `auth get_workspace`  | / | An equivalent could be to display the pipelines of the active workspace with `openhexa pipelines` |
+| `auth set_workspace`  | `workspaces add` | Configure the workspace to be used locally to create pipelines |
+| `pipeline create` / `pipelines upload`    | `pipelines push` | The two commands have been merged. By default `pipelines push` uploads the current folder but a path can be given too |
+| `pipeline build` | ❌ | No equivalent |
+| `pipeline run` | ❌ | It's not yet possible to run a pipeline locally in a docker container (but it's coming) |
+| `pipeline vis` | ❌ | Not migrated |
+| `cloud list` | ❌ | `pipelines` / `pipelines list` | List the pipelines of the current workspace |
+| `cloud run` | ❌ | Not yet migrated |
+| `cloud activate` | ❌ | Not migrated |
+| `cloud run` | ❌ | Not yet migrated |
+| ❌ | `workspaces` / `workspaces list` | List all the workspaces configured locally |
+| ❌ | `workspaces activate <slug>` | Set the workspace as the current one to use in queries |
+| ❌ | `workspaces rm <slug>` | Remove the workspace locally |
+| ❌ | `pipelines init` | Create a pipeline folder with the necessary structure (workspace.yaml, pipeline.py, ...) |
+
+## Remarks 
+* You can display the help of every command by adding `--help` to the command.
+* ⚠️ Keep in mind that you have to activate the workspace you want to work on using `workspaces activate <slug>`.
