@@ -410,6 +410,17 @@ The `workspace` helper offers several tools for connecting to external systems s
 - Amazon S3 Bucket
 - Google Cloud Bucket
 
+The following table shows for each connection type the expected fields:
+
+|  Type                                       |   Field(s)                                            
+| ----------------------------------------- | ----------------------------------|
+| DHIS2                           |  `url` <br> `username` <br> `password`      |
+| PostgreSQL                      |  `username` <br> `password`  <br> `host` <br> `port`  <br>`db_name`|
+| Amazon S3 Bucket                |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`|
+| Google Cloud Bucket             |  `bucket_name` <br> `service_account_key` |
+| Custom                          |  Add as many fields as required by the connection. For example, let's say you want to use Azure Blob Storage client library, you'll just have to add `azure_storage_connection_string` as a field.     |
+
+
 Inside the `workspace.yaml` configuration file you can add multiple connections under the `connections` section. 
 A connection entry can be one of the system listed above or any other, but the process for adding a new connection remains the same. All you have to do is: 
 - Under the connections section, add a new entry by specifiyng the connection name (e.g: dhis2-ex)
