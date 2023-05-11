@@ -404,7 +404,110 @@ Let's use `openhexa pipelines push` once again and run the new pipeline version 
 
 ## Using connections
 
-TBC
+The `workspace` helper offers several tools for connecting to external systems such as:
+- DHIS2 Instance
+- PostgreSQL database
+- Amazon S3 Bucket
+- Google Cloud Bucket
+
+Inside the `workspace.yaml` configuration file you can add multiple connections under the `connections` section. 
+A connection entry can be one of the system listed above or any other, but the process for adding a new connection remains the same. All you have to do is: 
+- Under the connections section, add a new entry by specifiyng the connection name (e.g: dhis2-ex)
+- Specify the connection type: `dhis2`, `postgres`, `s3`, `gcs`. Use `custom` if your external system doesn't belong to that list
+- Add the required connection parameters
+
+Example of configuration for an PostgreSQL database server:
+
+```yaml
+connections:
+  postgres-ex:
+      host: HOST
+      username: USERNAME
+      password: PASSWORD
+      dbname: DB_NAME
+      port: PORT
+```
+
+That's it. Now, inside your pipeline code, you can have access to your Postgres server credentials.
+Let's modify the previous example and retrieve data from an external Postgres server then store the result inside the embedded workspace database.
+
+```python
+import pandas as pd
+import psycopg2
+import psycopg2.extras
+
+from openhexa.sdk import current_run, pipeline, workspace
+from psycopg2 import sql
+from sqlalchemy import create_engine
+
+
+@pipeline("simple-etl", name="Simple ETL")
+def simple_etl():
+    people_data = extract_people_data()
+    activity_data = extract_activity_data()
+    transformed_data = transform(people_data, activity_data)
+    load(transformed_data)
+
+
+@simple_etl.task
+def extract_people_data():
+    current_run.log_info("Extracting people data...")
+    return pd.DataFrame(
+        [
+            {"id": 1, "first_name": "Mary", "last_name": "Johnson"},
+            {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
+            {"id": 3, "first_name": "Taylor", "last_name": "Smith"},
+        ]
+    ).set_index("id")
+
+
+@simple_etl.task
+def extract_activity_data():
+    current_run.log_info(f"Extracting activity data...")
+    postgres_connection = workspace.postgresql_connection("postgres-ex")
+    connection = psycopg2.connect(postgres_connection.url)
+    with connection.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cursor:
+        cursor.execute(
+            sql.SQL("SELECT * FROM {table};").format(
+                table=sql.Identifier("user_activities"),
+            ),
+        )
+
+        return pd.DataFrame(cursor.fetchall()).set_index("id")
+ 
+
+
+@simple_etl.task
+def transform(people_data, activity_data):
+    current_run.log_info(f"Transforming data...")
+    combined_df = activity_data.join(people_data, on="person").reset_index()
+
+    return combined_df
+
+
+@simple_etl.task
+def load(transformed_data):
+    current_run.log_info(f"Loading data ({len(transformed_data)} records)")
+
+    output_path = f"{workspace.files_path}/transformed.csv"
+    transformed_data.to_csv(output_path, index=False)
+    current_run.add_file_output(output_path)
+
+    engine = create_engine(workspace.database_url)
+    transformed_data.to_sql("transformed", if_exists="replace", con=engine)
+    current_run.add_database_output("transformed")
+
+
+if __name__ == "__main__":
+    simple_etl()
+
+```
+
+Run the pipeline using `python pipeline.py`, and you can then query your local database:
+
+```sql
+SELECT * FROM transformed;
+```
 
 ## Logging messages
 
