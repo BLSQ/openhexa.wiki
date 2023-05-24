@@ -17,7 +17,7 @@ In OpenHexa, everything happens within a workspace.
 
 If you have received access to several workspaces, you can change the active workspace by using the contextual menu on the top-left of the screen.
 
-https://github.com/BLSQ/openhexa/assets/690667/78f8a7c3-2c9e-404a-aab9-3d752d399137
+https://github.com/BLSQ/openhexa/assets/690667/5d291af1-d783-4791-8eb2-a691ee5730f3
 
 ## Editing the workspace homepage
 
@@ -25,7 +25,7 @@ The workspace can be used to explain the workspace purpose, to document the data
 
 If you have the **editor** role within the workspace, you can change the homepage content simply by clicking on the "Edit" button. You will have to use [Markdown](https://www.markdownguide.org/) for the formatting of the content itself.
 
-https://github.com/BLSQ/openhexa/assets/690667/3ec17713-d1b2-4a7f-a26b-a1d50ae1c5d3
+https://github.com/BLSQ/openhexa/assets/690667/138ec0c8-2009-4fc5-9652-5b5a27d1e5cc
 
 # File management in workspaces
 
