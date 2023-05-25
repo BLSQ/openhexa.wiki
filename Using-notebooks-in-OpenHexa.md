@@ -21,13 +21,51 @@ https://github.com/BLSQ/openhexa/assets/690667/2daf8200-9f03-4eb6-b0e4-6f97eeb97
 
 The `workspace` directory is the shared workspace filesystem, this is where most of your work should take place. The content of this directory corresponds to what you can see in the **Files** tab of the OpenHexa interface (see the [File management in workspaces](https://github.com/BLSQ/openhexa/wiki/User-manual#file-management-in-workspaces) section in the user manual for more information).
 
+The path of this directory is `/home/hexa/workspace`.
+
+https://github.com/BLSQ/openhexa/assets/690667/88fbe7f2-51df-45f0-b240-31d12e104c98
+
 ## The tmp directory
 
 ⚠️ The `tmp` directory is not persistent - all of its content will be deleted when your Jupyter server shuts down.
 
-The `tmp` directory, as it name suggests, is for temporary data. You can use it as an ephemeral file system for caching or debugging purposes, or for temporary downloads. 
+The `tmp` directory, as it name suggests, is for temporary data. You can use it as an ephemeral file system for caching or debugging purposes, or for temporary downloads.
+
+The path of this directory is `/home/hexa/tmp`.
 
 In some rare cases, the shared workspace directory can't be used for some write operations. This can happen when using specific libraries. In those situations, you can use the `tmp` folder for writing, and then copy the required files from the `tmp` directory to the `workspace` directory.
+
+## Code samples
+
+### Python
+
+Here is a basic example showing how to read / write data to the workspace filesystem in Python:
+
+```python
+import pandas as pd
+
+# Read data
+df = pd.read_csv("/home/hexa/workspace/covid_data.csv")
+
+# Write data
+df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
+df.to_csv("/home/hexa/workspace/foobar.csv")
+```
+
+### R
+
+The equivalent R example:
+
+```r
+# Read data
+df <- read.csv("/home/hexa/workspace/covid_data.csv")
+
+# Write data
+x          <- 1:10
+y          <- letters[1:10]
+some_data <- tibble::tibble(x, y)
+write.csv(some_data, "foobar.csv")
+```
 
 # Using the workspace database
 
