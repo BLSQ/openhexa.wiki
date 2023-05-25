@@ -37,8 +37,6 @@ In some rare cases, the shared workspace directory can't be used for some write 
 
 ## Code samples
 
-### Python
-
 Here is a basic example showing how to read / write data to the workspace filesystem in Python:
 
 ```python
@@ -51,8 +49,6 @@ df = pd.read_csv("/home/hexa/workspace/covid_data.csv")
 df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
 df.to_csv("/home/hexa/workspace/foobar.csv")
 ```
-
-### R
 
 The equivalent R example:
 
@@ -82,7 +78,7 @@ Your notebook server is launched with a series of environment variables that you
 
 https://github.com/BLSQ/openhexa/assets/690667/10c3bf2c-5635-4c5f-a127-873174b4dfbb
 
-## Python example
+## Code samples
 
 Here is a minimal Python example (with [SQLAlchemy](https://www.sqlalchemy.org/)) to get you started:
 
@@ -102,8 +98,6 @@ df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
 df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id")
 pd.read_sql("SELECT * FROM a_new_table", con=engine)
 ```
-
-## R Example
 
 A similar example using R and [DBI](https://dbi.r-dbi.org/):
 
