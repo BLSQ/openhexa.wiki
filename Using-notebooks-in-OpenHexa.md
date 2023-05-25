@@ -1,4 +1,10 @@
-Intro
+The notebooks component of OpenHexa is a customized [Jupyter](https://jupyter.org/) deployment.
+
+It works as a standard Jupyter environment, with a few nice additions, such as:
+
+- It comes with a lot of pre-installed libraries
+- The shared workspace filesystem is accessible in the Jupyter file browser
+- The workspace database credentials and the workspaces connections parameters are automatically exposed as environment variables
 
 # Using the filesystem
 
