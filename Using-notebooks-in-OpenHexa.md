@@ -42,6 +42,52 @@ Your notebook server is launched with a series of environment variables that you
 - `WORKSPACE_DATABASE_HOST`
 - `WORKSPACE_DATABASE_URL` (in the `postgresql://username:password@host:port/db_name` format)
 
+https://github.com/BLSQ/openhexa/assets/690667/10c3bf2c-5635-4c5f-a127-873174b4dfbb
+
+## Python example
+
+Here is a minimal Python example to get you started:
+
+```python
+import os
+import pandas as pd
+from sqlalchemy import create_engine
+
+# Create a SQLAlchemy engine
+engine = create_engine(os.environ["WORKSPACE_DATABASE_URL"])
+
+# Read data
+pd.read_sql("SELECT * FROM covid_data", con=engine)
+
+# Write data
+df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
+df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id")
+pd.read_sql("SELECT * FROM a_new_table", con=engine)
+```
+
+## R Example
+
+```r
+# Initial connection
+library(DBI)
+con <- dbConnect(
+    RPostgres::Postgres(),
+    dbname = Sys.getenv("WORKSPACE_DATABASE_DB_NAME"),
+    host = Sys.getenv("WORKSPACE_DATABASE_HOST"),
+    port = Sys.getenv("WORKSPACE_DATABASE_PORT"),
+    user = Sys.getenv("WORKSPACE_DATABASE_USERNAME"),
+    password = Sys.getenv("WORKSPACE_DATABASE_PASSWORD")
+)
+
+# Write data
+x          <- 1:10
+y          <- letters[1:10]
+some_data <- tibble::tibble(x, y)
+dbWriteTable(con, "another_table", some_data, overwrite=TRUE)
+df <- dbReadTable(con, "another_table")
+df
+```
+
 # Using connections
 
 TBC
