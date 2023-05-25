@@ -2,7 +2,22 @@ Intro
 
 # Using the filesystem
 
-TBC
+When launching the notebooks environment, you can see that the Jupyter filesystem displays two directories:
+
+1. The `tmp` directory
+1. The `workspace` directory
+
+You can only write data in these two directories: **it is not possible to create files or directories at the root** of the filesystem.
+
+## The workspace directory
+
+The `workspace` directory is the shared workspace filesystem, this is where most of your work should take place. The content of this directory corresponds to what you can see in the **Files** tab of the OpenHexa interface (see the [File management in workspaces](https://github.com/BLSQ/openhexa/wiki/User-manual#file-management-in-workspaces) section in the user manual for more information).
+
+## The tmp directory
+
+The `tmp` directory, as it name suggests, is for temporary data. You can use it as an ephemeral file system for caching or debugging purposes, or for temporary downloads. 
+
+In some rare cases, the shared workspace directory can't be used for some write operations. This can happen when using specific libraries. In those situations, you can use the `tmp` folder for writing, and then copy the required files from the `tmp` directory to the `workspace` directory.
 
 # Using the workspace database
 
