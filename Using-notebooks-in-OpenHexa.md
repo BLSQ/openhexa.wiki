@@ -46,7 +46,7 @@ https://github.com/BLSQ/openhexa/assets/690667/10c3bf2c-5635-4c5f-a127-873174b4d
 
 ## Python example
 
-Here is a minimal Python example to get you started:
+Here is a minimal Python example (with [SQLAlchemy](https://www.sqlalchemy.org/)) to get you started:
 
 ```python
 import os
@@ -66,6 +66,8 @@ pd.read_sql("SELECT * FROM a_new_table", con=engine)
 ```
 
 ## R Example
+
+A similar example using R and [DBI](https://dbi.r-dbi.org/):
 
 ```r
 # Initial connection
