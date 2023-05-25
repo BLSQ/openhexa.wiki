@@ -25,7 +25,16 @@ In some rare cases, the shared workspace directory can't be used for some write 
 
 # Using the workspace database
 
-TBC
+As the workspace database is a standard [PostgreSQL](https://www.postgresql.org/) database, you can use any library that supports PostgreSQL to use it in a notebook.
+
+Your notebook server is launched with a series of environment variables that you can use to build a connection:
+
+- `WORKSPACE_DATABASE_DB_NAME`
+- `WORKSPACE_DATABASE_USERNAME`
+- `WORKSPACE_DATABASE_PASSWORD`
+- `WORKSPACE_DATABASE_PORT`
+- `WORKSPACE_DATABASE_HOST`
+- `WORKSPACE_DATABASE_URL` (in the `postgresql://username:password@host:port/db_name` format)
 
 # Using connections
 
