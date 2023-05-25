@@ -85,7 +85,6 @@ y          <- letters[1:10]
 some_data <- tibble::tibble(x, y)
 dbWriteTable(con, "another_table", some_data, overwrite=TRUE)
 df <- dbReadTable(con, "another_table")
-df
 ```
 
 # Using connections
