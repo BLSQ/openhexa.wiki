@@ -15,7 +15,7 @@ When launching the notebooks environment, you can see that the Jupyter filesyste
 
 You can only write data in these two directories: **it is not possible to create files or directories at the root** of the filesystem.
 
-https://github.com/BLSQ/openhexa/assets/690667/2daf8200-9f03-4eb6-b0e4-6f97eeb97a79
+https://github.com/BLSQ/openhexa/assets/690667/8f279c1f-c371-490f-a04f-84a97b028859
 
 ## The workspace directory
 
@@ -23,7 +23,7 @@ The `workspace` directory is the shared workspace filesystem, this is where most
 
 The path of this directory is `/home/hexa/workspace`.
 
-https://github.com/BLSQ/openhexa/assets/690667/88fbe7f2-51df-45f0-b240-31d12e104c98
+https://github.com/BLSQ/openhexa/assets/690667/49e53c15-c251-4283-9450-94ae9bdff9b6
 
 ## The tmp directory
 
@@ -76,7 +76,7 @@ Your notebook server is launched with a series of environment variables that you
 - `WORKSPACE_DATABASE_HOST`
 - `WORKSPACE_DATABASE_URL` (in the `postgresql://username:password@host:port/db_name` format)
 
-https://github.com/BLSQ/openhexa/assets/690667/10c3bf2c-5635-4c5f-a127-873174b4dfbb
+https://github.com/BLSQ/openhexa/assets/690667/6bb41ef3-7a04-4d52-8549-ff3548c7a84f
 
 ## Code samples
 
