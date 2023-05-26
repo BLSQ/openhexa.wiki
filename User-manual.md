@@ -29,7 +29,18 @@ https://github.com/BLSQ/openhexa/assets/690667/138ec0c8-2009-4fc5-9652-5b5a27d1e
 
 # File management in workspaces
 
-TBC
+Every workspace comes with a shared filesystem. This filesystem allows you to store and retrieve any kind of file.
+
+Depending on your privileges within the workspace, you will be able to:
+
+- Browse and download files
+- Upload files
+- Create directories
+- Delete files and directories
+
+https://github.com/BLSQ/openhexa/assets/690667/cb3ca43d-e699-4b37-87dc-95ffaa9fe3a3
+
+The workspace filesystem can be used in [OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#using-the-workspace-filesystem) and in [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#reading-and-writing-files).
 
 # Using the workspaces database
 
