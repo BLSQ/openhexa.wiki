@@ -44,7 +44,20 @@ The workspace filesystem can be used in [OpenHexa notebooks](https://github.com/
 
 # Using the workspaces database
 
-TBC
+Every workspace is associated with a dedicated PostgreSQL relational database. This database can be used to store structured (relational) data for your workspace.
+
+Depending on your privileges, you will be able to:
+
+- Browse the database tables
+- View the database connection parameters
+- View the table definitions
+- Preview the data in each table
+
+https://github.com/BLSQ/openhexa/assets/690667/56fe6ea9-f1e8-4f86-84ef-9697a2decfea
+
+The workspace database can be used in [OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#using-the-workspace-database) and in [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#using-the-workspace-database).
+
+You can also use your OpenHexa workspace database as a data source in data visualization / BI tools, such as Tableau or PowerBI: simply copy-paste the connection parameters displayed on the database page into your tool of choice.
 
 # Adding and managing connections
 
