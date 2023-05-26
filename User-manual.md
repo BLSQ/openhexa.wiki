@@ -44,7 +44,7 @@ The workspace filesystem can be used in [OpenHexa notebooks](https://github.com/
 
 # Using the workspaces database
 
-Every workspace is associated with a dedicated PostgreSQL relational database. This database can be used to store structured (relational) data for your workspace.
+Every workspace is associated with a dedicated PostgreSQL relational database. This database can be used to store structured (relational) data for your workspace. It can be easily accessed from external visualization solutions such as Tableau or PowerBI.
 
 Depending on your privileges, you will be able to:
 
