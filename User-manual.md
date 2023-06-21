@@ -50,13 +50,9 @@ Depending on your privileges, you will be able to:
 
 - Browse the database tables
 - View the database connection parameters
-- View the table definitions
-- Preview the data in each table
-
-https://github.com/BLSQ/openhexa/assets/690667/56fe6ea9-f1e8-4f86-84ef-9697a2decfea
+- Preview the data in each table and view basic column information
 
 https://github.com/BLSQ/openhexa/assets/690667/1e4948cd-5657-4db8-aaef-2199090c6072
-
 
 The workspace database can be used in [OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#using-the-workspace-database) and in [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#using-the-workspace-database).
 
@@ -97,13 +93,25 @@ Custom connections can be useful to store credentials for systems for which Open
 
 Like the built-in fields, custom connections have a name, an optional slug and an optional description. Apart from these standard fields, you may add any number of field to your custom connection, and flag them as secret if they are sensitive (passwords, API tokens, ...).
 
-# Using pipelines
-
-TBC
-
 # Using notebooks
 
-TBC
+The OpenHexa notebooks component is built on top of the [Jupyter](https://jupyter.org/) stack.
+
+Please refer to the [wiki entry dedicated to OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa) for more information.
+
+https://github.com/BLSQ/openhexa/assets/690667/302fd09c-f763-42e7-a564-38133df2d25e
+
+# Using pipelines
+
+OpenHexa pipelines can be considered as small data applications. They can be used for a wide variety of scenarios, such as:
+
+- Data processing / ETL (Extract, Transform, Load) operations
+- Automatic generation of PDF or Microsoft word reports based on data hosted in OpenHexa
+- Connecting of different data systems (fetch data from a system, transform it and push it to another system)
+
+OpenHexa pipelines are written as Python programs. This wiki has a [dedicated guide](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines) related to pipelines development.
+
+
 
 # Workspace settings
 
