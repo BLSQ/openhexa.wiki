@@ -55,6 +55,9 @@ Depending on your privileges, you will be able to:
 
 https://github.com/BLSQ/openhexa/assets/690667/56fe6ea9-f1e8-4f86-84ef-9697a2decfea
 
+https://github.com/BLSQ/openhexa/assets/690667/1e4948cd-5657-4db8-aaef-2199090c6072
+
+
 The workspace database can be used in [OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#using-the-workspace-database) and in [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#using-the-workspace-database).
 
 You can also use your OpenHexa workspace database as a data source in data visualization / BI tools, such as Tableau or PowerBI: simply copy-paste the connection parameters displayed on the database page into your tool of choice.
