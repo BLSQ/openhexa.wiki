@@ -111,8 +111,25 @@ OpenHexa pipelines can be considered as small data applications. They can be use
 
 OpenHexa pipelines are written as Python programs. This wiki has a [dedicated guide](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines) related to pipelines development.
 
-
-
 # Workspace settings
 
-TBC
+As of now, the workspace settings section allows users to :
+
+- Invite and manager users
+- Regenerate the workspace database password
+
+This sections is limited to users with admin privileges within the workspace.
+
+## Inviting and managing users
+
+Inviting users is a straightforward process: click on "Invite Member", enter the invitee email address and chose its privilege level within the workspace (see below for more details about workspace privileges).
+
+https://github.com/BLSQ/openhexa/assets/690667/ceda5d1e-52a1-44ae-82e2-614fac4fca5d
+
+## Regenerating the workspace database password
+
+https://github.com/BLSQ/openhexa/assets/690667/edfe5d32-ebc3-4fbf-9bc9-986801db22a0
+
+
+
+
