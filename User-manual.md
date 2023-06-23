@@ -124,9 +124,15 @@ This sections is limited to users with admin privileges within the workspace.
 
 Inviting users is a straightforward process: click on "Invite Member", enter the invitee email address and chose its privilege level within the workspace (see below for more details about workspace privileges).
 
+As long as you are a workspace admin, you can also easily change the privilege level of another member, or remove a member from the workspace.
+
 https://github.com/BLSQ/openhexa/assets/690667/ceda5d1e-52a1-44ae-82e2-614fac4fca5d
 
 ## Regenerating the workspace database password
+
+When a workspace is created, a database is automatically provisioned, along with a username and a password.
+
+If the password is compromised somehow, you can invalidate it and create a new one in the settings section.
 
 https://github.com/BLSQ/openhexa/assets/690667/edfe5d32-ebc3-4fbf-9bc9-986801db22a0
 
