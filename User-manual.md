@@ -125,6 +125,18 @@ Users also have the possibility to inspect the results of the previous pipeline 
 
 https://github.com/BLSQ/openhexa/assets/690667/837cce75-0a56-4d13-8d7c-441bfd26cf59
 
+## Scheduling pipelines
+
+In addition to being run manually, pipelines can also be scheduled to run automatically.
+
+You can specify a schedule for a pipeline by accessing its detail page and editing the "Scheduling" section.
+
+You need to enter the schedule as a [cron](https://en.wikipedia.org/wiki/Cron) expression. If you are unsure about the syntax to use, https://crontab.guru/ might help - otherwise you may want to contact a data engineer or a software developer in your team for assistance.
+
+You also have the possibility to chose which workspace members (including yourself) should be notified after each scheduled run.
+
+https://github.com/BLSQ/openhexa/assets/690667/d00102af-9bae-4db4-9be9-8d43396656ba
+
 # Workspace settings
 
 As of now, the workspace settings section allows users to :
