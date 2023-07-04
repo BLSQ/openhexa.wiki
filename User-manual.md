@@ -111,6 +111,20 @@ OpenHexa pipelines can be considered as small data applications. They can be use
 
 OpenHexa pipelines are written as Python programs. This wiki has a [dedicated guide](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines) related to pipelines development.
 
+## Launching and monitoring pipelines
+
+Once a data engineer or data scientist has deployed a pipeline in a workspace, all workspace members will be able to launch it.
+
+To run a pipeline, simply chose a pipeline within the workspace and click on the "Run" call-to-action. You can then enter the pipeline parameters, and optionally chose to receive a notification whenever the pipeline has finished running (meaning that it has either completed successfully or failed).
+
+While the pipeline is running, you will be able to monitor its status and read the messages sent by the pipeline to the OpenHexa. Those messages are meant to provide feedback on what is happening in the pipeline ; it is the responsibility of the pipeline developer to implement them.
+
+If the pipeline produces outputs (such as files or entries in workspace database), you will be able to access them once the pipeline has run successfully.
+
+Users also have the possibility to inspect the results of the previous pipeline runs.
+
+https://github.com/BLSQ/openhexa/assets/690667/837cce75-0a56-4d13-8d7c-441bfd26cf59
+
 # Workspace settings
 
 As of now, the workspace settings section allows users to :
