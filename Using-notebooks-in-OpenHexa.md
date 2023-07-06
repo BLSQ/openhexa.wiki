@@ -183,9 +183,13 @@ Here is a basic example showing how to use `s3fs` in an OpenHexa notebook:
 import os
 import s3fs
 
-fs = s3fs.S3FileSystem(key=os.environ["CMR_MSP_ACCESS_KEY_ID"], secret=os.environ["CMR_MSP_ACCESS_KEY_SECRET"])
-bucket_name = os.environ["CMR_MSP_BUCKET_NAME"]
+# The environment variable names can be copy-pasted from the connection detail page
+fs = s3fs.S3FileSystem(key=os.environ["BUCKET_CONNECTION_ACCESS_KEY_ID"], secret=os.environ["BUCKET_CONNECTION_ACCESS_KEY_SECRET"])
+bucket_name = os.environ["BUCKET_CONNECTION_BUCKET_NAME"]
 
+# List the files in a directory within the bucket
 fs.ls(f"{bucket_name}/data/climat")
 
-fs.get(f"{b
+# Download all the files from the bucket directory in the workspace filesystem
+fs.get(f"{bucket_name}/data/climate/", "/home/hexa/workspace/climate_data", recursive=True)
+```
