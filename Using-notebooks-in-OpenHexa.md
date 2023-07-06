@@ -124,3 +124,26 @@ df <- dbReadTable(con, "another_table")
 # Using connections
 
 TBC
+
+# Restarting your Jupyter server
+
+There are a few situations where you might want to restart your Jupyter server. Here are a couple of example:
+
+- You have added a new [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) and you want to use the new environment variables corresponding to the connection parameters (environment variables are injected when your Jupyter server starts)
+- Your server is completely stuck and restarting it is your last option
+
+Unfortunately, restarting your Jupyter server is not really straightforward at the moment. This will be improved in the future. 
+
+For now, you will have to:
+
+1. Open the Jupyterhub control panel (`File > Hub Control Panel`, will open in a new window or tab)
+1. Find you server in the list of running servers (each server in the list correspond to a workspace ; the server you are looking for is in the "running" state and its name should match the URL in your browser address bar)
+1. Click on `stop`
+1. Close the Hub Control panel tab, go back to the OpenHexa notebooks screen and reload the page
+
+https://github.com/BLSQ/openhexa/assets/690667/18a6adfe-f44f-4bac-a71f-9127657a19d6
+
+
+
+
+
