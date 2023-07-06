@@ -123,7 +123,29 @@ df <- dbReadTable(con, "another_table")
 
 # Using connections
 
-TBC
+Once you have added a new [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections), you ill be able to access its parameters in your Jupyter environment through environment variables.
+
+⚠️ Connection environment variables are only injected when your Jupyter server starts. If your Jupyter server is already running, you will have to [restart it](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#restarting-your-jupyter-server) to be able to access the environment new variables.
+
+https://github.com/BLSQ/openhexa/assets/690667/eb9aea39-3476-406b-a927-87a15bde504a
+
+## Code samples
+
+Here is how you can access connection parameters using Python:
+
+```python
+import os
+
+# the environment variable name can be copy-pasted from the connection detail page
+print os.environ["DHIS2_SIERRA_LEONE_URL"].
+```
+
+A similar example using R:
+
+```r
+# the environment variable name can be copy-pasted from the connection detail page
+print(Sys.getenv("DHIS2_SIERRA_LEONE_URL"))
+```
 
 # Restarting your Jupyter server
 
