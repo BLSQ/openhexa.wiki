@@ -165,7 +165,27 @@ For now, you will have to:
 
 https://github.com/BLSQ/openhexa/assets/690667/18a6adfe-f44f-4bac-a71f-9127657a19d6
 
+# Tips and tricks
 
+This section contains a few recipes that you might find useful.
 
+## Using the Python s3fs library to interact with a S3 bucket
 
+If you need to browse, download or upload data in an Amazon S3 bucket, the first step is to add a AWS S3 [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections).
 
+Once you have added the connection, you will be able to interact with the bucket in a Jupyter notebook.
+
+While your OpenHexa Jupyter environment comes with [boto3](https://github.com/boto/boto3) pre-installed, for most operations, using [s3fs](https://github.com/fsspec/s3fs) will be easier (`s3fs` is also pre-installed in your environment).
+
+Here is a basic example showing how to use `s3fs` in an OpenHexa notebook:
+
+```python
+import os
+import s3fs
+
+fs = s3fs.S3FileSystem(key=os.environ["CMR_MSP_ACCESS_KEY_ID"], secret=os.environ["CMR_MSP_ACCESS_KEY_SECRET"])
+bucket_name = os.environ["CMR_MSP_BUCKET_NAME"]
+
+fs.ls(f"{bucket_name}/data/climat")
+
+fs.get(f"{b
