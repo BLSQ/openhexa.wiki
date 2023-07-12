@@ -1,6 +1,20 @@
 The notebooks component of OpenHexa is a customized [Jupyter](https://jupyter.org/) deployment.
 
-It works as a standard Jupyter environment, with a few nice additions, such as:
+Jupyter is a flexible integrated development environment built around notebooks – documents that combine code, documentation, data and rich visualizations. It provides a fast interactive environment for prototyping and explaining code, exploring and visualizing data, and sharing ideas with others. For more information about the Jupyter stack, please refer to the [official Jupyter documentation](https://docs.jupyter.org/en/latest/).
+
+You can use notebooks in OpenHexa for a variety of purposes, such as :
+
+- Explore and perform a preliminary analysis of a dataset
+- Explain and illustrate an algorithm or a data model in a [literate programming](https://en.wikipedia.org/wiki/Literate_programming) fashion
+- Prototype a visualization dashboard
+
+There are a few scenarios where you might consider using [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/User-manual#using-pipelines) instead:
+
+- If you want to allow non-technical users to launch a data processing workflows using a web interface
+- If you want to schedule a data workflow to run at specific points in time
+- When you need standard software development practices such as version control or unit tests
+
+The OpenHexa notebooks component works as a standard Jupyter environment, with a few nice additions, such as:
 
 - It comes with a lot of pre-installed libraries
 - The shared workspace filesystem is accessible in the Jupyter file browser
