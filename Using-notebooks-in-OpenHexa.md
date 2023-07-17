@@ -160,7 +160,7 @@ Here is how you can access connection parameters using Python:
 import os
 
 # the environment variable name can be copy-pasted from the connection detail page
-print os.environ["DHIS2_SIERRA_LEONE_URL"].
+print(os.environ["DHIS2_SIERRA_LEONE_URL"])
 ```
 
 A similar example using R:
