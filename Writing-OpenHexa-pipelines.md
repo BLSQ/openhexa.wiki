@@ -658,6 +658,7 @@ Great! Let's push this pipeline to the cloud so that we can run it with the web 
 If you want to convert a notebook to a pipeline, or run a specific notebook as part of a Python pipeline, you can simply use the Papermill `execute_notebook` function:
 
 ```python
+import os.path
 from datetime import timezone
 
 from openhexa.sdk import current_run, pipeline, workspace
@@ -673,15 +674,14 @@ def with_papermill():
 @with_papermill.task
 def run_notebook():
     current_run.log_info("Launching the notebook...")
+    input_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "simple_notebook.ipynb")
     output_path = f"{workspace.files_path}/simple_notebook_output_{datetime.now(timezone.utc).isoformat()}.ipynb"
     pm.execute_notebook(
-        # Here, we use a notebook colocated with the pipeline code
-        # Use f"{workspace.files_path}/a_notebook.ipynb" to run a notebook stored in the workspace bucket
-        input_path="./simple_notebook.ipynb", 
+        input_path=input_path,
         output_path=output_path,
         parameters={"param_1": "value_1", "param_2": False},
-        # The next parameter is important - otherwise papermill will perform a lot of small 
-        # append write operations, which can be very slow when using object storage in the cloud
+        # The next parameter is important - otherwise papermill will perform a lot of small append write operations,
+        # which can be very slow when using object storage in the cloud
         request_save_on_cell_execute=False,
         progress_bar=False
     )
