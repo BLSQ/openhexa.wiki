@@ -675,8 +675,8 @@ def run_notebook():
         input_path="./simple_notebook.ipynb", 
         output_path=output_path,
         parameters={"param_1": "value_1", "param_2": False},
-        # The next parameter is important - otherwise papermill will perform a lot of small append write operations,
-        # which can be very slow when using object storage in the cloud
+        # The next parameter is important - otherwise papermill will perform a lot of small 
+        # append write operations, which can be very slow when using object storage in the cloud
         request_save_on_cell_execute=False,
         progress_bar=False
     )
