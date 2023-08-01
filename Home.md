@@ -15,6 +15,8 @@ OpenHexa allows you to:
 1. Run and schedule complex data workflows using **data pipelines**
 1. Manage your team members
 
+<img width="1363" alt="Workspace homepage" src="https://github.com/BLSQ/openhexa/assets/690667/22a94409-8360-4e69-8a55-c40f71fc5246">
+
 # Using OpenHexa
 
 You can find more information on how to use OpenHexa in the [user manual](https://github.com/BLSQ/openhexa/wiki/User-manual).
