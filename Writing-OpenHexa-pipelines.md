@@ -651,6 +651,23 @@ Great! Let's push this pipeline to the cloud so that we can run it with the web 
 
 # Recipes
 
+## Running the pipeline using Docker
+
+🥼 This feature is experimental and requires [Docker](https://www.docker.com/) to be installed on your computer
+ 
+If you want to launch a pipeline on your computer and use an environment that is similar to the cloud environment, you can use the `openhexa pipelines run` command.
+
+This command will download the OpenHexa pipelines Docker image, launch a container and run your pipeline code within it.
+
+Just as when using `python my_pipeline.py`, you can use `-c` of `-f` to specify the pipeline run config:
+
+```shell
+openhexa pipelines run some_dir/my_pipeline.py -c '{"user_ids": [1, 2, 3], "activity_name": "Activity 2"}'
+openhexa pipelines run some_dir/my_pipeline.py -f sample_config.json
+```
+
+You can omit the path to the pipeline file if you are in a directory that contains a `pipeline.py` file.
+
 ## Using Papermill
 
 [Papermill](https://github.com/nteract/papermill) allows you to parameterize and run Jupyter notebooks programatically.
