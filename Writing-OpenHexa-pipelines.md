@@ -415,6 +415,7 @@ The `workspace` helper offers several tools for connecting to external systems s
 - PostgreSQL database
 - Amazon S3 Bucket
 - Google Cloud Bucket
+- Iaso
 
 The following table shows for each connection type the expected fields:
 
@@ -424,6 +425,7 @@ The following table shows for each connection type the expected fields:
 | PostgreSQL                      |  `username` <br> `password`  <br> `host` <br> `port`  <br>`db_name`|
 | Amazon S3 Bucket                |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`|
 | Google Cloud Bucket             |  `bucket_name` <br> `service_account_key` |
+| Iaso                            |  `api_url` <br> `username` <br> `password`| 
 | Custom                          |  Add as many fields as required by the connection. For example, let's say you want to use Azure Blob Storage client library, you'll just have to add `azure_storage_connection_string` as a field.     |
 
 
