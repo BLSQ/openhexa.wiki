@@ -6,16 +6,28 @@ OpenHexa is an open-source data integration platform developed by [Bluesquare](h
 
 Its goal is to facilitate data integration workflows, in particular in the context of public health projects.
 
-The major features of OpenHexa are:
+OpenHexa allows you to:
 
-1. A **data catalog**, where users can explore and search for data
-1. A **notebooks** environment, consisting in a customized Jupyterhub setup
-1. A **pipelines** environment, allowing users to automate and run advanced data workflows
+1. Create **workspaces** to group code, data and users
+1. Upload and read files from a **shared filesystem**
+1. Write and read to a PostgreSQL **database**
+1. Use Jupyter **notebooks** to explore and analyze data
+1. Run and schedule complex data workflows using **data pipelines**
+1. Manage your team members
 
 # Using OpenHexa
 
-You can find more information on how to use OpenHexa in the [user manual](https://github.com/BLSQ/openhexa/wiki/Using-OpenHexa#openhexa-user-manual). This manual doesn't cover yet all the aspects of the platform, so in the meantime, feel free to reach out in the [discussions section](https://github.com/BLSQ/openhexa/discussions).
+You can find more information on how to use OpenHexa in the [user manual](https://github.com/BLSQ/openhexa/wiki/User-manual).
+
+We also have two specific guides for users who run code on OpenHexa:
+
+- [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa)
+- [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines)
 
 # Installing and deploying OpenHexa
 
 You can find more information on how to install OpenHexa in the [installation instructions](Installation-instructions). The installation document is not 100% complete yet - don't hesitate to reach out using the [discussions section](https://github.com/BLSQ/openhexa/discussions) if you need assistance.
+
+# Comments, questions, feedback?
+
+Feel free to reach out in the [discussions section](https://github.com/BLSQ/openhexa/discussions).
