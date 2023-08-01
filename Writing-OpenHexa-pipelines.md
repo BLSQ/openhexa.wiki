@@ -643,3 +643,46 @@ python pipeline.py -f sample_config.json
 Great! Let's push this pipeline to the cloud so that we can run it with the web interface.
 
 <img width="618" alt="Screenshot 2023-04-28 at 16 35 15" src="https://user-images.githubusercontent.com/690667/235177316-4208df73-ec63-46ad-9cc3-1cef9d19e5c3.png">
+
+# Recipes
+
+## Using Papermill
+
+[Papermill](https://github.com/nteract/papermill) allows you to parameterize and run Jupyter notebooks programatically.
+
+If you want to convert a notebook to a pipeline, or run a specific notebook as part of a Python pipeline, you can simply use the Papermill `execute_notebook` function:
+
+```python
+from datetime import timezone
+
+from openhexa.sdk import current_run, pipeline, workspace
+from datetime import datetime
+import papermill as pm
+
+
+@pipeline("with-papermill", name="With Papermill")
+def with_papermill():
+    run_notebook()
+
+
+@with_papermill.task
+def run_notebook():
+    current_run.log_info("Launching the notebook...")
+    output_path = f"{workspace.files_path}/simple_notebook_output_{datetime.now(timezone.utc).isoformat()}.ipynb"
+    pm.execute_notebook(
+        # Here, we use a notebook colocated with the pipeline code
+        # Use f"{workspace.files_path}/a_notebook.ipynb" to run a notebook stored in the workspace bucket
+        input_path="./simple_notebook.ipynb", 
+        output_path=output_path,
+        parameters={"param_1": "value_1", "param_2": False},
+        # The next parameter is important - otherwise papermill will perform a lot of small append write operations,
+        # which can be very slow when using object storage in the cloud
+        request_save_on_cell_execute=False,
+        progress_bar=False
+    )
+    current_run.log_info("Done!")
+
+
+if __name__ == "__main__":
+    with_papermill()
+```
