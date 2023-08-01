@@ -207,9 +207,10 @@ Here is what happens when you run this pipeline:
 You are free to organize your pipeline and tasks as you see fit, as long as you remember a few key points:
 - The pipeline function (the one decorated by `@pipeline`) is used to created the execution graph of the pipeline
 - The tasks (decorated by `@simple_etl.task`) are the actual units of work, this is where the data processing should happen
-- You shouldn't perform data processing in the pipeline function - it should only be used to orchestrate tasks
+- ⚠️ You shouldn't perform data processing in the pipeline function - it should only be used to orchestrate tasks
 - Tasks can return values, as long as those values [can be pickled](https://docs.python.org/3/library/pickle.html#what-can-be-pickled-and-unpickled)
 - As illustrated above, a task can take the return value of another task as an argument, as long as it is provided as an individual argument, not in a list or in a dictionary (in our example `count`, returned by `task_1` is a valid argument for `task_2`, but `{"count": count}`or `[count]` would not work)
+- You can't use task return values in your main pipeline function (the one decorated with `@pipeline`): task return values are proxies, and will only be resolved to their actual values within another task
 
 # Input/Output
 
