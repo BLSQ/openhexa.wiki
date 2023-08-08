@@ -81,17 +81,18 @@ OpenHexa supports the following connection types:
 
 Using the build-in connection types (PostgreSQL, DHIS2, S3 or GCS) is straightforward: you just need to fill the connection creation form.
 
-These built-in connection types have three fields in common:
+These built-in connection types have two fields in common:
 
 - **Connection name**: this is what OpenHexa will display in the connections screen, you can choose any name you want
-- **Slug**: an optional field, which will be used to generate the environment variables available in notebooks or pipelines (if provided, it should only contain alphanumeric characters, without spaces)
 - **Description**: optional, you may use it to document the purpose of the data source within the workspace
+
+A unique identifier will be added to the connection based on the connection's name.
 
 ## Using custom connections
 
 Custom connections can be useful to store credentials for systems for which OpenHexa has no built-in support.
 
-Like the built-in fields, custom connections have a name, an optional slug and an optional description. Apart from these standard fields, you may add any number of field to your custom connection, and flag them as secret if they are sensitive (passwords, API tokens, ...).
+Like the built-in fields, custom connections have a name and an optional description. Apart from these standard fields, you may add any number of field to your custom connection, and flag them as secret if they are sensitive (passwords, API tokens, ...).
 
 # Using notebooks
 
