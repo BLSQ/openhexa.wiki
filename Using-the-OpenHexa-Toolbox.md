@@ -37,7 +37,7 @@ Credentials are required to initialize a connection to a DHIS2 instance, and mus
 
 In an OpenHexa workspace (e.g. in an OpenHexa pipeline or in an OpenHexa notebook), a `Connection` object can be created using the OpenHexa SDK by providing the identifier of the workspace connection.
 
-![OpenHexa workspace connection](images/connection_id.png)
+![OpenHexa workspace connection](https://github.com/BLSQ/openhexa/blob/main/visuals/connection_id.png?raw=true)
 
 ``` python
 >>> from openhexa.sdk import workspace
