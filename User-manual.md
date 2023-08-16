@@ -140,7 +140,7 @@ https://github.com/BLSQ/openhexa/assets/690667/d00102af-9bae-4db4-9be9-8d4339665
 
 ## Pipeline timeouts
 
-All pipelines will time out after a specific duration, which means that long-running workflows might be interrupted. The exact duration depends on the configuration of your OpenHexa instance. The standard configuration sets the timeout at 4 hours, and allows pipeline authors to [change this value](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#pipeline-timeouts) up to a maximum of 12 hours.
+All pipelines will time out after a specific duration, which means that long-running workflows might be interrupted. The exact duration depends on the configuration of your OpenHexa instance. The standard configuration sets the timeout at **4 hours**, and allows pipeline authors to [change this value](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#pipeline-timeouts) up to a maximum of **12 hours**.
 
 # Workspace settings
 
