@@ -192,7 +192,7 @@ https://github.com/BLSQ/openhexa/assets/690667/18a6adfe-f44f-4bac-a71f-9127657a1
 
 This section contains a few recipes that you might find useful.
 
-## Using the Python s3fs library to interact with a S3 bucket
+## Using s3fs to interact with a S3 bucket
 
 If you need to browse, download or upload data in an Amazon S3 bucket, the first step is to add a AWS S3 [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections).
 
@@ -217,7 +217,7 @@ fs.ls(f"{bucket_name}/data/climate")
 fs.get(f"{bucket_name}/data/climate", "/home/hexa/workspace/climate_data", recursive=True)
 ```
 
-## Using the Python gcsfs library to interact with a Google Cloud Storage bucket
+## Using gcsfs to interact with a Google Cloud Storage bucket
 
 If you need to browse, download or upload data in an Google Cloud Storage bucket, the first step is to add a GCS [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections).
 
