@@ -212,6 +212,27 @@ You are free to organize your pipeline and tasks as you see fit, as long as you 
 - As illustrated above, a task can take the return value of another task as an argument, as long as it is provided as an individual argument, not in a list or in a dictionary (in our example `count`, returned by `task_1` is a valid argument for `task_2`, but `{"count": count}`or `[count]` would not work)
 - You can't use task return values in your main pipeline function (the one decorated with `@pipeline`): task return values are proxies, and will only be resolved to their actual values within another task
 
+### Pipeline timeouts
+
+All pipelines will time out after a specific duration, meaning that the workflow will be interrupted. The exact duration depends on the configuration of your OpenHexa instance. The standard default timeout is **4 hours**, expressed in seconds.
+
+You can chose the timeout for your pipeline using the `timeout` parameter of the `@pipeline` decorator, up to the maximum allowed by your OpenHexa instance configuration. The standard maximum allowed value for timeouts is **12 hours**, expressed in seconds.
+
+Here is an example:
+
+```python
+from openhexa.sdk import current_run, pipeline
+
+
+@pipeline("timeout-example", name="Timeout Example", timeout=12 * 60 * 60)
+def timeout_example():
+    a_task()
+
+@simple_etl.task
+def a_task():
+    # data processing code goes here
+```
+
 # Input/Output
 
 Most data pipelines performs some kind of IO or another. The OpenHexa SDK offers a few utilities that will help you:
