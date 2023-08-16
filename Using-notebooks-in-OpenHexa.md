@@ -211,8 +211,35 @@ fs = s3fs.S3FileSystem(key=os.environ["BUCKET_CONNECTION_ACCESS_KEY_ID"], secret
 bucket_name = os.environ["BUCKET_CONNECTION_BUCKET_NAME"]
 
 # List the files in a directory within the bucket
-fs.ls(f"{bucket_name}/data/climat")
+fs.ls(f"{bucket_name}/data/climate")
 
 # Download all the files from the bucket directory in the workspace filesystem
-fs.get(f"{bucket_name}/data/climate/", "/home/hexa/workspace/climate_data", recursive=True)
+fs.get(f"{bucket_name}/data/climate", "/home/hexa/workspace/climate_data", recursive=True)
+```
+
+## Using the Python gcsfs library to interact with a Google Cloud Storage bucket
+
+If you need to browse, download or upload data in an Google Cloud Storage bucket, the first step is to add a GCS [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections).
+
+Once you have added the connection, you will be able to interact with the bucket in a Jupyter notebook.
+
+The easiest way to interact with GCS is to use [gcsfs](https://github.com/fsspec/gcsfs) (`gcsfs` is pre-installed in your environment).
+
+Here is a basic example showing how to use `gcsfs` in an OpenHexa notebook:
+
+```python
+import gcsfs
+import os
+import json
+
+# The environment variable names can be copy-pasted from the connection detail page
+gcsfs_service_account_key = json.loads(os.environ["BUCKET_CONNECTION_SERVICE_ACCOUNT_KEY"])
+fs = gcsfs.GCSFileSystem(token=gcsfs_service_account_key)
+bucket_name = os.environ["BUCKET_CONNECTION_BUCKET_NAME"]
+
+# List the files in a directory within the bucket
+fs.ls(f"{bucket_name}/data/population")
+
+# Download all the files from the bucket directory in the workspace filesystem
+fs.get(f"{bucket_name}/data/population", "/home/hexa/workspace/population_data", recursive=True)
 ```
