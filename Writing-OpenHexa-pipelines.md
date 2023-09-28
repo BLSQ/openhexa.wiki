@@ -700,9 +700,11 @@ If you want to convert a notebook to a pipeline, or run a specific notebook as p
 
 ```python
 import os.path
-import papermill as pm
+from datetime import timezone
 
 from openhexa.sdk import current_run, pipeline, workspace
+from datetime import datetime
+import papermill as pm
 
 
 @pipeline("with-papermill", name="With Papermill")
