@@ -1,6 +1,6 @@
 Welcome to the OpenHexa wiki!
 
-#What is OpenHexa?
+# What is OpenHexa?
 
 OpenHexa is an open-source data integration platform developed by [Bluesquare](https://bluesquarehub.com).
 
