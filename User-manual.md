@@ -158,6 +158,10 @@ You can create a dataset using the web interface (see below) or using the OpenHe
 
 https://github.com/BLSQ/openhexa/assets/690667/f944b8ec-4ae1-47ca-949b-ae574e0d775a
 
+Datasets can easily be shared with other workspaces:
+
+https://github.com/BLSQ/openhexa/assets/690667/464a8907-3902-4293-8cc9-c369ef9d6e0a
+
 # Workspace settings
 
 As of now, the workspace settings section allows users to :
