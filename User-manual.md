@@ -142,6 +142,22 @@ https://github.com/BLSQ/openhexa/assets/690667/d00102af-9bae-4db4-9be9-8d4339665
 
 All pipelines will time out after a specific duration, which means that long-running workflows might be interrupted. The exact duration depends on the configuration of your OpenHexa instance. The standard configuration sets the timeout at **4 hours**, and allows pipeline authors to [change this value](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#pipeline-timeouts) up to a maximum of **12 hours**.
 
+# Datasets
+
+🔬 _Datasets are an experimental feature in OpenHexa, the implementation has not been stabilized yet and might change significantly_
+
+Datasets can be used to share or highlight data in your workspace. They can be useful to:
+
+- Upload input data that can already be considered as consolidated / validated
+- Highlight valuable data built in your workspace
+- Share data from one workspace to another workspace
+
+Datasets are versioned and thus allow your to track changes in your data over time.
+
+You can create a dataset using the web interface (see below) or using the OpenHexa SDK.
+
+https://github.com/BLSQ/openhexa/assets/690667/f944b8ec-4ae1-47ca-949b-ae574e0d775a
+
 # Workspace settings
 
 As of now, the workspace settings section allows users to :
