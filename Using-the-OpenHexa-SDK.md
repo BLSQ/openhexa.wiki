@@ -4,7 +4,7 @@
 
 You can't create datasets using the SDK for now - you can only create versions and add files to versions.
 
-Assuming that you have created a `demo-dataset` file within your workspace, here is how you can interact with it:
+Assuming that you have created a dataset with the `test-dataset-42b690` slug within your workspace, here is how you can interact with it:
 
 ```python
 import pandas as pd
