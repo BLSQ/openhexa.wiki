@@ -2,4 +2,29 @@
 
 # Working with datasets
 
-TBC
+```python
+import pandas as pd
+from openhexa.sdk.workspaces import workspace
+
+dataset = workspace.get_dataset("bikes-in-brussels-6f971d")
+version = dataset.create_version("v1")
+
+# Add a file by path
+version.add_file(f"{workspace.files_path}/cities.csv")
+
+# Add a file on the fly using StringIO
+df = pd.DataFrame({"name": ["Jane", "Jim", "Julia"], "age": [19,28,33]})
+version.add_file(StringIO(df.to_csv(index=False)), filename="people.csv")
+
+# Loop over the files within a version
+for file in version.files:
+    print((file.filename, file.created_at))
+
+# Get a single file
+cities = version.get_file("cities.csv")
+cities_df = pd.DataFrame(cities.read())
+
+# Download the file
+with open(f"{workspace.files_path}/cities.csv", "r") as cities_file:
+    cities_file.write(cities.read())
+```
