@@ -9,6 +9,7 @@ Assuming that you have created a dataset with the `test-dataset-42b690` slug wit
 ```python
 import pandas as pd
 from openhexa.sdk.workspaces import workspace
+from io import StringIO
 
 dataset = workspace.get_dataset("test-dataset-42b690")
 version = dataset.create_version("v1")
@@ -26,9 +27,9 @@ for file in version.files:
 
 # Get a single file
 cities = version.get_file("cities.csv")
-cities_df = pd.DataFrame(cities.read())
+cities_df = pd.read_csv(cities.download_url)
 
 # Download the file
-with open(f"{workspace.files_path}/cities.csv", "r") as cities_file:
+with open(f"{workspace.files_path}/cities.csv", "wb") as cities_file:
     cities_file.write(cities.read())
 ```
