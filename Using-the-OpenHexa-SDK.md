@@ -10,7 +10,7 @@ Assuming that you have created a dataset with the `test-dataset-42b690` slug wit
 import pandas as pd
 from openhexa.sdk.workspaces import workspace
 
-dataset = workspace.get_dataset("demo-dataset")
+dataset = workspace.get_dataset("test-dataset-42b690")
 version = dataset.create_version("v1")
 
 # Add a file by path
