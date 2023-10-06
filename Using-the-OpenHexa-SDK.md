@@ -2,11 +2,15 @@
 
 # Working with datasets
 
+You can't create datasets using the SDK for now - you can only create versions and add files to versions.
+
+Assuming that you have created a `demo-dataset` file within your workspace, here is how you can interact with it:
+
 ```python
 import pandas as pd
 from openhexa.sdk.workspaces import workspace
 
-dataset = workspace.get_dataset("bikes-in-brussels-6f971d")
+dataset = workspace.get_dataset("demo-dataset")
 version = dataset.create_version("v1")
 
 # Add a file by path
