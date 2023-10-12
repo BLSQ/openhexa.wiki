@@ -154,7 +154,7 @@ Datasets can be used to share or highlight data in your workspace. They can be u
 
 Datasets are versioned and thus allow your to track changes in your data over time.
 
-You can create a dataset using the web interface (see below) or using the OpenHexa SDK.
+You can create a dataset using the web interface (see below) or using the [OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#working-with-datasets).
 
 https://github.com/BLSQ/openhexa/assets/690667/f944b8ec-4ae1-47ca-949b-ae574e0d775a
 
