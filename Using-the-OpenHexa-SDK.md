@@ -27,7 +27,7 @@ with open(f"{workspace.files_path}/cities.csv", "wb") as cities_file:
 
 # Loop over the existing versions
 for version in dataset.versions:
-    print(version)
+    print(version.name)
 
 # Create a new version
 version = dataset.create_version("v1")
