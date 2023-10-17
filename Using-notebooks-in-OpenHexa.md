@@ -33,10 +33,6 @@ Please refer to the [SDK documentation](https://github.com/BLSQ/openhexa/wiki/Us
 
 https://github.com/BLSQ/openhexa/assets/690667/8f279c1f-c371-490f-a04f-84a97b028859
 
-https://github.com/BLSQ/openhexa/assets/690667/49e53c15-c251-4283-9450-94ae9bdff9b6
-
-## Code samples
-
 Here is a basic example showing how to read / write data to the workspace filesystem in Python:
 
 ```python
@@ -63,14 +59,7 @@ some_data <- tibble::tibble(x, y)
 write.csv(some_data, "foobar.csv")
 ```
 
-## Implementation and performance considerations
-
-Behind the scenes, the workspace filesystem uses an object storage system (usually [Google Cloud Storage](https://cloud.google.com/storage) buckets) mounted with a [FUSE](https://en.wikipedia.org/wiki/Filesystem_in_Userspace) interface. In most cases, you don't need to worry about this implementation detail. However, while the read and write performance of such a setup is usually satisfactory, you might encounter performance issues when performing a large number of small write or read operations.
-
-One example of such a scenario is opening a file and performing a large number of writes in append mode. If you notice a siginificant execution slowdown while attempting to do this, you might want to consider alternatives:
-
-- Building the file content in-memory and writing it in a single pass
-- Using the `tmp` directory for the append writes, and copying the file to the `workspace` directory afterwards
+https://github.com/BLSQ/openhexa/assets/690667/49e53c15-c251-4283-9450-94ae9bdff9b6
 
 # Using the workspace database
 
