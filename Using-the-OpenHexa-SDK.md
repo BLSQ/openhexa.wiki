@@ -2,9 +2,20 @@
 
 # Reading and writing files
 
+In your notebook and pipeline environment, two directories are exposed:
+
+1. The `workspace` directory
+1. The `tmp` directory
+
+## The workspace directory
+
+The `workspace` directory is the shared workspace filesystem, this is where most of your work should take place. The content of this directory corresponds to what you can see in the **Files** tab of the OpenHexa interface (see the [File management in workspaces](https://github.com/BLSQ/openhexa/wiki/User-manual#file-management-in-workspaces) section in the user manual for more information).
+
 The workspace filesystem is mounted as a regular filesystem in your notebook and pipeline environments - in other words, there is nothing special to do to work with workspace files (although there are some performance considerations to keep in mind, see below).
 
 The SDK provides a simple property on the `workspace` global object to get the workspace filesystem path: `workspace.files_path`. We recommend that you use this property when writing or reading files, instead of relying on hard-coded paths or relative paths.
+
+Here is a simple example:
 
 ```python
 from openhexa.sdk import workspace
@@ -17,11 +28,21 @@ df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
 df.to_csv(f"{workspace.files_path}/foobar.csv")
 ```
 
+## The tmp directory
+
+⚠️ The `tmp` directory is not persistent - all of its content will be deleted when your Jupyter server shuts down.
+
+The `tmp` directory, as it name suggests, is for temporary data. You can use it as an ephemeral file system for caching or debugging purposes, or for temporary downloads.
+
+Additionally, in some rare cases, the shared workspace directory can't be used for some write operations. This can happen when using specific libraries. In those situations, you can use the `tmp` folder for writing, and then copy the required files from the `tmp` directory to the `workspace` directory.
+
+You can get the absolute path to the `tmp` directory using the `workspace.tmp_path` property.
+
 ## Implementation and performance considerations
 
 Behind the scenes, the workspace filesystem uses an object storage system (usually [Google Cloud Storage](https://cloud.google.com/storage) buckets) mounted with a [FUSE](https://en.wikipedia.org/wiki/Filesystem_in_Userspace) interface. In most cases, you don't need to worry about this implementation detail. However, while the read and write performance of such a setup is usually satisfactory, you might encounter performance issues when performing a large number of small write or read operations.
 
-One example of such a scenario is opening a file and performing a large number of writes in append mode. If you notice a siginificant execution slowdown while attempting to do this, you might want to consider alternatives:
+One example of such a scenario is opening a file and performing a large number of writes in append mode. If you notice a significant execution slowdown while attempting to do this, you might want to consider alternatives:
 
 - Building the file content in-memory and writing it in a single pass
 - Using the `tmp` directory for the append writes, and copying the file to the `workspace` directory afterwards
