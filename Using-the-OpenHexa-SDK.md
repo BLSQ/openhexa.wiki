@@ -1,4 +1,30 @@
-🚧 This guide is not complete yet, please refer to the [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa) and [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines) pages for techical guidance
+🚧 This guide is not complete yet, please refer to the [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa) and [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines) pages for technical guidance
+
+# Reading and writing files
+
+The workspace filesystem is mounted as a regular filesystem in your notebook and pipeline environments - in other words, there is nothing special to do to work with workspace files (although there are some performance considerations to keep in mind, see below).
+
+The SDK provides a simple property on the `workspace` global object to get the workspace filesystem path: `workspace.files_path`. We recommend that you use this property when writing or reading files, instead of relying on hard-coded paths or relative paths.
+
+```python
+from openhexa.sdk import workspace
+
+# Read data
+df = pd.read_csv(f"{workspace.files_path}/covid_data.csv")
+
+# Write data
+df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
+df.to_csv(f"{workspace.files_path}/foobar.csv")
+```
+
+## Implementation and performance considerations
+
+Behind the scenes, the workspace filesystem uses an object storage system (usually [Google Cloud Storage](https://cloud.google.com/storage) buckets) mounted with a [FUSE](https://en.wikipedia.org/wiki/Filesystem_in_Userspace) interface. In most cases, you don't need to worry about this implementation detail. However, while the read and write performance of such a setup is usually satisfactory, you might encounter performance issues when performing a large number of small write or read operations.
+
+One example of such a scenario is opening a file and performing a large number of writes in append mode. If you notice a siginificant execution slowdown while attempting to do this, you might want to consider alternatives:
+
+- Building the file content in-memory and writing it in a single pass
+- Using the `tmp` directory for the append writes, and copying the file to the `workspace` directory afterwards
 
 # Working with datasets
 
