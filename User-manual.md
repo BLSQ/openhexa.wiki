@@ -2,10 +2,12 @@ This guide will walk you through the main features of the OpenHexa data integrat
 
 It mostly covers the basic concepts as well as the user interface.
 
-If you are a data scientist / analyst / engineer planning to deploy code on the OpenHexa platform, you might be interested in the two following guides:
+If you are a data scientist / analyst / engineer planning to deploy code on the OpenHexa platform, you might be interested in the following guides:
 
 - [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa)
 - [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines)
+- [Using the OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK)
+- [Using the OpenHexa Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-Toolbox)
 
 # About workspaces
 
