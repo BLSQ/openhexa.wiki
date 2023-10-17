@@ -21,10 +21,12 @@ OpenHexa allows you to:
 
 You can find more information on how to use OpenHexa in the [user manual](https://github.com/BLSQ/openhexa/wiki/User-manual).
 
-We also have two specific guides for users who run code on OpenHexa:
+We also have specific guides for users who write and run code on OpenHexa:
 
 - [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa)
 - [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines)
+- [Using the OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK)
+- [Using the OpenHexa toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-Toolbox)
 
 # Installing and deploying OpenHexa
 
