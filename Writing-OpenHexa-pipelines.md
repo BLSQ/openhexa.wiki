@@ -243,9 +243,11 @@ Most data pipelines performs some kind of IO or another. The OpenHexa SDK offers
 
 ## Reading and writing files
 
-As OpenHexa pipelines are deployed in a workspace, the OpenHexa SDK offers a few utilities that will help you work with workspaces files.
+As OpenHexa pipelines are deployed in a workspace, the [OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK) offers a simple shortcut that will help you work with workspaces files: the `workspace.files_path` property.
 
-To illustrate this, let's adapt our pipeline so that it:
+The following section will illustrate how to use it in a pipeline, for more information about the workspace filesystem, please refer to the [Reading and writing files](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#reading-and-writing-files) section of the SDK documentation.
+
+Let's adapt our pipeline so that it:
 
 - reads the activity list from a file in the workspace
 - write the transformed data to the workspace filesystem
@@ -330,15 +332,6 @@ Let's run this pipeline online. We will need to:
 As you can see, your output is now visible in the pipeline run screen!
 
 <img width="1063" alt="Screenshot 2023-04-28 at 17 19 00" src="https://user-images.githubusercontent.com/690667/235187503-2b795825-5ab7-4fcd-8cd3-96a5abfd0d76.png">
-
-### Implementation and performance considerations
-
-Behind the scenes, the workspace filesystem uses an object storage system (usually [Google Cloud Storage](https://cloud.google.com/storage) buckets) mounted with a [FUSE](https://en.wikipedia.org/wiki/Filesystem_in_Userspace) interface. In most cases, you don't need to worry about this implementation detail. However, while the read and write performance of such a setup is usually satisfactory, you might encounter performance issues when performing a large number of small write or read operations.
-
-One example of such a scenario is opening a file and performing a large number of writes in append mode. If you notice a siginificant execution slowdown while attempting to do this, you might want to consider alternatives:
-
-- Building the file content in-memory and writing it in a single pass
-- Using the `tmp` directory for the append writes, and copying the file to the `workspace` directory afterwards
 
 ## Using the workspace database
 
