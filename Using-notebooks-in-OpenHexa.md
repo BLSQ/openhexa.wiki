@@ -114,24 +114,24 @@ df <- dbReadTable(con, "another_table")
 
 # Using connections
 
-Once you have added a new [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections), you ill be able to access its parameters in your Jupyter environment through environment variables.
+Once you have added a new [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections), you ill be able to access its parameters in your Jupyter environment through the SDK (or using environment variables if you are using R).
+
+Please refer to the [OpenHexa SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-connections) for more information about how to use connections in Python, and to the [User manual](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) for general information usage about connections.
 
 ⚠️ Connection environment variables are only injected when your Jupyter server starts. If your Jupyter server is already running, you will have to [restart it](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#restarting-your-jupyter-server) to be able to access the environment new variables.
 
 https://github.com/BLSQ/openhexa/assets/690667/eb9aea39-3476-406b-a927-87a15bde504a
 
-## Code samples
-
 Here is how you can access connection parameters using Python:
 
 ```python
 import os
+from openhexa.sdk import workspace
 
-# the environment variable name can be copy-pasted from the connection detail page
-print(os.environ["DHIS2_SIERRA_LEONE_URL"])
+print(workspace.dhis2_connection("connection-identifier").url)
 ```
 
-A similar example using R:
+As we don't have a R SDK yet, you will need to use environment variables when coding in R:
 
 ```r
 # the environment variable name can be copy-pasted from the connection detail page
