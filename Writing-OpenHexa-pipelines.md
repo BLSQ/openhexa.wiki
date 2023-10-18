@@ -426,26 +426,10 @@ Let's use `openhexa pipelines push` once again and run the new pipeline version 
 
 ## Using connections
 
-The `workspace` helper offers several tools for connecting to external systems such as:
-- DHIS2 Instance
-- PostgreSQL database
-- Amazon S3 Bucket
-- Google Cloud Bucket
-- Iaso
+The `workspace` helper offers several tools for connecting to external systems. Please refer to the [OpenHexa SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-connections) for more information about how to use connections in Python.
 
-The following table shows for each connection type the expected fields:
+When developing your pipeline locally, inside the `workspace.yaml` configuration file you can add multiple connections under the `connections` section (this `workspace.yaml` file won't be used online ; the actual connections configured within the workspace will be used instead).
 
-|  Type                                       |   Field(s)                                            
-| ----------------------------------------- | ----------------------------------|
-| DHIS2                           |  `url` <br> `username` <br> `password`      |
-| PostgreSQL                      |  `username` <br> `password`  <br> `host` <br> `port`  <br>`db_name`|
-| Amazon S3 Bucket                |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`|
-| Google Cloud Bucket             |  `bucket_name` <br> `service_account_key` |
-| Iaso                            |  `api_url` <br> `username` <br> `password`| 
-| Custom                          |  Add as many fields as required by the connection. For example, let's say you want to use Azure Blob Storage client library, you'll just have to add `azure_storage_connection_string` as a field.     |
-
-
-Inside the `workspace.yaml` configuration file you can add multiple connections under the `connections` section. 
 A connection entry can be one of the system listed above or any other, but the process for adding a new connection remains the same. All you have to do is: 
 - Under the connections section, add a new entry by specifiyng the connection name (e.g: dhis2-ex)
 - Specify the connection type: `dhis2`, `postgres`, `s3`, `gcs`. Use `custom` if your external system doesn't belong to that list
