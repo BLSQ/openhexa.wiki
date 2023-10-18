@@ -120,8 +120,6 @@ Please refer to the [OpenHexa SDK documentation](https://github.com/BLSQ/openhex
 
 ⚠️ Connection environment variables are only injected when your Jupyter server starts. If your Jupyter server is already running, you will have to [restart it](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#restarting-your-jupyter-server) to be able to access the environment new variables.
 
-https://github.com/BLSQ/openhexa/assets/690667/eb9aea39-3476-406b-a927-87a15bde504a
-
 Here is how you can access connection parameters using Python:
 
 ```python
