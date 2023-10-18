@@ -75,6 +75,26 @@ df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id")
 pd.read_sql("SELECT * FROM a_new_table", con=engine)
 ```
 
+# Using connections
+
+The `workspace` helper offers several tools for connecting to external systems such as:
+- DHIS2 Instance
+- PostgreSQL database
+- Amazon S3 Bucket
+- Google Cloud Bucket
+- Iaso
+
+The following table shows for each connection type the expected fields:
+
+|  Type                                       |   Field(s)                                            
+| ----------------------------------------- | ----------------------------------|
+| DHIS2                           |  `url` <br> `username` <br> `password`      |
+| PostgreSQL                      |  `username` <br> `password`  <br> `host` <br> `port`  <br>`db_name`|
+| Amazon S3 Bucket                |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`|
+| Google Cloud Bucket             |  `bucket_name` <br> `service_account_key` |
+| Iaso                            |  `api_url` <br> `username` <br> `password`| 
+| Custom                          |  Add as many fields as required by the connection. For example, let's say you want to use Azure Blob Storage client library, you'll just have to add `azure_storage_connection_string` as a field.     |
+
 # Working with datasets
 
 You can't create datasets using the SDK for now - you can only create versions and add files to versions.
