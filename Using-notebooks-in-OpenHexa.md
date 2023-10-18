@@ -20,6 +20,11 @@ The OpenHexa notebooks component works as a standard Jupyter environment, with a
 - The shared workspace filesystem is accessible in the Jupyter file browser
 - The workspace database credentials and the workspaces connections parameters are automatically exposed as environment variables
 
+The present guide will walk you through the specificities of the OpenHexa notebooks environment. You may also find the following two guides interesting:
+
+- [Using the OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK): the OpenHexa SDK is a Python library that provides building blocks and helper methods to write code on OpenHexa
+- [Using the OpenHexa Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-Toolbox): the OpenHexa toolbox is a collection of utilities that can assist you in health data science integration and analysis workflows
+
 # Using the workspace filesystem
 
 When launching the notebooks environment, you can see that the Jupyter filesystem displays two directories:
