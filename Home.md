@@ -4,7 +4,7 @@ Welcome to the OpenHexa wiki!
 
 OpenHexa is an open-source data integration platform developed by [Bluesquare](https://bluesquarehub.com).
 
-Its goal is to facilitate data integration workflows, in particular in the context of public health projects.
+Its goal is to facilitate data integration and analysis workflows, in particular in the context of public health projects.
 
 OpenHexa allows you to:
 
