@@ -77,23 +77,33 @@ pd.read_sql("SELECT * FROM a_new_table", con=engine)
 
 # Using connections
 
-The `workspace` helper offers several tools for connecting to external systems such as:
-- DHIS2 Instance
-- PostgreSQL database
-- Amazon S3 Bucket
-- Google Cloud Bucket
-- Iaso
+The `workspace` helper offers several tools for accessing the different [connections](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) available in OpenHexa:
 
-The following table shows for each connection type the expected fields:
+The following table shows, for each connection type, the associated method name on the `workspace` helper, and the available fields:
 
-|  Type                                       |   Field(s)                                            
-| ----------------------------------------- | ----------------------------------|
-| DHIS2                           |  `url` <br> `username` <br> `password`      |
-| PostgreSQL                      |  `username` <br> `password`  <br> `host` <br> `port`  <br>`db_name`|
-| Amazon S3 Bucket                |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`|
-| Google Cloud Bucket             |  `bucket_name` <br> `service_account_key` |
-| Iaso                            |  `api_url` <br> `username` <br> `password`| 
-| Custom                          |  Add as many fields as required by the connection. For example, let's say you want to use Azure Blob Storage client library, you'll just have to add `azure_storage_connection_string` as a field.     |
+|  Type               |  Method name          |   Field(s)                                            
+| --------------------------------------------| -------------------------------------------------------------------|
+| DHIS2               | dhis2_connection      |  `url` <br> `username` <br> `password`                             |
+| PostgreSQL          | postgresql_connection |  `username` <br> `password` <br> `host` <br> `port` <br>`db_name`  |
+| Amazon S3 Bucket    | s3_connection         |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`      |
+| Google Cloud Bucket | gcs_connection        |  `bucket_name` <br> `service_account_key`                          |
+| Iaso                | iaso_connection       |  `api_url` <br> `username` <br> `password`                         | 
+| Custom              | custom_connection     |  See below                                                         |
+
+You can then use the `workspace` helper to fetch a connection:
+
+```python
+from openhexa.sdk import workspace
+import requests
+
+dhis2_conn = workspace.dhis2_connection("conn-identifier")  # The identifier can be found in the connection detail screen
+response = requests.get(f"{dhis2_conn.url}/api/...")
+
+custom_conn = workspace.custom_connection("another-conn-identifier")
+
+# The actual fields will vary depending on the fields you have defined on your custom connection
+response = requests.get(f"{custom_conn.server_url}/{custom_conn.api_version}")
+```
 
 # Working with datasets
 
