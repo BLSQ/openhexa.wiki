@@ -337,6 +337,8 @@ As you can see, your output is now visible in the pipeline run screen!
 
 Reading from or writing to the workspace database can also be done using the `workspace` helper.
 
+The following section will illustrate how to use it in a pipeline, for more information about the workspace database, please refer to the [Using the workspace database](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-the-workspace-database) section of the SDK documentation.
+
 Let's adapt our pipeline to write the transformed data to the workspace database, in addition to storing it as a CSV file.
 
 First, you will need to have an up-and-running Postgres server on your work computer. When you push your pipeline to the Cloud, it will use the actual workspace database, but we need a local database for development (see the [official Postgres documentation](https://www.postgresql.org/download/) for installation instructions).
