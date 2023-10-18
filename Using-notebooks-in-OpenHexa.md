@@ -29,7 +29,7 @@ When launching the notebooks environment, you can see that the Jupyter filesyste
 
 You can only write data in these two directories: **it is not possible to create files or directories at the root** of the filesystem.
 
-Please refer to the [SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#reading-and-writing-files) for more information about the `workspace` and `tmp` directories and how to use them.
+Please refer to the [SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#reading-and-writing-files) for more information about the `workspace` and `tmp` directories and how to use them using Python (for R users, refer to the code sample below, as we don't have a SDK for R yet).
 
 https://github.com/BLSQ/openhexa/assets/690667/8f279c1f-c371-490f-a04f-84a97b028859
 
@@ -37,16 +37,17 @@ Here is a basic example showing how to read / write data to the workspace filesy
 
 ```python
 import pandas as pd
+from openhexa.sdk import workspace
 
 # Read data
-df = pd.read_csv("/home/hexa/workspace/covid_data.csv")
+df = pd.read_csv(f"{workspace.files_path}/covid_data.csv")
 
 # Write data
 df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
-df.to_csv("/home/hexa/workspace/foobar.csv")
+df.to_csv(f"{workspace.files_path}/foobar.csv")
 ```
 
-The equivalent R example:
+The equivalent R example (until we have a SDK for R, you will have to hard-code the workspace directory path):
 
 ```r
 # Read data
