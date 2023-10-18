@@ -543,7 +543,7 @@ def my_task():
     current_run.log_info("Interesting fact")
     current_run.log_warning("Beware!")
     current_run.log_error("Oops...")
-    current_run.log_critical("Red alert!)
+    current_run.log_critical("Red alert!")
 
     # ... do other stuff
 ```
