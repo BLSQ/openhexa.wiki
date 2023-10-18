@@ -87,7 +87,7 @@ The following table shows, for each connection type, the associated method name 
 | PostgreSQL          | postgresql_connection |  `username` <br> `password` <br> `host` <br> `port` <br>`db_name`  |
 | Amazon S3 Bucket    | s3_connection         |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`      |
 | Google Cloud Bucket | gcs_connection        |  `bucket_name` <br> `service_account_key`                          |
-| Iaso                | iaso_connection       |  `api_url` <br> `username` <br> `password`                         | 
+| Iaso                | iaso_connection       |  `url` <br> `username` <br> `password`                             | 
 | Custom              | custom_connection     |  See below                                                         |
 
 You can then use the `workspace` helper to fetch a connection:
