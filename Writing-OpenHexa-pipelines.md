@@ -530,7 +530,23 @@ SELECT * FROM transformed;
 
 ## Logging messages
 
-TBC
+You can use the `current_run` helper to push messages from your pipeline code to the OpenHexa backend. Those messages will be available in the "Messages" section of your pipeline run in the OpenHexa web interface.
+
+<img width="1455" alt="Pipeline messages" src="https://github.com/BLSQ/openhexa/assets/690667/945bd08d-956d-4be7-b178-150ffae6f945">
+
+Sending message can be done using one of the `current_run` logger methods:
+
+```python
+@my_pipeline.task
+def my_task():
+    current_run.log_debug("1-2 check")
+    current_run.log_info("Interesting fact")
+    current_run.log_warning("Beware!")
+    current_run.log_error("Oops...")
+    current_run.log_critical("Red alert!)
+
+    # ... do other stuff
+```
 
 # Pipeline parameters
 
