@@ -53,7 +53,25 @@ Every workspace comes with a ready-to-use [PostgreSQL](https://www.postgresql.or
 
 The OpenHexa SDK doesn't do much for database operations ; it simply allows you to easily get the database credentials, that you can then use however you see fit using your favourites libraries.
 
-Reading from or writing to the workspace database can be done using the `workspace` helper.
+Reading from or writing to the workspace database can be done using the `workspace` helper:
+
+```python
+import os
+import pandas as pd
+from sqlalchemy import create_engine
+from openhexa.sdk import workspace
+
+# Create a SQLAlchemy engine
+engine = create_engine(workspace.database_url)
+
+# Read data
+pd.read_sql("SELECT * FROM covid_data", con=engine)
+
+# Write data
+df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
+df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id")
+pd.read_sql("SELECT * FROM a_new_table", con=engine)
+```
 
 # Working with datasets
 
