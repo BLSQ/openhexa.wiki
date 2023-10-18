@@ -47,6 +47,14 @@ One example of such a scenario is opening a file and performing a large number o
 - Building the file content in-memory and writing it in a single pass
 - Using the `tmp` directory for the append writes, and copying the file to the `workspace` directory afterwards
 
+# Using the workspace database
+
+Every workspace comes with a ready-to-use [PostgreSQL](https://www.postgresql.org/) database. You can find general information regarding this database in the [user manual](https://github.com/BLSQ/openhexa/wiki/User-manual#using-the-workspaces-database).
+
+The OpenHexa SDK doesn't do much for database operations ; it simply allows you to easily get the database credentials, that you can then use however you see fit using your favourites libraries.
+
+Reading from or writing to the workspace database can be done using the `workspace` helper.
+
 # Working with datasets
 
 You can't create datasets using the SDK for now - you can only create versions and add files to versions.
