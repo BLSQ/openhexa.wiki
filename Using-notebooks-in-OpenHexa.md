@@ -66,18 +66,7 @@ https://github.com/BLSQ/openhexa/assets/690667/49e53c15-c251-4283-9450-94ae9bdff
 
 As the workspace database is a standard [PostgreSQL](https://www.postgresql.org/) database, you can use any library that supports PostgreSQL to use it in a notebook.
 
-Your notebook server is launched with a series of environment variables that you can use to build a connection:
-
-- `WORKSPACE_DATABASE_DB_NAME`
-- `WORKSPACE_DATABASE_USERNAME`
-- `WORKSPACE_DATABASE_PASSWORD`
-- `WORKSPACE_DATABASE_PORT`
-- `WORKSPACE_DATABASE_HOST`
-- `WORKSPACE_DATABASE_URL` (in the `postgresql://username:password@host:port/db_name` format)
-
-https://github.com/BLSQ/openhexa/assets/690667/6bb41ef3-7a04-4d52-8549-ff3548c7a84f
-
-## Code samples
+If you use Python, the recommended way to fetch the database credentials is using the [OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-the-workspace-database).
 
 Here is a minimal Python example (with [SQLAlchemy](https://www.sqlalchemy.org/)) to get you started:
 
@@ -85,9 +74,10 @@ Here is a minimal Python example (with [SQLAlchemy](https://www.sqlalchemy.org/)
 import os
 import pandas as pd
 from sqlalchemy import create_engine
+from openhexa.sdk import workspace
 
 # Create a SQLAlchemy engine
-engine = create_engine(os.environ["WORKSPACE_DATABASE_URL"])
+engine = create_engine(workspace.database_url)
 
 # Read data
 pd.read_sql("SELECT * FROM covid_data", con=engine)
@@ -98,7 +88,9 @@ df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id")
 pd.read_sql("SELECT * FROM a_new_table", con=engine)
 ```
 
-A similar example using R and [DBI](https://dbi.r-dbi.org/):
+As we don't have a SDK for R yet, you will need to use environment variables to get the database credentials using R.
+
+Here is how you can do it using [DBI](https://dbi.r-dbi.org/):
 
 ```r
 # Initial connection
