@@ -77,7 +77,7 @@ pd.read_sql("SELECT * FROM a_new_table", con=engine)
 
 # Using connections
 
-The `workspace` helper offers several tools for accessing the different [connections](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) available in OpenHexa:
+The `workspace` helper offers several tools for accessing the different [connections](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) available in OpenHexa.
 
 The following table shows, for each connection type, the associated method name on the `workspace` helper, and the available fields:
 
