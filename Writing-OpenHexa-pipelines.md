@@ -426,7 +426,7 @@ Let's use `openhexa pipelines push` once again and run the new pipeline version 
 
 ## Using connections
 
-The `workspace` helper offers several tools for connecting to external systems. Please refer to the [OpenHexa SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-connections) for more information about how to use connections in Python, and to the [User manual](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) for general information usage about connections.
+Please refer to the [OpenHexa SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-connections) for more information about how to use connections in Python, and to the [User manual](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) for general information usage about connections.
 
 When developing your pipeline locally, inside the `workspace.yaml` configuration file you can add multiple connections under the `connections` section (this `workspace.yaml` file won't be used online ; the actual connections configured within the workspace will be used instead).
 
