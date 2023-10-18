@@ -81,8 +81,8 @@ The `workspace` helper offers several tools for accessing the different [connect
 
 The following table shows, for each connection type, the associated method name on the `workspace` helper, and the available fields:
 
-|  Type               |  Method name          |   Field(s)                                            
-| --------------------------------------------| -------------------------------------------------------------------|
+|  Type               |  Method name          |   Field(s)                                                         |
+| ------------------- | --------------------- | ------------------------------------------------------------------ |
 | DHIS2               | dhis2_connection      |  `url` <br> `username` <br> `password`                             |
 | PostgreSQL          | postgresql_connection |  `username` <br> `password` <br> `host` <br> `port` <br>`db_name`  |
 | Amazon S3 Bucket    | s3_connection         |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`      |
