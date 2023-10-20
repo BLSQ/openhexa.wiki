@@ -675,6 +675,15 @@ Great! Let's push this pipeline to the cloud so that we can run it with the web 
 
 <img width="618" alt="Screenshot 2023-04-28 at 16 35 15" src="https://user-images.githubusercontent.com/690667/235177316-4208df73-ec63-46ad-9cc3-1cef9d19e5c3.png">
 
+## Scheduling and parameters
+
+OpenHexa allows you to [schedule](https://github.com/BLSQ/openhexa/wiki/User-manual#scheduling-pipelines) pipelines so that they run automatically at predefined intervals.
+
+As it is not (yet) possible to provide parameters when setting a schedule, a pipeline can only be scheduled if:
+
+- It has no parameters
+- All its parameters are optional (a parameter is optional if `required` is `False` or if `default` is not `None`)
+
 # Recipes
 
 ## Running the pipeline using Docker
