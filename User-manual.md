@@ -140,6 +140,8 @@ You also have the possibility to chose which workspace members (including yourse
 
 https://github.com/BLSQ/openhexa/assets/690667/d00102af-9bae-4db4-9be9-8d43396656ba
 
+As you cannot provide parameters when scheduling a pipeline, you will only be able to schedule a pipeline if it has no parameter or if all its parameters are optional (see the [relevant documentation](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#scheduling-and-parameters) in the pipelines writing guide).
+
 ## Pipeline timeouts
 
 All pipelines will time out after a specific duration, which means that long-running workflows might be interrupted. The exact duration depends on the configuration of your OpenHexa instance. The standard configuration sets the timeout at **4 hours**, and allows pipeline authors to [change this value](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#pipeline-timeouts) up to a maximum of **12 hours**.
