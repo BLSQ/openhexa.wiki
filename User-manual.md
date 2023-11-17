@@ -183,6 +183,28 @@ As long as you are a workspace admin, you can also easily change the privilege l
 
 https://github.com/BLSQ/openhexa/assets/690667/ceda5d1e-52a1-44ae-82e2-614fac4fca5d
 
+## Roles and permissions
+
+The actions that a user can take within a workspace is determined by their role. The following table summarizes the permissions for each role:
+
+| Features                     | Viewers | Editors | Admins |
+|‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒|‒‒‒‒‒‒‒‒‒|‒‒‒‒‒‒‒‒‒|‒‒‒‒‒‒‒‒|
+| Read & download files        | ✅      | ✅      | ✅      |
+| Write files                  | ‒       | ✅      | ✅      |
+| View database content        | ✅      | ✅      | ✅      |
+| View database credentials    | ‒       | ✅      | ✅      |
+| Write to database            | ‒       | ✅      | ✅      |
+| Regenerate database password | ‒       | ‒       | ✅      |
+| Read & download datasets     | ✅      | ✅      | ✅      |
+| Write datasets               | ‒       | ✅      | ✅      |
+| Use connections              | ‒       | ✅      | ✅      |
+| Manage connections           | ‒       | ‒       | ✅      |
+| Launch pipelines             | ✅      | ✅      | ✅      |
+| Create pipelines             | ‒       | ✅      | ✅      |
+| Use notebooks                | ‒       | ✅      | ✅      |
+| Update workspace description | ‒       | ✅      | ✅      |
+| Manage & invite users        | ‒       | ‒       | ✅      |
+
 ## Regenerating the workspace database password
 
 When a workspace is created, a database is automatically provisioned, along with a username and a password.
