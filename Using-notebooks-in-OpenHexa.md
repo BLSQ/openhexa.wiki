@@ -69,7 +69,8 @@ https://github.com/BLSQ/openhexa/assets/690667/49e53c15-c251-4283-9450-94ae9bdff
 
 # Using the workspace database
 
-As the workspace database is a standard [PostgreSQL](https://www.postgresql.org/) database, you can use any library that supports PostgreSQL to use it in a notebook.
+As the workspace database is a standard [PostgreSQL](https://www.postgresql.org/) database, you can use any library 
+that supports PostgreSQL to use it in a notebook.
 
 If you use Python, the recommended way to fetch the database credentials is using the [OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-the-workspace-database).
 
@@ -78,7 +79,7 @@ Here is a minimal Python example (with [SQLAlchemy](https://www.sqlalchemy.org/)
 ```python
 import os
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, Integer
 from openhexa.sdk import workspace
 
 # Create a SQLAlchemy engine
@@ -89,9 +90,14 @@ pd.read_sql("SELECT * FROM covid_data", con=engine)
 
 # Write data
 df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
-df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id")
+df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id", 
+          chunksize=100, dtype={"id": Integer(), "foo": Integer(), "bar": Integer()})
 pd.read_sql("SELECT * FROM a_new_table", con=engine)
 ```
+
+Note that we use the optional `chunksize` and `dtype` arguments: `chunksize` allows you to control the number of 
+rows to be written in each batch (to optimize memory usage), and `dtype` to explicitly specify PostgreSQL column types 
+and avoid conversion issues caused by the default type guessing behaviour.
 
 As we don't have a SDK for R yet, you will need to use environment variables to get the database credentials using R.
 

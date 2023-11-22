@@ -366,7 +366,7 @@ from time import sleep
 import pandas as pd
 
 from openhexa.sdk import current_run, pipeline, workspace
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, Integer, String
 
 
 @pipeline("simple-etl", name="Simple ETL")
@@ -411,7 +411,8 @@ def load(transformed_data):
     current_run.add_file_output(output_path)
 
     engine = create_engine(workspace.database_url)
-    transformed_data.to_sql("transformed", if_exists="replace", con=engine)
+    transformed_data.to_sql("transformed", if_exists="replace", con=engine,
+                            chunksize=100, dtype={"id": Integer(), "first_name": String(), "last_name": String()})
     current_run.add_database_output("transformed")
 
 
@@ -424,6 +425,19 @@ Run the pipeline using `python pipeline.py`, and you can then query your local d
 ```sql
 SELECT * FROM transformed;
 ```
+
+In this example, we use the 
+[`pandas.Dataframe.to_sql`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html) method to write
+data to the workspace database. You are of course free to use any other library that can connect to a PostgreSQL 
+database.
+
+By default, all rows will be written at once when calling `to_sql()`, which can result in high memory usage.
+Hence, we encourage the usage of the `chunksize` argument like in the above example, which allows you to choose the 
+number of rows in each batch to be written at a time.
+
+We also encourage you to use the `dtype` argument to explicitly specify the PostgreSQL column types. 
+If you don't, pandas will try to guess the Postgres column types from the pandas dataframe column types, which
+can lead to unexpected type conversions.
 
 If all goes well, you should see the transformed data in the table content.
 
