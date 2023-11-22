@@ -95,7 +95,7 @@ df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id",
 pd.read_sql("SELECT * FROM a_new_table", con=engine)
 ```
 
-Note that we use the optional `chunksize` and `dtype` arguments: `chunksize` allows you to control the number of 
+Note that we use the optional `chunksize` and `dtype` arguments: `chunksize` to control the number of 
 rows to be written in each batch (to optimize memory usage), and `dtype` to explicitly specify PostgreSQL column types 
 and avoid conversion issues caused by the default type guessing behaviour.
 
