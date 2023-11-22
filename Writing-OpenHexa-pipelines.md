@@ -661,7 +661,17 @@ As you can see, adding parameter to your pipeline is as simple as decorating you
 
 This decorator requires a `code` as its first argument: this will be used as the argument passed to the pipeline function.
 
-The `@parameter` decorator also requires the `type` keyword argument, which should be a basic Python scalar type (`int`, `float`, `str` or `bool`).
+The `@parameter` decorator also requires the `type` keyword argument, which should be either 
+
+- a basic Python scalar type (`int`, `float`, `str` or `bool`)
+- an OpenHexa connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
+
+When using connection types in parameters, the corresponding connection instance will be automatically passed tp your  
+pipeline function (though the `workspace.yaml` file when developing locally, and the actual connections configured
+within when running the pipeline in online).
+
+Connection parameters can be useful when you want to use the same pipeline code in different workspaces, or when you 
+want to be able to run your pipeline with connections for test environments.
 
 The following keyword arguments are optional:
 - `name`: A human-readable name to be used for the form label in the web interface
@@ -670,6 +680,8 @@ The following keyword arguments are optional:
 - `default`: an optional default value
 - `required`: whether the parameter is required, `True` by default
 - `multiple` whether the arguments should accept a list of values rather than a single value, `False` by default
+
+Note that connection parameter types do not support the `multiple` and `choices` arguments.
 
 Now that our pipeline accepts parameter, let's run it with a valid configuration. The pipeline runner expects the configuration to be provided as a valid JSON string using the `-c` argument:
 
@@ -688,6 +700,96 @@ python pipeline.py -f sample_config.json
 Great! Let's push this pipeline to the cloud so that we can run it with the web interface.
 
 <img width="618" alt="Screenshot 2023-04-28 at 16 35 15" src="https://user-images.githubusercontent.com/690667/235177316-4208df73-ec63-46ad-9cc3-1cef9d19e5c3.png">
+
+let's look at another example of pipeline with connection parameters:
+
+```python
+import hashlib
+import json
+from time import sleep
+import pandas as pd
+
+from openhexa.sdk import current_run, pipeline, workspace, parameter
+from openhexa.sdk.workspaces.connection import PostgreSQLConnection
+from sqlalchemy import create_engine
+
+
+@pipeline("simple-etl", name="Simple ETL")
+@parameter("user_ids", name="User IDs", type=int, multiple=True)
+@parameter(
+    "activity_name",
+    name="Activity name",
+    choices=["Activity 1", "Activity 2", "Activity 3"],
+    type=str,
+    required=False
+)
+@parameter("anonymize", name="Anonymize data", help="Hash the user first and last names", type=bool, default=True)
+@parameter("postgres_connection", name="Postgres Connection identifier", type=PostgreSQLConnection, required=True)
+def simple_etl(user_ids, activity_name, anonymize, postgres_connection):
+    people_data = extract_people_data(user_ids)
+    activity_data = extract_activity_data(activity_name)
+    transformed_data = transform(people_data, activity_data, anonymize)
+    load(transformed_data, postgres_connection)
+
+
+@simple_etl.task
+def extract_people_data(user_ids):
+    current_run.log_info(f"Extracting people data (ids {','.join(str(uid) for uid in user_ids)})...")
+    sleep(2)  # Let's pretend we are querying an external system
+
+    df = pd.DataFrame([{"id": 1, "first_name": "Mary", "last_name": "Johnson"},
+                       {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
+                       {"id": 3, "first_name": "Taylor", "last_name": "Smith"}])
+    df = df[df["id"].isin(user_ids)]
+
+    return df.set_index("id")
+
+
+@simple_etl.task
+def extract_activity_data(activity_name):
+    current_run.log_info(f"Extracting activity data ({activity_name if activity_name is not None else 'all'})...")
+    with open(f"{workspace.files_path}/activities.json", "r") as activities_file:
+        df = pd.DataFrame(json.load(activities_file)["activities"])
+
+    if activity_name is not None:
+        df = df[df["activity"] == activity_name]
+
+    return df.set_index("id")
+
+
+@simple_etl.task
+def transform(people_data, activity_data, anonymize):
+    current_run.log_info(f"Transforming data ({'anonymized' if anonymize else 'not anonymized'})...")
+    combined_df = activity_data.join(people_data, on="person").reset_index()
+
+    combined_df["user"] = combined_df["first_name"] + " " + combined_df["last_name"]
+    if anonymize:
+        combined_df["user"] = combined_df["user"].apply(lambda u: hashlib.sha256(u.encode("utf-8")).hexdigest())
+    combined_df = combined_df.drop(columns=["first_name", "last_name"])
+
+    return combined_df
+
+
+@simple_etl.task
+def load(transformed_data, postgres_connection):
+    current_run.log_info(f"Loading data ({len(transformed_data)} records)")
+
+    output_path = f"{workspace.files_path}/transformed.csv"
+    transformed_data.to_csv(output_path)
+    current_run.add_file_output(output_path)
+
+    engine = create_engine(postgres_connection.url)
+    transformed_data.to_sql("transformed", if_exists="replace", con=engine)
+    current_run.add_database_output("transformed")
+
+
+if __name__ == "__main__":
+    simple_etl()
+```
+
+When running the pipeline using the web interface, you can now select the PostgreSQL connection to use:
+
+(insert image)
 
 ## Scheduling and parameters
 
