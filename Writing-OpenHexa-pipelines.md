@@ -789,7 +789,7 @@ if __name__ == "__main__":
 
 When running the pipeline using the web interface, you can now select the PostgreSQL connection to use:
 
-(insert image)
+![connection parameter](https://github.com/BLSQ/openhexa/assets/690667/6ee83fb9-08a5-4ac2-a7cb-ec981d3b0fc3)
 
 ## Scheduling and parameters
 
