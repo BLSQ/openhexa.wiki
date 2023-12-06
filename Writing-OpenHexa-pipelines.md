@@ -709,8 +709,7 @@ import json
 from time import sleep
 import pandas as pd
 
-from openhexa.sdk import current_run, pipeline, workspace, parameter
-from openhexa.sdk.workspaces.connection import PostgreSQLConnection
+from openhexa.sdk import current_run, pipeline, workspace, parameter, PostgreSQLConnection
 from sqlalchemy import create_engine
 
 
