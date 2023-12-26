@@ -48,9 +48,7 @@ cp .env.dist .env
 docker network create openhexa
 docker compose build
 docker compose run app fixtures
-docker compose run app manage tailwind install
-docker compose run app manage tailwind build
-docker compose up --profile pipelines
+docker compose --profile pipelines up
 ```
 
 Two URL endpoints are now exposed locally on the port `8000`:
