@@ -53,6 +53,7 @@ def extract_data(slug_name, session, endpoint, parameters):
     else:
         print('Success!')
         if parameters["format"] == 'json':
+            #print(r.json()) to visualize the json structure and use the right key
             res = r.json()["orgUnits"] #this line must be adapted to the json structure of the response. 
             res = pd.DataFrame.from_records(res)
         elif parameters["format"] == 'csv': #this is not always possible, depending on the API configuration
