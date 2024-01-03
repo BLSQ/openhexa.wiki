@@ -1,4 +1,4 @@
-🚧 This guide is not complete yet, please refer to the [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa) and [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines) pages for technical guidance
+🚧 This guide is not complete yet, please refer to the [Using notebooks in OpenHEXA](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA) and [Writing OpenHEXA pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines) pages for technical guidance
 
 # Reading and writing files
 
@@ -9,7 +9,7 @@ In your notebook and pipeline environment, two directories are exposed:
 
 ## The workspace directory
 
-The `workspace` directory is the shared workspace filesystem, this is where most of your work should take place. The content of this directory corresponds to what you can see in the **Files** tab of the OpenHexa interface (see the [File management in workspaces](https://github.com/BLSQ/openhexa/wiki/User-manual#file-management-in-workspaces) section in the user manual for more information).
+The `workspace` directory is the shared workspace filesystem, this is where most of your work should take place. The content of this directory corresponds to what you can see in the **Files** tab of the OpenHEXA interface (see the [File management in workspaces](https://github.com/BLSQ/openhexa/wiki/User-manual#file-management-in-workspaces) section in the user manual for more information).
 
 The workspace filesystem is mounted as a regular filesystem in your notebook and pipeline environments - in other words, there is nothing special to do to work with workspace files (although there are some performance considerations to keep in mind, see below).
 
@@ -53,7 +53,7 @@ Every workspace comes with a ready-to-use [PostgreSQL](https://www.postgresql.or
 
 The [PostGIS](https://postgis.net/) geospatial extension is installed on every workspace database.
 
-The OpenHexa SDK doesn't do much for database operations ; it simply allows you to easily get the database credentials, that you can then use however you see fit using your favourites libraries.
+The OpenHEXA SDK doesn't do much for database operations ; it simply allows you to easily get the database credentials, that you can then use however you see fit using your favourites libraries.
 
 Reading from or writing to the workspace database can be done using the `workspace` helper:
 
@@ -77,7 +77,7 @@ pd.read_sql("SELECT * FROM a_new_table", con=engine)
 
 # Using connections
 
-The `workspace` helper offers several tools for accessing the different [connections](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) available in OpenHexa.
+The `workspace` helper offers several tools for accessing the different [connections](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) available in OpenHEXA.
 
 The following table shows, for each connection type, the associated method name on the `workspace` helper, and the available fields:
 

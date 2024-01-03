@@ -1,8 +1,8 @@
-# OpenHexa user manual
+# OpenHEXA user manual
 
 ## First steps
 
-Once you or someone in your organization has gone through the [installation process](https://github.com/BLSQ/openhexa/wiki/Installation-instructions), you need to complete a few simple steps before being able to use OpenHexa:
+Once you or someone in your organization has gone through the [installation process](https://github.com/BLSQ/openhexa/wiki/Installation-instructions), you need to complete a few simple steps before being able to use OpenHEXA:
 
 1. Create a team
 1. Invite a few users
@@ -14,7 +14,7 @@ Let's go through the process.
 
 First, log-in as the root user created during the installation process.
 
-Then, log in to OpenHexa, and using the user dropdown menu, go to the Admin section.
+Then, log in to OpenHEXA, and using the user dropdown menu, go to the Admin section.
 
 <img width="600" alt="go_to_admin" src="https://user-images.githubusercontent.com/690667/192486908-08c32cdf-6f4c-4b45-ba1f-50232e8b0734.png">
 
@@ -46,7 +46,7 @@ After saving the credentials, go to `DHIS2 connector > DHIS2 Instances` and clic
 
 <img width="600" alt="Screenshot 2022-09-27 at 14 21 06" src="https://user-images.githubusercontent.com/690667/192525063-257b2fc7-69c0-4bdb-8fe0-494939fd6fa7.png">
 
-You just need to select the API credentials created above, provide the API URL and a name for the instance. Save the form and you are done : you have added your first datasources in OpenHexa.
+You just need to select the API credentials created above, provide the API URL and a name for the instance. Save the form and you are done : you have added your first datasources in OpenHEXA.
 
 You may want to add other data sources at this point, for example an AWS S3 bucket - the process is almost the same as for a DHIS2 instance, except for the credentials part.
 
@@ -56,7 +56,7 @@ The **data catalog** can be used to explore and search for data across your data
 
 ### Exploring data
 
-Simply go to the main OpenHexa interface (i.e leave the admin panel if you are still there) and go to `Catalog`.
+Simply go to the main OpenHEXA interface (i.e leave the admin panel if you are still there) and go to `Catalog`.
 
 From then, you can see the list of connected datasources, and explore them in a drill-down fashion.
 
@@ -65,7 +65,7 @@ From then, you can see the list of connected datasources, and explore them in a 
 
 ### Searching for data
 
-To use the OpenHexa search engine, simply click on search in the main menu or press `CMD-K`, which will open the *quick search* modal. From there, you can either:
+To use the OpenHEXA search engine, simply click on search in the main menu or press `CMD-K`, which will open the *quick search* modal. From there, you can either:
 
 - Enter a search term and browse the results within the search modal
 - Switch to advanced search
@@ -81,7 +81,7 @@ The notebooks environment is a customized [Jupyter](https://jupyter.org/) enviro
 
 For most of the features, you can refer to the [official Jupyterlab documentation](https://jupyterlab.readthedocs.io/en/stable/).
 
-OpenHexa brings a few useful additions to the standard Jupyter features:
+OpenHEXA brings a few useful additions to the standard Jupyter features:
 
 - Mounting of S3 / GCS buckets in your Jupyter server filesystem for easier data access
 - Provisioning of environment variables for the credentials of your datasources
@@ -95,7 +95,7 @@ Additionally, the datasource pages in the data catalog usually provide code samp
 
 🚧 *This section is still a work in progress*
 
-OpenHexa uses [Apache Airflow](https://airflow.apache.org/) to run data pipelines behind the scenes.
+OpenHEXA uses [Apache Airflow](https://airflow.apache.org/) to run data pipelines behind the scenes.
 
 Before being able to use a data pipeline, you need :
 
@@ -103,7 +103,7 @@ Before being able to use a data pipeline, you need :
 - To configure a DAG Template and one or more DAGs using the admin panel in the `Airflow Connector` section
 - To configure the datasources that the pipeline can access (in `Airflow Connector > Dag authorized datasources`)
 
-One your DAG has been configured properly, you can view the corresponding pipeline in the main OpenHexa interface and run it with the desired configuration.
+One your DAG has been configured properly, you can view the corresponding pipeline in the main OpenHEXA interface and run it with the desired configuration.
 
 <img width="600" alt="Screenshot 2022-09-28 at 12 10 48" src="https://user-images.githubusercontent.com/690667/192753050-9a305bd3-6fe7-49d8-9ecb-d52ea8d0670f.png">
 

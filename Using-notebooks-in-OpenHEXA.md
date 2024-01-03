@@ -1,29 +1,29 @@
-The notebooks component of OpenHexa is a customized [Jupyter](https://jupyter.org/) deployment.
+The notebooks component of OpenHEXA is a customized [Jupyter](https://jupyter.org/) deployment.
 
 Jupyter is a flexible integrated development environment built around notebooks – documents that combine code, documentation, data and rich visualizations. It provides a fast interactive environment for prototyping and explaining code, exploring and visualizing data, and sharing ideas with others. For more information about the Jupyter stack, please refer to the [official Jupyter documentation](https://docs.jupyter.org/en/latest/).
 
-You can use notebooks in OpenHexa for a variety of purposes, such as :
+You can use notebooks in OpenHEXA for a variety of purposes, such as :
 
 - Explore and perform a preliminary analysis of a dataset
 - Explain and illustrate an algorithm or a data model in a [literate programming](https://en.wikipedia.org/wiki/Literate_programming) fashion
 - Prototype a visualization dashboard
 
-There are a few scenarios where you might consider using [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/User-manual#using-pipelines) instead:
+There are a few scenarios where you might consider using [OpenHEXA data pipelines](https://github.com/BLSQ/openhexa/wiki/User-manual#using-pipelines) instead:
 
 - If you want to allow non-technical users to launch a data processing workflows using a web interface
 - If you want to schedule a data workflow to run at specific points in time
 - When you need standard software development practices such as version control or unit tests
 
-The OpenHexa notebooks component works as a standard Jupyter environment, with a few nice additions, such as:
+The OpenHEXA notebooks component works as a standard Jupyter environment, with a few nice additions, such as:
 
 - It comes with a lot of pre-installed libraries
 - The shared workspace filesystem is accessible in the Jupyter file browser
 - The workspace database credentials and the workspaces connections parameters are automatically exposed as environment variables
 
-The present guide will walk you through the specificities of the OpenHexa notebooks environment. You may also find the following two guides interesting:
+The present guide will walk you through the specificities of the OpenHEXA notebooks environment. You may also find the following two guides interesting:
 
-- [Using the OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK): the OpenHexa SDK is a Python library that provides building blocks and helper methods to write code on OpenHexa
-- [Using the OpenHexa Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-Toolbox): the OpenHexa toolbox is a collection of utilities that can assist you in health data science integration and analysis workflows
+- [Using the OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK): the OpenHEXA SDK is a Python library that provides building blocks and helper methods to write code on OpenHEXA
+- [Using the OpenHEXA Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-Toolbox): the OpenHEXA toolbox is a collection of utilities that can assist you in health data science integration and analysis workflows
 
 # Using the workspace filesystem
 
@@ -34,7 +34,7 @@ When launching the notebooks environment, you can see that the Jupyter filesyste
 
 You can only write data in these two directories: **it is not possible to create files or directories at the root** of the filesystem.
 
-Please refer to the [SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#reading-and-writing-files) for more information about the `workspace` and `tmp` directories and how to use them using Python (for R users, refer to the code sample below, as we don't have a SDK for R yet).
+Please refer to the [SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#reading-and-writing-files) for more information about the `workspace` and `tmp` directories and how to use them using Python (for R users, refer to the code sample below, as we don't have a SDK for R yet).
 
 https://github.com/BLSQ/openhexa/assets/690667/8f279c1f-c371-490f-a04f-84a97b028859
 
@@ -72,7 +72,7 @@ https://github.com/BLSQ/openhexa/assets/690667/49e53c15-c251-4283-9450-94ae9bdff
 As the workspace database is a standard [PostgreSQL](https://www.postgresql.org/) database, you can use any library 
 that supports PostgreSQL to use it in a notebook.
 
-If you use Python, the recommended way to fetch the database credentials is using the [OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-the-workspace-database).
+If you use Python, the recommended way to fetch the database credentials is using the [OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#using-the-workspace-database).
 
 Here is a minimal Python example (with [SQLAlchemy](https://www.sqlalchemy.org/)) to get you started:
 
@@ -127,9 +127,9 @@ df <- dbReadTable(con, "another_table")
 
 Once you have added a new [connection](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections), you ill be able to access its parameters in your Jupyter environment through the SDK (or using environment variables if you are using R).
 
-Please refer to the [OpenHexa SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-connections) for more information about how to use connections in Python, and to the [User manual](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) for general information usage about connections.
+Please refer to the [OpenHEXA SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#using-connections) for more information about how to use connections in Python, and to the [User manual](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) for general information usage about connections.
 
-⚠️ Connection environment variables are only injected when your Jupyter server starts. If your Jupyter server is already running, you will have to [restart it](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#restarting-your-jupyter-server) to be able to access the environment new variables.
+⚠️ Connection environment variables are only injected when your Jupyter server starts. If your Jupyter server is already running, you will have to [restart it](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA#restarting-your-jupyter-server) to be able to access the environment new variables.
 
 Here is how you can access connection parameters using Python:
 
@@ -161,7 +161,7 @@ For now, you will have to:
 1. Open the Jupyterhub control panel (`File > Hub Control Panel`, will open in a new window or tab)
 1. Find you server in the list of running servers (each server in the list correspond to a workspace ; the server you are looking for is in the "running" state and its name should match the URL in your browser address bar)
 1. Click on `stop`
-1. Close the Hub Control panel tab, go back to the OpenHexa notebooks screen and reload the page
+1. Close the Hub Control panel tab, go back to the OpenHEXA notebooks screen and reload the page
 
 https://github.com/BLSQ/openhexa/assets/690667/18a6adfe-f44f-4bac-a71f-9127657a19d6
 
@@ -175,9 +175,9 @@ If you need to browse, download or upload data in an Amazon S3 bucket, the first
 
 Once you have added the connection, you will be able to interact with the bucket in a Jupyter notebook.
 
-While your OpenHexa Jupyter environment comes with [boto3](https://github.com/boto/boto3) pre-installed, for most operations, using [s3fs](https://github.com/fsspec/s3fs) will be easier (`s3fs` is also pre-installed in your environment).
+While your OpenHEXA Jupyter environment comes with [boto3](https://github.com/boto/boto3) pre-installed, for most operations, using [s3fs](https://github.com/fsspec/s3fs) will be easier (`s3fs` is also pre-installed in your environment).
 
-Here is a basic example showing how to use `s3fs` in an OpenHexa notebook:
+Here is a basic example showing how to use `s3fs` in an OpenHEXA notebook:
 
 ```python
 import os
@@ -202,7 +202,7 @@ Once you have added the connection, you will be able to interact with the bucket
 
 The easiest way to interact with GCS is to use [gcsfs](https://github.com/fsspec/gcsfs) (`gcsfs` is pre-installed in your environment).
 
-Here is a basic example showing how to use `gcsfs` in an OpenHexa notebook:
+Here is a basic example showing how to use `gcsfs` in an OpenHEXA notebook:
 
 ```python
 import gcsfs

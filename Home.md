@@ -1,12 +1,12 @@
-Welcome to the OpenHexa wiki!
+Welcome to the OpenHEXA wiki!
 
-# What is OpenHexa?
+# What is OpenHEXA?
 
-OpenHexa is an open-source data integration platform developed by [Bluesquare](https://bluesquarehub.com).
+OpenHEXA is an open-source data integration platform developed by [Bluesquare](https://bluesquarehub.com).
 
 Its goal is to facilitate data integration and analysis workflows, in particular in the context of public health projects.
 
-OpenHexa allows you to:
+OpenHEXA allows you to:
 
 1. Create **workspaces** to group code, data and users
 1. Upload and read files from a **shared filesystem**
@@ -17,20 +17,20 @@ OpenHexa allows you to:
 
 <img width="1363" alt="Workspace homepage" src="https://github.com/BLSQ/openhexa/assets/690667/22a94409-8360-4e69-8a55-c40f71fc5246">
 
-# Using OpenHexa
+# Using OpenHEXA
 
-You can find more information on how to use OpenHexa in the [user manual](https://github.com/BLSQ/openhexa/wiki/User-manual).
+You can find more information on how to use OpenHEXA in the [user manual](https://github.com/BLSQ/openhexa/wiki/User-manual).
 
-We also have specific guides for users who write and run code on OpenHexa:
+We also have specific guides for users who write and run code on OpenHEXA:
 
-- [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa)
-- [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines)
-- [Using the OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK)
-- [Using the OpenHexa Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-Toolbox)
+- [Using notebooks in OpenHEXA](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA)
+- [Writing OpenHEXA pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines)
+- [Using the OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK)
+- [Using the OpenHEXA Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-Toolbox)
 
-# Installing and deploying OpenHexa
+# Installing and deploying OpenHEXA
 
-You can find more information on how to install OpenHexa in the [installation instructions](Installation-instructions). The installation document is not 100% complete yet - don't hesitate to reach out using the [discussions section](https://github.com/BLSQ/openhexa/discussions) if you need assistance.
+You can find more information on how to install OpenHEXA in the [installation instructions](Installation-instructions). The installation document is not 100% complete yet - don't hesitate to reach out using the [discussions section](https://github.com/BLSQ/openhexa/discussions) if you need assistance.
 
 # Comments, questions, feedback?
 

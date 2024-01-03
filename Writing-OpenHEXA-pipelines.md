@@ -1,16 +1,16 @@
-OpenHexa data pipelines provide a way to help you automate data processing and modelization operations.
+OpenHEXA data pipelines provide a way to help you automate data processing and modelization operations.
 
 They are written as Python programs, and offer the following capabilities:
 
 - **Local development:** write your pipelines in your favourite IDE on your laptop before deploying them to the cloud
-- **IO handling:** interact with your OpenHexa workspace filesystem and database, and connect to external data sources
+- **IO handling:** interact with your OpenHEXA workspace filesystem and database, and connect to external data sources
 - **Parallel processing:** define tasks that can be run in parallel
 - **Scheduling:** schedule your pipeline to be run automatically at a specific interval
 
-The present guide will walk you through the creation and the deployment of an OpenHexa pipelines. You may also find the following two guides interesting:
+The present guide will walk you through the creation and the deployment of an OpenHEXA pipelines. You may also find the following two guides interesting:
 
-- [Using the OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK): the OpenHexa SDK is a Python library that provides building blocks and helper methods to write code on OpenHexa
-- [Using the OpenHexa Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-Toolbox): the OpenHexa toolbox is a collection of utilities that can assist you in health data science integration and analysis workflows
+- [Using the OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK): the OpenHEXA SDK is a Python library that provides building blocks and helper methods to write code on OpenHEXA
+- [Using the OpenHEXA Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-Toolbox): the OpenHEXA toolbox is a collection of utilities that can assist you in health data science integration and analysis workflows
 
 # Quickstart
 
@@ -23,7 +23,7 @@ python -m venv venv
 source venv/bin/activate
 ```
 
-To write an OpenHexa pipeline, you need to install the [OpenHexa SDK](https://pypi.org/project/openhexa.sdk/):
+To write an OpenHEXA pipeline, you need to install the [OpenHEXA SDK](https://pypi.org/project/openhexa.sdk/):
 
 ```shell
 pip install --upgrade openhexa.sdk
@@ -36,8 +36,8 @@ a new pipeline:
 openhexa pipelines init "Simple ETL"
 ```
 
-Great! As you can see in the console output, the OpenHexa CLI has created a new directory, which contains the basic 
-structure required for an OpenHexa pipeline. You can now `cd` in the new pipeline directory and run the pipeline:
+Great! As you can see in the console output, the OpenHEXA CLI has created a new directory, which contains the basic 
+structure required for an OpenHEXA pipeline. You can now `cd` in the new pipeline directory and run the pipeline:
 
 ```shell
 cd simple_etl
@@ -47,11 +47,11 @@ python pipeline.py
 Congratulations! You have successfully run your first pipeline locally.
 
 If you inspect the actual pipeline code, you will see that it doesn't do a lot of things, but it is still a perfectly 
-valid OpenHexa pipeline.
+valid OpenHEXA pipeline.
 
-Let's publish to an actual OpenHexa workspace so that it can run online.
+Let's publish to an actual OpenHEXA workspace so that it can run online.
 
-Using the OpenHexa web interface, within a workspace, navigate to the Pipelines tab and click on "Create".
+Using the OpenHEXA web interface, within a workspace, navigate to the Pipelines tab and click on "Create".
 
 Copy the command displayed in the popup in your terminal:
 
@@ -61,7 +61,7 @@ openhexa workspaces add <workspace>
 
 You will be prompted for an authentication token, you can find it in the popup as well.
 
-In case you have already configured one or more OpenHexa workspaces before, you can view the configured workspaces using the `openhexa workspaces list` command, and you can switch to another workspace using the `openhexa workspaces activate <workspace>` command.
+In case you have already configured one or more OpenHEXA workspaces before, you can view the configured workspaces using the `openhexa workspaces list` command, and you can switch to another workspace using the `openhexa workspaces activate <workspace>` command.
 
 If for some reason you need to update your workspace token, you can run the `openhexa workspaces add` command again, even if the workspace has already been added, the CLI will prompt you for a token that will replace the previous one.
 
@@ -72,17 +72,17 @@ openhexa pipelines push
 ```
 
 As it is the first time, the CLI will ask you to confirm the creation operation. After confirmation the console will 
-output the link to the pipeline screen in the OpenHexa interface.
+output the link to the pipeline screen in the OpenHEXA interface.
 
-You can now open the link and run the pipeline using the OpenHexa web interface.
+You can now open the link and run the pipeline using the OpenHEXA web interface.
  
 <img width="622" alt="Screenshot 2023-04-28 at 16 29 14" src="https://user-images.githubusercontent.com/690667/235177254-e70b0f97-b0b0-4fb0-b412-5045cf5f8bb2.png">
 
-# Anatomy of an OpenHexa pipeline
+# Anatomy of an OpenHEXA pipeline
 
 ## Pipeline directory structure
 
-Let's have a closer look at the resources created by the `openhexa pipelines init` to get a better understanding of how OpenHexa pipelines are built. Within the `simple_etl` directory:
+Let's have a closer look at the resources created by the `openhexa pipelines init` to get a better understanding of how OpenHEXA pipelines are built. Within the `simple_etl` directory:
 
 ```shell
 ls -la 
@@ -95,14 +95,14 @@ You can see that the following files/directories have been created:
 - `workspace`: a directory that you can use to simulate the workspace filesystem that is available online
 - `workspace.yaml`: the development workspace configuration file - more on this later
 
-At this point, it is worth mentioning that to have a valid OpenHexa pipeline, you need:
+At this point, it is worth mentioning that to have a valid OpenHEXA pipeline, you need:
 
 1. A directory for the pipeline (one pipeline by directory)
 1. A `pipeline.py` Python module (this script can import other modules but the pipeline declaration has to reside in the `pipeline.py` file
 
 ## Pipelines and tasks
 
-Let's open the `pipeline.py` file to see how an OpenHexa pipeline should be coded.
+Let's open the `pipeline.py` file to see how an OpenHEXA pipeline should be coded.
 
 As you can see, the pipeline doesn't do much at this point:
 
@@ -136,7 +136,7 @@ This example is quite basic, but it illustrates how you can coordinate the diffe
 
 Each task is evaluated as soon as the pipeline is decorated by the `@pipeline`decorator, but the actual task will only be executed when the pipeline is run (in our example, through the `simple_etl()` call at the bottom of the file).
 
-The return values of each task is stored in a variable at runtime, and can be passed to the next task as a parameter: this is how the task execution dependencies are determined (an OpenHexa pipeline is actually a [Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)).
+The return values of each task is stored in a variable at runtime, and can be passed to the next task as a parameter: this is how the task execution dependencies are determined (an OpenHEXA pipeline is actually a [Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)).
 
 Let's modify our pipeline to illustrate this further. While we're at it, we'll turn this pipeline into something that actually looks like a proper ETL pipeline.
 
@@ -221,9 +221,9 @@ You are free to organize your pipeline and tasks as you see fit, as long as you 
 
 ## Pipeline timeouts
 
-All pipelines will time out after a specific duration. When a pipeline times out, the underlying Python process will be killed. The exact duration depends on the configuration of your OpenHexa instance. The standard default timeout is **4 hours**, expressed in seconds.
+All pipelines will time out after a specific duration. When a pipeline times out, the underlying Python process will be killed. The exact duration depends on the configuration of your OpenHEXA instance. The standard default timeout is **4 hours**, expressed in seconds.
 
-You can chose the timeout for your pipeline using the `timeout` parameter of the `@pipeline` decorator, up to the maximum allowed by your OpenHexa instance configuration. The standard maximum allowed value for timeouts is **12 hours**, expressed in seconds.
+You can chose the timeout for your pipeline using the `timeout` parameter of the `@pipeline` decorator, up to the maximum allowed by your OpenHEXA instance configuration. The standard maximum allowed value for timeouts is **12 hours**, expressed in seconds.
 
 Here is an example of a pipeline configured to time out after 12 hours:
 
@@ -242,7 +242,7 @@ def a_task():
 
 # Input/Output
 
-Most data pipelines performs some kind of IO or another. The OpenHexa SDK offers a few utilities that will help you:
+Most data pipelines performs some kind of IO or another. The OpenHEXA SDK offers a few utilities that will help you:
 
 - Read and write files from/to the workspace filesystem
 - Interact with the workspace databases
@@ -250,15 +250,15 @@ Most data pipelines performs some kind of IO or another. The OpenHexa SDK offers
 
 ## Reading and writing files
 
-As OpenHexa pipelines are deployed in a workspace, the [OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK) offers a simple shortcut that will help you work with workspaces files: the `workspace.files_path` property.
+As OpenHEXA pipelines are deployed in a workspace, the [OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK) offers a simple shortcut that will help you work with workspaces files: the `workspace.files_path` property.
 
-The following section will illustrate how to use it in a pipeline, for more information about the workspace filesystem, please refer to the [Reading and writing files](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#reading-and-writing-files) section of the SDK documentation.
+The following section will illustrate how to use it in a pipeline, for more information about the workspace filesystem, please refer to the [Reading and writing files](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#reading-and-writing-files) section of the SDK documentation.
 
 Let's adapt our pipeline so that it:
 
 - reads the activity list from a file in the workspace
 - write the transformed data to the workspace filesystem
-- informs the OpenHexa backend that the transformed data is part of the pipeline output
+- informs the OpenHEXA backend that the transformed data is part of the pipeline output
 
 When running the pipeline online, within a workspace, your pipeline will use the actual workspace filesystem.
 
@@ -344,7 +344,7 @@ As you can see, your output is now visible in the pipeline run screen!
 
 Reading from or writing to the workspace database can also be done using the `workspace` helper.
 
-The following section will illustrate how to use it in a pipeline, for more information about the workspace database, please refer to the [Using the workspace database](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-the-workspace-database) section of the SDK documentation.
+The following section will illustrate how to use it in a pipeline, for more information about the workspace database, please refer to the [Using the workspace database](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#using-the-workspace-database) section of the SDK documentation.
 
 Let's adapt our pipeline to write the transformed data to the workspace database, in addition to storing it as a CSV file.
 
@@ -447,7 +447,7 @@ Let's use `openhexa pipelines push` once again and run the new pipeline version 
 
 ## Using connections
 
-Please refer to the [OpenHexa SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#using-connections) for more information about how to use connections in Python, and to the [User manual](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) for general information usage about connections.
+Please refer to the [OpenHEXA SDK documentation](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#using-connections) for more information about how to use connections in Python, and to the [User manual](https://github.com/BLSQ/openhexa/wiki/User-manual#adding-and-managing-connections) for general information usage about connections.
 
 When developing your pipeline locally, inside the `workspace.yaml` configuration file you can add multiple connections under the `connections` section (this `workspace.yaml` file won't be used online ; the actual connections configured within the workspace will be used instead).
 
@@ -551,7 +551,7 @@ SELECT * FROM transformed;
 
 ## Logging messages
 
-You can use the `current_run` helper to push messages from your pipeline code to the OpenHexa backend. Those messages will be available in the "Messages" section of your pipeline run in the OpenHexa web interface.
+You can use the `current_run` helper to push messages from your pipeline code to the OpenHEXA backend. Those messages will be available in the "Messages" section of your pipeline run in the OpenHEXA web interface.
 
 <img width="1455" alt="Pipeline messages" src="https://github.com/BLSQ/openhexa/assets/690667/945bd08d-956d-4be7-b178-150ffae6f945">
 
@@ -571,7 +571,7 @@ def my_task():
 
 # Pipeline parameters
 
-OpenHexa pipelines can also take parameters. This is especially useful for pipelines that are run manually, using the web interface: users will be able to provide parameters for their pipeline run thanks to an easy-to-use form interface.
+OpenHEXA pipelines can also take parameters. This is especially useful for pipelines that are run manually, using the web interface: users will be able to provide parameters for their pipeline run thanks to an easy-to-use form interface.
 
 Let's modify our pipeline so that it accepts a couple of parameters:
 
@@ -664,7 +664,7 @@ This decorator requires a `code` as its first argument: this will be used as the
 The `@parameter` decorator also requires the `type` keyword argument, which should be either 
 
 - a basic Python scalar type (`int`, `float`, `str` or `bool`)
-- an OpenHexa connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
+- an OpenHEXA connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
 
 When using connection types in parameters, the corresponding connection instance will be automatically passed tp your  
 pipeline function (though the `workspace.yaml` file when developing locally, and the actual connections configured
@@ -792,7 +792,7 @@ When running the pipeline using the web interface, you can now select the Postgr
 
 ## Scheduling and parameters
 
-OpenHexa allows you to [schedule](https://github.com/BLSQ/openhexa/wiki/User-manual#scheduling-pipelines) pipelines so that they run automatically at predefined intervals.
+OpenHEXA allows you to [schedule](https://github.com/BLSQ/openhexa/wiki/User-manual#scheduling-pipelines) pipelines so that they run automatically at predefined intervals.
 
 As it is not (yet) possible to provide parameters when setting a schedule, a pipeline can only be scheduled if:
 
@@ -807,7 +807,7 @@ As it is not (yet) possible to provide parameters when setting a schedule, a pip
  
 If you want to launch a pipeline on your computer and use an environment that is similar to the cloud environment, you can use the `openhexa pipelines run` command.
 
-This command will download the OpenHexa pipelines Docker image, launch a container and run your pipeline code within it.
+This command will download the OpenHEXA pipelines Docker image, launch a container and run your pipeline code within it.
 
 Just as when using `python my_pipeline.py`, you can use `-c` of `-f` to specify the pipeline run config:
 
@@ -818,7 +818,7 @@ openhexa pipelines run some_dir/my_pipeline.py -f sample_config.json
 
 You can omit the path to the pipeline file if you are in a directory that contains a `pipeline.py` file.
 
-By default, this command will run the pipeline using the [`openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) image (which is also the image used in the OpenHexa Jupyter environment). You can specify another image (or tag) using the `--image` option.
+By default, this command will run the pipeline using the [`openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) image (which is also the image used in the OpenHEXA Jupyter environment). You can specify another image (or tag) using the `--image` option.
 
 ## Using Papermill
 

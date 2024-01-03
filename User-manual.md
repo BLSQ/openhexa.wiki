@@ -1,19 +1,19 @@
-This guide will walk you through the main features of the OpenHexa data integration platform.
+This guide will walk you through the main features of the OpenHEXA data integration platform.
 
 It mostly covers the basic concepts as well as the user interface.
 
-If you are a data scientist / analyst / engineer planning to deploy code on the OpenHexa platform, you might be interested in the following guides:
+If you are a data scientist / analyst / engineer planning to deploy code on the OpenHEXA platform, you might be interested in the following guides:
 
-- [Using notebooks in OpenHexa](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa)
-- [Writing OpenHexa pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines)
-- [Using the OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK)
-- [Using the OpenHexa Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-Toolbox)
+- [Using notebooks in OpenHEXA](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA)
+- [Writing OpenHEXA pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines)
+- [Using the OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK)
+- [Using the OpenHEXA Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-Toolbox)
 
 # About workspaces
 
-OpenHexa workspaces are simply a way to group code, data and users. You can think of workspaces as projects or teams depending on your use case.
+OpenHEXA workspaces are simply a way to group code, data and users. You can think of workspaces as projects or teams depending on your use case.
 
-In OpenHexa, everything happens within a workspace.
+In OpenHEXA, everything happens within a workspace.
 
 ## Switching between workspaces
 
@@ -42,7 +42,7 @@ Depending on your privileges within the workspace, you will be able to:
 
 https://github.com/BLSQ/openhexa/assets/690667/cb3ca43d-e699-4b37-87dc-95ffaa9fe3a3
 
-The workspace filesystem can be used in [OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#using-the-workspace-filesystem) and in [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#reading-and-writing-files).
+The workspace filesystem can be used in [OpenHEXA notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA#using-the-workspace-filesystem) and in [OpenHEXA data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines#reading-and-writing-files).
 
 # Using the workspaces database
 
@@ -56,22 +56,22 @@ Depending on your privileges, you will be able to:
 
 https://github.com/BLSQ/openhexa/assets/690667/1e4948cd-5657-4db8-aaef-2199090c6072
 
-The workspace database can be used in [OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#using-the-workspace-database) and in [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#using-the-workspace-database).
+The workspace database can be used in [OpenHEXA notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA#using-the-workspace-database) and in [OpenHEXA data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines#using-the-workspace-database).
 
-You can also use your OpenHexa workspace database as a data source in data visualization / BI tools, such as Tableau or PowerBI: simply copy-paste the connection parameters displayed on the database page into your tool of choice.
+You can also use your OpenHEXA workspace database as a data source in data visualization / BI tools, such as Tableau or PowerBI: simply copy-paste the connection parameters displayed on the database page into your tool of choice.
 
 # Adding and managing connections
 
-Connections are the external data sources that you want to use within a workspace. They serve two purposes in OpenHexa:
+Connections are the external data sources that you want to use within a workspace. They serve two purposes in OpenHEXA:
 
 1. They allow you to safely **store credentials** for external data systems, so that they can be reused in notebooks or in data pipelines
 1. They can be used to **document** which data sources are used within a workspace, and how they are used
 
 https://github.com/BLSQ/openhexa/assets/690667/8fc42f72-e940-4031-95a2-b88fda518383
 
-Connections can be used in [OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa#using-connections) and in [OpenHexa data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#using-connections).
+Connections can be used in [OpenHEXA notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA#using-connections) and in [OpenHEXA data pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines#using-connections).
 
-OpenHexa supports the following connection types:
+OpenHEXA supports the following connection types:
 
 - PosgtreSQL
 - DHIS2
@@ -85,34 +85,34 @@ Using the build-in connection types (PostgreSQL, DHIS2, S3 or GCS) is straightfo
 
 These built-in connection types have two fields in common:
 
-- **Connection name**: this is what OpenHexa will display in the connections screen, you can choose any name you want
+- **Connection name**: this is what OpenHEXA will display in the connections screen, you can choose any name you want
 - **Description**: optional, you may use it to document the purpose of the data source within the workspace
 
 A unique identifier will be added to the connection based on the connection's name.
 
 ## Using custom connections
 
-Custom connections can be useful to store credentials for systems for which OpenHexa has no built-in support.
+Custom connections can be useful to store credentials for systems for which OpenHEXA has no built-in support.
 
 Like the built-in fields, custom connections have a name and an optional description. Apart from these standard fields, you may add any number of field to your custom connection, and flag them as secret if they are sensitive (passwords, API tokens, ...).
 
 # Using notebooks
 
-The OpenHexa notebooks component is built on top of the [Jupyter](https://jupyter.org/) stack.
+The OpenHEXA notebooks component is built on top of the [Jupyter](https://jupyter.org/) stack.
 
-Please refer to the [wiki entry dedicated to OpenHexa notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHexa) for more information.
+Please refer to the [wiki entry dedicated to OpenHEXA notebooks](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA) for more information.
 
 https://github.com/BLSQ/openhexa/assets/690667/302fd09c-f763-42e7-a564-38133df2d25e
 
 # Using pipelines
 
-OpenHexa pipelines can be considered as small data applications. They can be used for a wide variety of scenarios, such as:
+OpenHEXA pipelines can be considered as small data applications. They can be used for a wide variety of scenarios, such as:
 
 - Data processing / ETL (Extract, Transform, Load) operations
-- Automatic generation of PDF or Microsoft word reports based on data hosted in OpenHexa
+- Automatic generation of PDF or Microsoft word reports based on data hosted in OpenHEXA
 - Connecting of different data systems (fetch data from a system, transform it and push it to another system)
 
-OpenHexa pipelines are written as Python programs. This wiki has a [dedicated guide](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines) related to pipelines development.
+OpenHEXA pipelines are written as Python programs. This wiki has a [dedicated guide](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines) related to pipelines development.
 
 ## Launching and monitoring pipelines
 
@@ -120,7 +120,7 @@ Once a data engineer or data scientist has deployed a pipeline in a workspace, a
 
 To run a pipeline, simply chose a pipeline within the workspace and click on the "Run" call-to-action. You can then enter the pipeline parameters, and optionally chose to receive a notification whenever the pipeline has finished running (meaning that it has either completed successfully or failed).
 
-While the pipeline is running, you will be able to monitor its status and read the messages sent by the pipeline to the OpenHexa. Those messages are meant to provide feedback on what is happening in the pipeline ; it is the responsibility of the pipeline developer to implement them.
+While the pipeline is running, you will be able to monitor its status and read the messages sent by the pipeline to the OpenHEXA. Those messages are meant to provide feedback on what is happening in the pipeline ; it is the responsibility of the pipeline developer to implement them.
 
 If the pipeline produces outputs (such as files or entries in workspace database), you will be able to access them once the pipeline has run successfully.
 
@@ -140,15 +140,15 @@ You also have the possibility to chose which workspace members (including yourse
 
 https://github.com/BLSQ/openhexa/assets/690667/d00102af-9bae-4db4-9be9-8d43396656ba
 
-As you cannot provide parameters when scheduling a pipeline, you will only be able to schedule a pipeline if it has no parameter or if all its parameters are optional (see the [relevant documentation](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#scheduling-and-parameters) in the pipelines writing guide).
+As you cannot provide parameters when scheduling a pipeline, you will only be able to schedule a pipeline if it has no parameter or if all its parameters are optional (see the [relevant documentation](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines#scheduling-and-parameters) in the pipelines writing guide).
 
 ## Pipeline timeouts
 
-All pipelines will time out after a specific duration, which means that long-running workflows might be interrupted. The exact duration depends on the configuration of your OpenHexa instance. The standard configuration sets the timeout at **4 hours**, and allows pipeline authors to [change this value](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHexa-pipelines#pipeline-timeouts) up to a maximum of **12 hours**.
+All pipelines will time out after a specific duration, which means that long-running workflows might be interrupted. The exact duration depends on the configuration of your OpenHEXA instance. The standard configuration sets the timeout at **4 hours**, and allows pipeline authors to [change this value](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines#pipeline-timeouts) up to a maximum of **12 hours**.
 
 # Datasets
 
-🔬 _Datasets are an experimental feature in OpenHexa, the implementation has not been stabilized yet and might change significantly_
+🔬 _Datasets are an experimental feature in OpenHEXA, the implementation has not been stabilized yet and might change significantly_
 
 Datasets can be used to share or highlight data in your workspace. They can be useful to:
 
@@ -158,7 +158,7 @@ Datasets can be used to share or highlight data in your workspace. They can be u
 
 Datasets are versioned and thus allow your to track changes in your data over time.
 
-You can create a dataset using the web interface (see below) or using the [OpenHexa SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHexa-SDK#working-with-datasets).
+You can create a dataset using the web interface (see below) or using the [OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#working-with-datasets).
 
 https://github.com/BLSQ/openhexa/assets/690667/f944b8ec-4ae1-47ca-949b-ae574e0d775a
 

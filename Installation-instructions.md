@@ -1,6 +1,6 @@
-# OpenHexa installation instructions
+# OpenHEXA installation instructions
 
-The OpenHexa platform is composed of multiple components, each having it own
+The OpenHEXA platform is composed of multiple components, each having it own
 repository: 
 
 - [BLSQ/openhexa-app](https://github.com/BLSQ/openhexa-app): the
@@ -11,12 +11,12 @@ repository:
   **Notebooks component**, a customized [JupyterHub](https://jupyter.org/hub)
   setup
 
-The recommended way to deploy OpenHexa is to use [Kubernetes](http://kubernetes.io/). For a local development install, we
+The recommended way to deploy OpenHEXA is to use [Kubernetes](http://kubernetes.io/). For a local development install, we
 recommend to use Docker.
 
 ## Development installation
 
-As each component requires a different stack, for local development, we recommend to use Docker. We provide Docker Compose manifest to deploy OpenHexa apps and Notebooks. As for the frontend, it requires a Node local environment to be directly run.
+As each component requires a different stack, for local development, we recommend to use Docker. We provide Docker Compose manifest to deploy OpenHEXA apps and Notebooks. As for the frontend, it requires a Node local environment to be directly run.
 
 In brief, when the 3 components Git repositories have been locally cloned, you can run them in order:
 
@@ -32,7 +32,7 @@ You'll find detailed instructions for local development in each component README
 
 Even if the component is containerized, changing your local working copy will be taken in account.
 
-Below, you'll find a short version to setup quickly a development environment for OpenHexa:
+Below, you'll find a short version to setup quickly a development environment for OpenHEXA:
 
 ### Requirements
 
@@ -76,13 +76,13 @@ npm run dev
 The web app is then served locally on the port `3000`. You can browse and login at `http://localhost:3000`. The default credentials are
 `root@openhexa.org`/`root`.
 
-## Deploying OpenHexa
+## Deploying OpenHEXA
 
-[Kubernetes](https://kubernetes.io/) is the recommended way to deploy OpenHexa.
+[Kubernetes](https://kubernetes.io/) is the recommended way to deploy OpenHEXA.
 
 ### Pre-requisites
 
-To deploy OpenHexa, you will need:
+To deploy OpenHEXA, you will need:
 
 - A [Kubernetes](https://kubernetes.io/) cluster
 - A [PostgreSQL](https://www.postgresql.org/) server
@@ -90,7 +90,7 @@ To deploy OpenHexa, you will need:
 
 ### Deployment
 
-🚧 For now, the different components must be installed separately. We are currently working on a [Helm](https://helm.sh/) chart that will facilitate the deployment of OpenHexa. In the meantime, you will find below a high-level overview of how OpenHexa is deployed on a Kubernetes cluster. Don't hesitate to [reach out](https://github.com/BLSQ/openhexa/discussions) if you need assistance with an OpenHexa deployment.
+🚧 For now, the different components must be installed separately. We are currently working on a [Helm](https://helm.sh/) chart that will facilitate the deployment of OpenHEXA. In the meantime, you will find below a high-level overview of how OpenHEXA is deployed on a Kubernetes cluster. Don't hesitate to [reach out](https://github.com/BLSQ/openhexa/discussions) if you need assistance with an OpenHEXA deployment.
 
 #### App deployment
 
@@ -110,8 +110,8 @@ The [openhexa-frontend](https://github.com/BLSQ/openhexa-frontend) component is 
 
 #### Notebooks deployment
 
-The recommended way to deploy the OpenHexa notebooks component is to use the Helm Chart provided by the [Zero To Kubernetes](https://zero-to-jupyterhub.readthedocs.io/en/latest/) project.
+The recommended way to deploy the OpenHEXA notebooks component is to use the Helm Chart provided by the [Zero To Kubernetes](https://zero-to-jupyterhub.readthedocs.io/en/latest/) project.
 
 #### Pipelines deployment
 
-The recommended way to deploy the OpenHexa pipeline component is to use the Helm Chart provided by [Airflow](https://airflow.apache.org/docs/helm-chart/stable/index.html).
+The recommended way to deploy the OpenHEXA pipeline component is to use the Helm Chart provided by [Airflow](https://airflow.apache.org/docs/helm-chart/stable/index.html).
