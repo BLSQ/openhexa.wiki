@@ -1,4 +1,10 @@
-🚧 This guide is not complete yet, please refer to the [Using notebooks in OpenHEXA](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA) and [Writing OpenHEXA pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines) pages for technical guidance
+# Getting started
+
+The OpenHEXA SDK is installed by default in your OpenHEXA notebooks environment (see [Using notebooks in OpenHEXA](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA) for more information).
+
+If you only want to use it in Jupyter notebooks, you don't have to install anything yourself.
+
+If you want to run OpenHEXA pipelines locally, please refer to the [Writing OpenHEXA pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines) guide for installation instructions.
 
 # Reading and writing files
 
