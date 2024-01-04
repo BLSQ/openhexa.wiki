@@ -583,7 +583,28 @@ def my_task():
 
 # Pipeline parameters
 
-OpenHEXA pipelines can also take parameters. This is especially useful for pipelines that are run manually, using the web interface: users will be able to provide parameters for their pipeline run thanks to an easy-to-use form interface.
+OpenHEXA pipelines can also take parameters. This is especially useful for pipelines that are run manually, using the 
+web interface: users will be able to provide parameters for their pipeline run thanks to an easy-to-use form interface.
+
+Adding parameter to your pipeline is as simple as decorating your pipeline function with the `@parameter` decorator.
+
+This decorator requires a `code` as its first argument: this will be used as the name of the argument passed to the 
+pipeline function.
+
+The `@parameter` decorator also requires the `type` keyword argument, which should be either 
+
+- A badic Python scalar type (`int`, `float`, `str` or `bool`)
+- an OpenHEXA connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
+
+The following keyword arguments are optional:
+- `name`: A human-readable name to be used for the form label in the web interface
+- `help`: An additional help text to be displayed in the form
+- `choices`: A list of valid values accepted for the parameter
+- `default`: an optional default value
+- `required`: whether the parameter is required, `True` by default
+- `multiple` whether the arguments should accept a list of values rather than a single value, `False` by default
+
+## Adding basic parameter types
 
 Let's modify our pipeline so that it accepts a couple of parameters:
 
@@ -669,32 +690,6 @@ if __name__ == "__main__":
     simple_etl()
 ```
 
-As you can see, adding parameter to your pipeline is as simple as decorating your pipeline function with the `@parameter` decorator.
-
-This decorator requires a `code` as its first argument: this will be used as the argument passed to the pipeline function.
-
-The `@parameter` decorator also requires the `type` keyword argument, which should be either 
-
-- a basic Python scalar type (`int`, `float`, `str` or `bool`)
-- an OpenHEXA connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
-
-When using connection types in parameters, the corresponding connection instance will be automatically passed tp your  
-pipeline function (though the `workspace.yaml` file when developing locally, and the actual connections configured
-within when running the pipeline in online).
-
-Connection parameters can be useful when you want to use the same pipeline code in different workspaces, or when you 
-want to be able to run your pipeline with connections for test environments.
-
-The following keyword arguments are optional:
-- `name`: A human-readable name to be used for the form label in the web interface
-- `help`: An additional help text to be displayed in the form
-- `choices`: A list of valid values accepted for the parameter
-- `default`: an optional default value
-- `required`: whether the parameter is required, `True` by default
-- `multiple` whether the arguments should accept a list of values rather than a single value, `False` by default
-
-Note that connection parameter types do not support the `multiple` and `choices` arguments.
-
 Now that our pipeline accepts parameter, let's run it with a valid configuration. The pipeline runner expects the configuration to be provided as a valid JSON string using the `-c` argument:
 
 ```shell
@@ -713,7 +708,18 @@ Great! Let's push this pipeline to the cloud so that we can run it with the web 
 
 <img width="618" alt="Screenshot 2023-04-28 at 16 35 15" src="https://user-images.githubusercontent.com/690667/235177316-4208df73-ec63-46ad-9cc3-1cef9d19e5c3.png">
 
-let's look at another example of pipeline with connection parameters:
+## Using connection parameter types
+
+When using connection types in parameters, the corresponding connection instance will be automatically passed tp your  
+pipeline function (though the `workspace.yaml` file when developing locally, and the actual connections configured
+within when running the pipeline in online).
+
+Connection parameters can be useful when you want to use the same pipeline code in different workspaces, or when you 
+want to be able to run your pipeline with connections for test environments.
+
+Note that connection parameter types do not support the `multiple` and `choices` arguments.
+
+Let's look at another example of pipeline with connection parameters:
 
 ```python
 import hashlib
