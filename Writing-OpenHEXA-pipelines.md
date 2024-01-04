@@ -782,8 +782,6 @@ As it is not (yet) possible to provide parameters when setting a schedule, a pip
 - It has no parameters
 - All its parameters are optional (a parameter is optional if `required` is `False` or if `default` is not `None`)
 
-# Recipes
-
 ## Running the pipeline using Docker
 
 This feature requires [Docker](https://www.docker.com/) to be installed on your computer
@@ -804,6 +802,8 @@ You can omit the path to the pipeline file if you are in a directory that contai
 By default, this command will run the pipeline using the [`openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) image 
 (which is also the image used in the OpenHEXA Jupyter environment). You can specify another image (or tag) using the 
 `--image` option.
+
+# Recipes
 
 ## Using Papermill
 
