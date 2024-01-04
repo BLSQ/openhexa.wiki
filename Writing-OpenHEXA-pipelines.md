@@ -110,7 +110,20 @@ You can see that the following files/directories have been created:
 At this point, it is worth mentioning that to have a valid OpenHEXA pipeline, you need:
 
 1. A directory for the pipeline (one pipeline by directory)
-1. A `pipeline.py` Python module (this script can import other modules but the pipeline declaration has to reside in the `pipeline.py` file
+2. A `pipeline.py` Python module (this script can import other modules but the pipeline declaration has to reside in the `pipeline.py` file
+
+For reference, here is an example of a valid `workspace.yaml` file:
+
+```yaml
+database:
+  host: localhost
+  username: some_username
+  password: some_password
+  dbname: the_db_name
+  port: 5432
+files:
+  path: ./workspace
+```
 
 ## Pipelines and tasks
 
@@ -423,6 +436,8 @@ def load(transformed_data):
     current_run.add_file_output(output_path)
 
     engine = create_engine(workspace.database_url)
+    
+    # Let's use chunksize to control memory usage, and dtype to avoid weird casting issues
     transformed_data.to_sql("transformed", if_exists="replace", con=engine,
                             chunksize=100, dtype={"id": Integer(), "first_name": String(), "last_name": String()})
     current_run.add_database_output("transformed")
@@ -438,18 +453,12 @@ Run the pipeline using `python pipeline.py`, and you can then query your local d
 SELECT * FROM transformed;
 ```
 
-In this example, we use the 
+This example uses the 
 [`pandas.Dataframe.to_sql`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html) method to write
-data to the workspace database. You are of course free to use any other library that can connect to a PostgreSQL 
-database.
+data to the workspace database, but you can use any other PostgreSQL-compatible library.
 
-By default, all rows will be written at once when calling `to_sql()`, which can result in high memory usage.
-Hence, we encourage the usage of the `chunksize` argument like in the above example, which allows you to choose the 
-number of rows in each batch to be written at a time.
-
-We also encourage you to use the `dtype` argument to explicitly specify the PostgreSQL column types. 
-If you don't, pandas will try to guess the Postgres column types from the pandas dataframe column types, which
-can lead to unexpected type conversions.
+Please refer to the [Using the workspace database](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#using-the-workspace-database)
+section of the SDK wiki guide for best practices regarding the workspace database.
 
 If all goes well, you should see the transformed data in the table content.
 
@@ -773,6 +782,13 @@ When running the pipeline using the web interface, you can now select the Postgr
 
 ![connection parameter](https://github.com/BLSQ/openhexa/assets/690667/6ee83fb9-08a5-4ac2-a7cb-ec981d3b0fc3)
 
+## Listing and deleting pipelines
+
+To help you manage your workspace pipelines, the CLI provides two useful commands:
+
+- `openhexa pipelines list`, which displays all the pipelines within the current workspaces
+- ` openhexa pipelines delete <code>` (the CLI will ask you for confirmation before deleting the pipeline)
+
 ## Scheduling and parameters
 
 OpenHEXA allows you to [schedule](https://github.com/BLSQ/openhexa/wiki/User-manual#scheduling-pipelines) pipelines so that they run automatically at predefined intervals.
@@ -799,15 +815,29 @@ openhexa pipelines run some_dir/my_pipeline.py -f sample_config.json
 
 You can omit the path to the pipeline file if you are in a directory that contains a `pipeline.py` file.
 
-By default, this command will run the pipeline using the [`openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) image 
-(which is also the image used in the OpenHEXA Jupyter environment). You can specify another image (or tag) using the 
-`--image` option.
+By default, this command will run the pipeline using the 
+[`blsq/openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) 
+image (which is also the image used in the OpenHEXA Jupyter environment). 
+
+You can specify another image (or tag) in one of the two following ways:
+
+1. Using the `--image` option (`openhexa pipelines run some_dir/my_pipeline.py --image your-org/your-image:sometag`)
+2. Using the `image` key in your `workspace.yaml` file
+
+```yaml
+database:
+  host: localhost
+  # ...
+files:
+  path: ./workspace
+image: your-org/your-image:sometag
+```
 
 # Recipes
 
 ## Using Papermill
 
-[Papermill](https://github.com/nteract/papermill) allows you to parameterize and run Jupyter notebooks programatically.
+[Papermill](https://github.com/nteract/papermill) allows you to parameterize and run Jupyter notebooks programmatically.
 
 If you want to convert a notebook to a pipeline, or run a specific notebook as part of a Python pipeline, you can simply use the Papermill `execute_notebook` function:
 

@@ -63,14 +63,14 @@ Every workspace comes with a ready-to-use [PostgreSQL](https://www.postgresql.or
 
 The [PostGIS](https://postgis.net/) geospatial extension is installed on every workspace database.
 
-The OpenHEXA SDK doesn't do much for database operations ; it simply allows you to easily get the database credentials, that you can then use however you see fit using your favourites libraries.
+The OpenHEXA SDK doesn't do much for database operations ; it simply allows you to easily get the database credentials, 
+that you can then use however you see fit using your favourites libraries.
 
 Reading from or writing to the workspace database can be done using the `workspace` helper:
 
 ```python
-import os
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, Integer, String
 from openhexa.sdk import workspace
 
 # Create a SQLAlchemy engine
@@ -80,10 +80,24 @@ engine = create_engine(workspace.database_url)
 pd.read_sql("SELECT * FROM covid_data", con=engine)
 
 # Write data
-df = pd.DataFrame({"foo": [1, 2, 3], "bar": [4, 5, 6]})
-df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id")
+df = pd.DataFrame({"foo": [1, 2, 3], "bar": ["A", "B", "C"]})
+df.to_sql("a_new_table", con=engine, if_exists="replace", index_label="id", chunksize=100, 
+          dtype={"foo": Integer(), "bar": String()})
 pd.read_sql("SELECT * FROM a_new_table", con=engine)
 ```
+
+In this example, we use the 
+[`pandas.Dataframe.to_sql`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html) method to write
+data to the workspace database. You are of course free to use any other library that can connect to a PostgreSQL 
+database.
+
+By default, all rows will be written at once when calling `to_sql()`, which can result in high memory usage.
+Hence, we encourage the usage of the `chunksize` argument like in the above example, which allows you to choose the 
+number of rows in each batch to be written at a time.
+
+We also encourage you to use the `dtype` argument to explicitly specify the PostgreSQL column types. 
+If you don't, pandas will try to guess the Postgres column types from the pandas dataframe column types, which
+can lead to unexpected type conversions.
 
 # Using connections
 
