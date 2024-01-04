@@ -1,3 +1,7 @@
+The OpenHEXA Python SDK is a tool that helps you write code for the OpenHEXA platform.
+
+It is particularly useful to write OpenHEXA data pipelines, but can also be used in the OpenHEXA notebooks environment.
+
 # Getting started
 
 The OpenHEXA SDK is installed by default in your OpenHEXA notebooks environment (see [Using notebooks in OpenHEXA](https://github.com/BLSQ/openhexa/wiki/Using-notebooks-in-OpenHEXA) for more information).
