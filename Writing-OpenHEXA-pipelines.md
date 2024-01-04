@@ -786,7 +786,7 @@ As it is not (yet) possible to provide parameters when setting a schedule, a pip
 
 ## Running the pipeline using Docker
 
-🥼 This feature is experimental and requires [Docker](https://www.docker.com/) to be installed on your computer
+This feature requires [Docker](https://www.docker.com/) to be installed on your computer
  
 If you want to launch a pipeline on your computer and use an environment that is similar to the cloud environment, you can use the `openhexa pipelines run` command.
 
@@ -801,7 +801,9 @@ openhexa pipelines run some_dir/my_pipeline.py -f sample_config.json
 
 You can omit the path to the pipeline file if you are in a directory that contains a `pipeline.py` file.
 
-By default, this command will run the pipeline using the [`openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) image (which is also the image used in the OpenHEXA Jupyter environment). You can specify another image (or tag) using the `--image` option.
+By default, this command will run the pipeline using the [`openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) image 
+(which is also the image used in the OpenHEXA Jupyter environment). You can specify another image (or tag) using the 
+`--image` option.
 
 ## Using Papermill
 
