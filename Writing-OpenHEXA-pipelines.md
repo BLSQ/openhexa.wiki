@@ -719,7 +719,7 @@ want to be able to run your pipeline with connections for test environments.
 
 Note that connection parameter types do not support the `multiple` and `choices` arguments.
 
-Let's look at another example of pipeline with connection parameters:
+Let's adapt our previous pipeline so that it uses a `PostgreSQLConnection` parameter type:
 
 ```python
 import hashlib
@@ -748,45 +748,8 @@ def simple_etl(user_ids, activity_name, anonymize, postgres_connection):
     transformed_data = transform(people_data, activity_data, anonymize)
     load(transformed_data, postgres_connection)
 
-
-@simple_etl.task
-def extract_people_data(user_ids):
-    current_run.log_info(f"Extracting people data (ids {','.join(str(uid) for uid in user_ids)})...")
-    sleep(2)  # Let's pretend we are querying an external system
-
-    df = pd.DataFrame([{"id": 1, "first_name": "Mary", "last_name": "Johnson"},
-                       {"id": 2, "first_name": "Peter", "last_name": "Jackson"},
-                       {"id": 3, "first_name": "Taylor", "last_name": "Smith"}])
-    df = df[df["id"].isin(user_ids)]
-
-    return df.set_index("id")
-
-
-@simple_etl.task
-def extract_activity_data(activity_name):
-    current_run.log_info(f"Extracting activity data ({activity_name if activity_name is not None else 'all'})...")
-    with open(f"{workspace.files_path}/activities.json", "r") as activities_file:
-        df = pd.DataFrame(json.load(activities_file)["activities"])
-
-    if activity_name is not None:
-        df = df[df["activity"] == activity_name]
-
-    return df.set_index("id")
-
-
-@simple_etl.task
-def transform(people_data, activity_data, anonymize):
-    current_run.log_info(f"Transforming data ({'anonymized' if anonymize else 'not anonymized'})...")
-    combined_df = activity_data.join(people_data, on="person").reset_index()
-
-    combined_df["user"] = combined_df["first_name"] + " " + combined_df["last_name"]
-    if anonymize:
-        combined_df["user"] = combined_df["user"].apply(lambda u: hashlib.sha256(u.encode("utf-8")).hexdigest())
-    combined_df = combined_df.drop(columns=["first_name", "last_name"])
-
-    return combined_df
-
-
+### (shortened, see previous example for the extract_people_data, extract_activity_data and transform tasks)
+    
 @simple_etl.task
 def load(transformed_data, postgres_connection):
     current_run.log_info(f"Loading data ({len(transformed_data)} records)")
@@ -803,6 +766,8 @@ def load(transformed_data, postgres_connection):
 if __name__ == "__main__":
     simple_etl()
 ```
+
+You can deploy your updated pipeline using `openhexa pipelines push`.
 
 When running the pipeline using the web interface, you can now select the PostgreSQL connection to use:
 
