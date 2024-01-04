@@ -14,6 +14,15 @@ The present guide will walk you through the creation and the deployment of an Op
 
 # Quickstart
 
+## Requirements
+
+The OpenHEXA SDK requires Python version 3.9 or newer, but it is not yet compatible with Python 3.12 or later versions.
+
+If you want to be able to run pipeline in a containerized environment on your machine, you will need 
+[Docker](https://www.docker.com/).
+
+## Your first pipeline
+
 Here's a super minimal example to get you started. First, create a new directory and a virtual environment:
 
 ```shell
