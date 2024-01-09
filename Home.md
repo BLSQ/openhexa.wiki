@@ -32,6 +32,10 @@ We also have specific guides for users who write and run code on OpenHEXA:
 
 You can find more information on how to install OpenHEXA in the [installation instructions](Installation-instructions). The installation document is not 100% complete yet - don't hesitate to reach out using the [discussions section](https://github.com/BLSQ/openhexa/discussions) if you need assistance.
 
+# Administering OpenHEXA
+
+You can find more information on how to administer OpenHEXA in the [administration guide](Administer-OpenHEXA).
+
 # Comments, questions, feedback?
 
 Feel free to reach out in the [discussions section](https://github.com/BLSQ/openhexa/discussions).
