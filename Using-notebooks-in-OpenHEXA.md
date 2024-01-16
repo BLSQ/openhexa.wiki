@@ -77,7 +77,6 @@ If you use Python, the recommended way to fetch the database credentials is usin
 Here is a minimal Python example (with [SQLAlchemy](https://www.sqlalchemy.org/)) to get you started:
 
 ```python
-import os
 import pandas as pd
 from sqlalchemy import create_engine, Integer
 from openhexa.sdk import workspace
