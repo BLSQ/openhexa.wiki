@@ -816,7 +816,7 @@ openhexa pipelines run some_dir/my_pipeline.py -f sample_config.json
 You can omit the path to the pipeline file if you are in a directory that contains a `pipeline.py` file.
 
 By default, this command will run the pipeline using the 
-[`blsq/openhexa-base-notebooks:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-base-notebook/general) 
+[`blsq/openhexa-blsq-environment:latest`](https://hub.docker.com/repository/docker/blsq/openhexa-blsq-environment/general) 
 image (which is also the image used in the OpenHEXA Jupyter environment). 
 
 You can specify another image (or tag) in one of the two following ways:
