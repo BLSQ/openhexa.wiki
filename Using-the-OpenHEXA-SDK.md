@@ -95,9 +95,40 @@ By default, all rows will be written at once when calling `to_sql()`, which can 
 Hence, we encourage the usage of the `chunksize` argument like in the above example, which allows you to choose the 
 number of rows in each batch to be written at a time.
 
-We also encourage you to use the `dtype` argument to explicitly specify the PostgreSQL column types. 
-If you don't, pandas will try to guess the Postgres column types from the pandas dataframe column types, which
-can lead to unexpected type conversions.
+When dealing with a small number of rows, for simple use cases and experimentations, we also encourage you to use the `dtype` argument to explicitly specify the PostgreSQL column types. If you don't, pandas will try to guess the Postgres column types from the pandas dataframe column types, which can lead to unexpected type conversions.
+
+As soon as you are dealing with a significant row count, you should consider using [Database indexes](https://www.postgresql.org/docs/current/indexes.html). You are free to chose how you want to deal with indexes creation and maintenance. Here is an example using [SQLALchemy metadata](https://docs.sqlalchemy.org/en/20/core/metadata.html):
+
+```python
+from sqlalchemy import create_engine, MetaData, Table, Column, Integer, String, Float
+from openhexa.sdk import workspace
+import pandas as pd
+
+engine = create_engine(workspace.database_url)
+metadata_obj = MetaData()
+
+# Define "letter frequency" table and indexes
+letter_frequency = Table(
+    "letter_frequency",
+    metadata_obj,
+    Column("letter", String(1), primary_key=True),
+    Column("frequency", Integer(), nullable=False, index=True),
+    Column("percentage", Float, nullable=False),
+)
+metadata_obj.create_all(engine)
+
+# Prepare data
+df = pd.read_csv(f"{workspace.files_path}/letter_frequency.csv")
+df["Letter"] = df["Letter"].str.replace('"', "")
+df["Letter"] = df["Letter"].str.strip()
+df = df.rename(columns={"Letter": "letter", ' "Frequency"': "frequency", ' "Percentage"': "percentage"})
+df = df.set_index("letter")
+df
+
+# Save to database
+# con.execute("DELETE FROM...")
+df.to_sql("letter_frequency", index_label="letter", con=engine, if_exists="append", dtype={"letter": String(1), "frequency": Integer(), "percentage": Float()})
+```
 
 # Using connections
 
