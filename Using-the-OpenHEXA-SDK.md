@@ -63,6 +63,8 @@ Every workspace comes with a ready-to-use [PostgreSQL](https://www.postgresql.or
 
 The [PostGIS](https://postgis.net/) geospatial extension is installed on every workspace database.
 
+## Basics
+
 The OpenHEXA SDK doesn't do much for database operations ; it simply allows you to easily get the database credentials, 
 that you can then use however you see fit using your favourites libraries.
 
@@ -97,7 +99,9 @@ number of rows in each batch to be written at a time.
 
 When dealing with a small number of rows, for simple use cases and experimentations, we also encourage you to use the `dtype` argument to explicitly specify the PostgreSQL column types. If you don't, pandas will try to guess the Postgres column types from the pandas dataframe column types, which can lead to unexpected type conversions.
 
-As soon as you are dealing with a significant row count, you should consider using [Database indexes](https://www.postgresql.org/docs/current/indexes.html). You are free to chose how you want to deal with indexes creation and maintenance. Here is an example using [SQLALchemy metadata](https://docs.sqlalchemy.org/en/20/core/metadata.html):
+## Managing your data model with columns and indexes
+
+As soon as you are dealing with a significant row count, you should consider defining your data model explicitly and using [Database indexes](https://www.postgresql.org/docs/current/indexes.html). You are free to chose how you want to deal with indexes creation and maintenance. Here is an example using [SQLALchemy metadata](https://docs.sqlalchemy.org/en/20/core/metadata.html):
 
 ```python
 from sqlalchemy import create_engine, MetaData, Table, Column, Integer, String, Float
