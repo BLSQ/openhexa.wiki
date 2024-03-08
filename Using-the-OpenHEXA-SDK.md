@@ -166,16 +166,18 @@ response = requests.get(f"{custom_conn.server_url}/{custom_conn.api_version}")
 
 # Working with datasets
 
-You can't create datasets using the SDK for now - you can only create versions and add files to versions.
-
-Assuming that you have created a dataset with the `test-dataset-42b690` slug within your workspace, here is how you can interact with it:
+Here is an example of how to use the OpenHEXA SDK to work with a dataset:
 
 ```python
 import pandas as pd
 from openhexa.sdk.workspaces import workspace
 from io import StringIO
 
-dataset = workspace.get_dataset("test-dataset-42b690")
+# Create a new dataset
+dataset = workspace.create_dataset("Test dataset")
+print(dataset.slug)
+# If the dataset already exists
+# dataset = workspace.get_dataset("test-dataset-42b690") 
 
 # Loop over the files within the latest version
 for file in dataset.latest_version.files:
@@ -203,3 +205,5 @@ version.add_file(f"{workspace.files_path}/cities.csv")
 df = pd.DataFrame({"name": ["Jane", "Jim", "Julia"], "age": [19,28,33]})
 version.add_file(StringIO(df.to_csv(index=False)), filename="people.csv")
 ```
+
+Datasets can also be provided as parameters to a pipeline, and can be used to store the output of a pipeline. For more information, see the [Writing OpenHEXA pipelines](https://github.com/blsq/openhexa/wiki/Writing-OpenHEXA-pipelines) guide.

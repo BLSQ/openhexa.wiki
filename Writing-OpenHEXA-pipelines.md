@@ -10,6 +10,7 @@ They are written as Python programs, and offer the following capabilities:
 The present guide will walk you through the creation and the deployment of an OpenHEXA pipelines. You may also find the following two guides interesting:
 
 - [Using the OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK): the OpenHEXA SDK is a Python library that provides building blocks and helper methods to write code on OpenHEXA
+- [Using the OpenHEXA CLI](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-CLI): the OpenHEXA CLI is a command-line utility that allows you to interact with your OpenHEXA instance from your terminal
 - [Using the OpenHEXA Toolbox](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-Toolbox): the OpenHEXA toolbox is a collection of utilities that can assist you in health data science integration and analysis workflows
 
 # Quickstart
@@ -18,8 +19,7 @@ The present guide will walk you through the creation and the deployment of an Op
 
 The OpenHEXA SDK requires Python version 3.9 or newer, but it is not yet compatible with Python 3.12 or later versions.
 
-If you want to be able to run pipeline in a containerized environment on your machine, you will need 
-[Docker](https://www.docker.com/).
+If you want to be able to run pipelines on your machine, you will need [Docker](https://www.docker.com/).
 
 ## Your first pipeline
 
@@ -38,11 +38,15 @@ To write an OpenHEXA pipeline, you need to install the [OpenHEXA SDK](https://py
 pip install --upgrade openhexa.sdk
 ```
 
-💡New OpenHEXA SDK versions are released on a regular basis. Don't forget to update your local installations with 
+For more information, please read the dedicated manual page on the [OpenHEXA CLI](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-CLI).
+
+💡 New OpenHEXA SDK versions are released on a regular basis. Don't forget to update your local installations with 
 `pip install --upgrade` from times to times!
 
+
 Now that the SDK is installed withing your virtual environmentYou can now use the `openhexa` CLI utility to create 
-a new pipeline:
+a new pipeline.
+You can select the default options for the questions asked by the CLI.
 
 ```shell
 openhexa pipelines init "Simple ETL"
@@ -53,7 +57,7 @@ structure required for an OpenHEXA pipeline. You can now `cd` in the new pipelin
 
 ```shell
 cd simple_etl
-python pipeline.py
+openhexa pipelines run .
 ```
 
 Congratulations! You have successfully run your first pipeline locally.
@@ -106,6 +110,7 @@ You can see that the following files/directories have been created:
 - `pipeline.py`: the actual pipeline code
 - `workspace`: a directory that you can use to simulate the workspace filesystem that is available online
 - `workspace.yaml`: the development workspace configuration file - more on this later
+- `.github/workflows/push-pipeline.yml`: a GitHub Actions workflow that will push the pipeline to the cloud when you commit and push your changes to your repository.
 
 At this point, it is worth mentioning that to have a valid OpenHEXA pipeline, you need:
 
@@ -593,7 +598,7 @@ def my_task():
 # Pipeline parameters
 
 OpenHEXA pipelines can also take parameters. This is especially useful for pipelines that are run manually, using the 
-web interface: users will be able to provide parameters for their pipeline run thanks to an easy-to-use form interface.
+web interface: users will be able to provide parameters for their pipeline run thanks to an easy-to-use form interface with widgets.
 
 Adding parameter to your pipeline is as simple as decorating your pipeline function with the `@parameter` decorator.
 
@@ -602,8 +607,9 @@ pipeline function.
 
 The `@parameter` decorator also requires the `type` keyword argument, which should be either 
 
-- A badic Python scalar type (`int`, `float`, `str` or `bool`)
+- A basic Python scalar type (`int`, `float`, `str` or `bool`)
 - an OpenHEXA connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
+- an OpenHEXA dataset type (`Dataset`)
 
 The following keyword arguments are optional:
 - `name`: A human-readable name to be used for the form label in the web interface
@@ -782,12 +788,28 @@ When running the pipeline using the web interface, you can now select the Postgr
 
 ![connection parameter](https://github.com/BLSQ/openhexa/assets/690667/6ee83fb9-08a5-4ac2-a7cb-ec981d3b0fc3)
 
+## Using datasets parameters
+
+Datasets are a great way to expose data to other users and to version your data. When you develop your pipeline, you may want to let users select which datasets to use to get/save data. In order to add a dataset parameter to you pipeline, you can use the `@parameter` decorator.
+
+```python
+from openhexa.sdk import current_run, pipeline, workspace, parameter, Dataset
+
+@pipeline("simple-etl", name="Simple ETL")
+@parameter("my_dataset", name="Input Dataset", type=Dataset)
+def my_pipeline(my_dataset):
+    # ... do stuff with my_dataset
+    print(my_dataset.slug)
+```
+
+Please refer to [OpenHEXA SDK documentation](https://github.com/blsq/openhexa/wiki/Using-the-OpenHEXA-SDK#working-with-datasets) for more information on how to use datasets.
+
 ## Listing and deleting pipelines
 
 To help you manage your workspace pipelines, the CLI provides two useful commands:
 
 - `openhexa pipelines list`, which displays all the pipelines within the current workspaces
-- ` openhexa pipelines delete <code>` (the CLI will ask you for confirmation before deleting the pipeline)
+- `openhexa pipelines delete <code>` (the CLI will ask you for confirmation before deleting the pipeline)
 
 ## Scheduling and parameters
 
@@ -797,6 +819,23 @@ As it is not (yet) possible to provide parameters when setting a schedule, a pip
 
 - It has no parameters
 - All its parameters are optional (a parameter is optional if `required` is `False` or if `default` is not `None`)
+
+## Triggering pipelines using a webhook
+
+🔬 _Experimental: Webhooks are experimental and come with a few caveats. They are not authenticated and are not random urls. Everyone with the URL can call the webhooks_
+
+OpenHEXA pipelines can be triggered using a webhook. This is useful when you want to trigger a pipeline from an external system, or when you want to trigger a pipeline from a system that doesn't have access to the OpenHEXA web interface.
+
+From the web interface, on the page of a pipeline, you can enable and then find the webhook URL in the "Webhook" section. You can then use this URL to trigger the pipeline from an external system.
+
+Example using `curl`:
+```bash
+curl -X POST -H "Content-Type: application/json" -d '{"user_ids": [1, 2, 3], "activity_name": "Activity 2"}' https://your-openhexa-instance.com/pipelines/201e39f6-4fca-4f86-8d81-61b05f646d55/run
+```
+You can pass parameters as a JSON object in the request body or as query parameters.
+
+This feature is currently under the feature flag (`pipeline_webhook`). To enable it, ask your OpenHEXA administrator to enable the feature flag.
+
 
 ## Running the pipeline using Docker
 
