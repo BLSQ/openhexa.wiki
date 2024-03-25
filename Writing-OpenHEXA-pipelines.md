@@ -43,29 +43,7 @@ For more information, please read the dedicated manual page on the [OpenHEXA CLI
 💡 New OpenHEXA SDK versions are released on a regular basis. Don't forget to update your local installations with 
 `pip install --upgrade` from times to times!
 
-
-Now that the SDK is installed withing your virtual environmentYou can now use the `openhexa` CLI utility to create 
-a new pipeline.
-You can select the default options for the questions asked by the CLI.
-
-```shell
-openhexa pipelines init "Simple ETL"
-```
-
-Great! As you can see in the console output, the OpenHEXA CLI has created a new directory, which contains the basic 
-structure required for an OpenHEXA pipeline. You can now `cd` in the new pipeline directory and run the pipeline:
-
-```shell
-cd simple_etl
-openhexa pipelines run .
-```
-
-Congratulations! You have successfully run your first pipeline locally.
-
-If you inspect the actual pipeline code, you will see that it doesn't do a lot of things, but it is still a perfectly 
-valid OpenHEXA pipeline.
-
-Let's publish to an actual OpenHEXA workspace so that it can run online.
+Now that the SDK is installed withing your virtual environment you can use the `openhexa` CLI utility to interact with the OpenHEXA platform.
 
 Using the OpenHEXA web interface, within a workspace, navigate to the Pipelines tab and click on "Create".
 
@@ -79,9 +57,28 @@ You will be prompted for an authentication token, you can find it in the popup a
 
 In case you have already configured one or more OpenHEXA workspaces before, you can view the configured workspaces using the `openhexa workspaces list` command, and you can switch to another workspace using the `openhexa workspaces activate <workspace>` command.
 
-If for some reason you need to update your workspace token, you can run the `openhexa workspaces add` command again, even if the workspace has already been added, the CLI will prompt you for a token that will replace the previous one.
+If for some reason you need to update your workspace token, you can run `openhexa workspaces add <workspace>` again, even if the workspace has already been added, the CLI will prompt you for a token that will replace the previous one.
 
-After adding the workspace using the CLI, you can now push your pipeline:
+```shell
+openhexa pipelines init "Simple ETL"
+```
+
+You can select the default options for the questions asked by the CLI by pressing `enter`. It is going to create the basic structure of the pipeline and a Github Actions workflow that will push the pipeline to your platform.
+
+Great! As you can see in the console output, the OpenHEXA CLI has created a new directory, which contains the basic 
+structure required for an OpenHEXA pipeline. You can now `cd` in the new pipeline directory and run the pipeline:
+
+```shell
+cd simple_etl
+openhexa pipelines run .
+```
+
+Congratulations! You have successfully run your first pipeline locally.
+
+If you inspect the `pipeline.py` file, you will see that it doesn't do a lot of things, but it is still a perfectly 
+valid OpenHEXA pipeline.
+
+Once you are satisfied with your pipeline, you can push it to the cloud using the `openhexa pipelines push` command. It's going to create a pipeline in the web interface, and you will be able to run it from there.
 
 ```shell
 openhexa pipelines push 
@@ -93,6 +90,72 @@ output the link to the pipeline screen in the OpenHEXA interface.
 You can now open the link and run the pipeline using the OpenHEXA web interface.
  
 <img width="622" alt="Screenshot 2023-04-28 at 16 29 14" src="https://user-images.githubusercontent.com/690667/235177254-e70b0f97-b0b0-4fb0-b412-5045cf5f8bb2.png">
+
+# Version control
+
+We recommend using `git` for version control when working with OpenHEXA pipelines. This will allow you to track changes, collaborate with others, and push your code to the cloud automatically. If you are not familiar with Git, we recommend you read the tutorials from the [documentation](https://git-scm.com/doc). You can initialize a new git repository in your pipeline directory:
+
+```shell
+git init
+```
+
+You can then add your files to the repository and commit them:
+
+```shell
+git add .
+git commit -m "Initial commit"
+```
+
+If you have a GitHub repository, you can push your code to it:
+
+```shell
+git remote add origin <your-repository-url>
+git push -u origin main
+```
+
+# Deploying pipelines
+
+By using the `openhexa init` command to create a new pipeline, you will get a `.github/workflows` directory with a Github Action that will automatically push your pipeline to the OpenHEXA backend when you push to your git repository. 3 modes are available when you create a pipeline using the command:
+- *push* (default): the pipeline will be pushed to the OpenHEXA backend
+- *release*: the pipeline will be pushed to the OpenHEXA backend and tagged with the release version
+- *manual*:  the pipeline will be pushed to the OpenHEXA backend only when you run the Github Action manually
+
+In order to use the github action, you need to add the `OH_TOKEN` secret to your repository. You can find the token in the OpenHEXA web interface in the "Pipelines" tab.
+
+You can also manually push your pipeline to the OpenHEXA backend using the `openhexa pipelines push` command.
+
+If the default template of the Github Action doesn't suit your needs, you can modify it to fit your requirements. You can also create your own Github Action workflow file in the `.github/workflows` directory using the example below:
+
+```yaml
+name: push-pipeline
+
+on: 
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - uses: actions/setup-python@v2
+        with:
+          python-version: '3.11'
+      
+      - name: Configure OpenHEXA CLI
+        uses: blsq/openhexa-cli-action@v1
+        with:
+          workspace: "<insert-your-workspace-slug>"
+          token: ${{ secrets.OH_TOKEN }}
+      - name: Push pipeline to OpenHEXA
+        run: |
+          openhexa pipelines push . --yes
+```
+
 
 # Anatomy of an OpenHEXA pipeline
 
