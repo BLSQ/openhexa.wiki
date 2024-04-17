@@ -29,6 +29,7 @@ Here is a simple example:
 
 ```python
 from openhexa.sdk import workspace
+import pandas as pd
 
 # Read data
 df = pd.read_csv(f"{workspace.files_path}/covid_data.csv")
