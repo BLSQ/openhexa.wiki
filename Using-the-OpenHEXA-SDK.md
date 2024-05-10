@@ -175,7 +175,7 @@ from openhexa.sdk.workspaces import workspace
 from io import StringIO
 
 # Create a new dataset
-dataset = workspace.create_dataset("Test dataset")
+dataset = workspace.create_dataset("Test dataset", "Description")
 print(dataset.slug)
 # If the dataset already exists
 # dataset = workspace.get_dataset("test-dataset-42b690") 
