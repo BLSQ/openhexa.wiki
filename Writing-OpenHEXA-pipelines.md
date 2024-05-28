@@ -935,6 +935,46 @@ files:
 image: your-org/your-image:sometag
 ```
 
+# Debugging and troubleshooting your pipelines
+
+In order to help you debug your pipelines, the OpenHEXA SDK provides a few tools:
+- The `current_run` helper, which allows you to log messages to the OpenHEXA backend
+- A `debug` mode that can be enabled when running your pipeline locally
+
+To run your pipeline in debug mode, you can use the `-d` flag:
+
+```shell
+openhexa pipelines run . --debug ...
+```
+
+This will run your pipeline in debug mode. The pipeline run will wait for a `debugpy` client to connect on `localhost:5678`. You can then use `VSCode` to launch the debugger via the "Run and Debug" panel to continue the execution of the run. You can then open your `pipeline.py` file and add breakpoints to pause the execution of your pipeline at specific points.
+
+If you don't have a debugging configuration in `VSCode`, you can create one in `.vscode/launch.json` using this snippet:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug OpenHEXA pipeline",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "localhost",
+        "port": 5678
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}",
+          "remoteRoot": "/home/hexa/pipeline"
+        }
+      ],
+      "subProcess": true
+    }
+  ]
+}
+```
+
 # Recipes
 
 ## Using Papermill
@@ -977,3 +1017,4 @@ def run_notebook():
 if __name__ == "__main__":
     with_papermill()
 ```
+
