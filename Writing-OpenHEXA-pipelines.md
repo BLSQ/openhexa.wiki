@@ -977,8 +977,7 @@ If you don't have a debugging configuration in `VSCode`, you can create one in `
 
 Example: 
 
-https://github.com/BLSQ/openhexa/assets/1607549/366e36cc-25e2-480f-8acc-1618c8a1d59e
-
+https://github.com/BLSQ/openhexa/assets/1607549/7a40076d-ee0b-4c54-af01-9c0e71572e80
 
 
 # Recipes
