@@ -987,7 +987,7 @@ Example:
 https://github.com/BLSQ/openhexa/assets/1607549/7a40076d-ee0b-4c54-af01-9c0e71572e80
 
 
-## Using Notebooks
+# Using Notebooks
 
 This is the easiest way to create a pipeline and can be done from the web interface. You just have to provide a name for the pipeline and select a notebook file from the workspace filesystem.
 Example : 
