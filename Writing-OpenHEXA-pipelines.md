@@ -15,6 +15,13 @@ The present guide will walk you through the creation and the deployment of an Op
 
 # Quickstart
 
+You can create OpenHEXA pipelines from :
+
+- OpenHEXA CLI
+- Notebook
+
+# Using OpenHEXA CLI
+
 ## Requirements
 
 The OpenHEXA SDK requires Python version 3.9 or newer, but it is not yet compatible with Python 3.12 or later versions.
@@ -979,6 +986,18 @@ Example:
 
 https://github.com/BLSQ/openhexa/assets/1607549/7a40076d-ee0b-4c54-af01-9c0e71572e80
 
+
+## Using Notebooks
+
+This is the easiest way to create a pipeline and can be done from the web interface. You just have to provide a name for the pipeline and select a notebook file from the workspace filesystem.
+Example : 
+
+![Notebook pipeline](https://github.com/BLSQ/openhexa/assets/25453621/d58c4058-665c-401f-9b5f-348532d17286)
+
+
+Be aware that :
+- You cannot add parameters to the notebook via the run interface.
+- Notebooks are not versioned and must not be deleted since we will use the path to the notebook to run the pipeline.
 
 # Recipes
 
