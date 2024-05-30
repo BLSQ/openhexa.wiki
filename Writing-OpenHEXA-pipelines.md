@@ -15,13 +15,25 @@ The present guide will walk you through the creation and the deployment of an Op
 
 # Quickstart
 
-You can create OpenHEXA pipelines from :
+You can create OpenHEXA two types of pipelines:
 
-- OpenHEXA CLI
-- Notebook
+- The first one is the simplest one and relies on a Jupyter Notebook
+- The second and more complex type requires code to be written in Python and uploaded to the platform using the OpenHEXA CLI
 
-# Using OpenHEXA CLI
+# Create a pipeline using a Jupyter Notebook
 
+This is the easiest way to create a pipeline and can be done from the web interface. Once you have written a Jupyter Notebook using the JupyterLab interface of your workspace, go to the pipelines tab and click on "create". Then select the notebook you want to use for the pipeline.
+Example : 
+
+![Notebook pipeline](https://github.com/BLSQ/openhexa/assets/25453621/d58c4058-665c-401f-9b5f-348532d17286)
+
+
+Be aware that this type of pipeline comes with limitations:
+- You cannot add parameters to the notebook via the run interface.
+- Jupyter Notebooks are not versioned and must not be moved or deleted since we use the path to the notebook to run the pipeline.
+
+
+# Create a pipeline using the CLI
 ## Requirements
 
 The OpenHEXA SDK requires Python version 3.9 or newer, but it is not yet compatible with Python 3.12 or later versions.
@@ -985,19 +997,6 @@ If you don't have a debugging configuration in `VSCode`, you can create one in `
 Example: 
 
 https://github.com/BLSQ/openhexa/assets/1607549/7a40076d-ee0b-4c54-af01-9c0e71572e80
-
-
-# Using Notebooks
-
-This is the easiest way to create a pipeline and can be done from the web interface. You just have to provide a name for the pipeline and select a notebook file from the workspace filesystem.
-Example : 
-
-![Notebook pipeline](https://github.com/BLSQ/openhexa/assets/25453621/d58c4058-665c-401f-9b5f-348532d17286)
-
-
-Be aware that :
-- You cannot add parameters to the notebook via the run interface.
-- Notebooks are not versioned and must not be deleted since we will use the path to the notebook to run the pipeline.
 
 # Recipes
 
