@@ -156,7 +156,6 @@ You can then use the `workspace` helper to fetch a connection:
 from openhexa.sdk import workspace
 import requests
 
-
 dhis2_conn = workspace.dhis2_connection("conn-identifier")  # The identifier can be found in the connection detail screen
 response = requests.get(f"{dhis2_conn.url}/api/...")
 
