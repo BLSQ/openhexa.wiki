@@ -470,8 +470,8 @@ Module to fetch data from IASO
 
 * [Installation](#installation-1)
 * [Usage](#usage-1)
-	* [Connect to an instance](#connect-to-an-instance)
-	* [Read data](#read-data)
+	* [Connect to an instance](#connect-to-an-instance-1)
+	* [Read data](#read-data-1)
 
 ## [Installation](#)
 
