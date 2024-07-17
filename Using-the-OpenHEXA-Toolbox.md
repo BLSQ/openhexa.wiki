@@ -468,8 +468,8 @@ True
 
 Module to fetch data from IASO 
 
-* [Installation](#installation)
-* [Usage](#usage)
+* [Installation](#installation-1)
+* [Usage](#usage-1)
 	* [Connect to an instance](#connect-to-an-instance)
 	* [Read data](#read-data)
 
