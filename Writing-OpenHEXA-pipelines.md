@@ -175,6 +175,34 @@ jobs:
           openhexa pipelines push . --yes
 ```
 
+## Repositories with multiple pipelines
+
+The default Github action workflow created with the `openhexa init` command assumes that the repository contains a single pipeline. Repositories with multiple pipelines in sub-directories can be supported with the following trigger strategy:
+
+``` yaml
+name: Push pipeline
+
+on:
+  push:
+    paths:
+      - ".github/workflows/push-my-pipeline.yml"
+      - "my_pipeline/**"
+```
+
+The `paths:` property will ensure that only commits that change files located in the pipeline sub-directory (or the workflow file) will trigger the action. The strategy requires one workflow file per pipeline.
+
+## Name pipeline versions automatically
+
+Pipeline version names and URLs can be generated automatically based on the hash of the commit that trigerred the deployment:
+
+``` yaml
+      - name: Push pipeline to OpenHEXA
+        run: |
+          openhexa pipelines push moodle_extract \
+            -n ${{ github.sha }} \
+            -l "https://github.com/BLSQ/openhexa-pipelines-lifenet/commit/${{ github.sha }}" \
+            --yes
+```
 
 # Anatomy of an OpenHEXA pipeline
 
