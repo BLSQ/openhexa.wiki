@@ -925,10 +925,9 @@ To help you manage your workspace pipelines, the CLI provides two useful command
 
 OpenHEXA allows you to [schedule](https://github.com/BLSQ/openhexa/wiki/User-manual#scheduling-pipelines) pipelines so that they run automatically at predefined intervals.
 
-As it is not (yet) possible to provide parameters when setting a schedule, a pipeline can only be scheduled if:
-
-- It has no parameters
-- All its parameters are optional (a parameter is optional if `required` is `False` or if `default` is not `None`)
+A pipeline can only be scheduled if all its parameters are optional, a parameter is optional if:
+- `required` is `False`
+- `required` is `True` and `default` is not `None`
 
 ## Triggering pipelines using a webhook
 
