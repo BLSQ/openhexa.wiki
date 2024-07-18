@@ -927,7 +927,7 @@ OpenHEXA allows you to [schedule](https://github.com/BLSQ/openhexa/wiki/User-man
 
 A pipeline can only be scheduled if all its parameters are optional, a parameter is optional if:
 - `required` is `False`
-- `required` is `True` and `default` is not `None`
+- `required` is `True` and `default` is not `None` (it has a default value set)
 
 ## Triggering pipelines using a webhook
 
