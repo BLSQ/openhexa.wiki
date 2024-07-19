@@ -205,6 +205,9 @@ version = dataset.create_version("v1")
 # Add a file by path
 version.add_file(f"{workspace.files_path}/cities.csv")
 
+# Check of file exists 
+version.exists("cities.csv")
+
 # Add a file on the fly using StringIO
 df = pd.DataFrame({"name": ["Jane", "Jim", "Julia"], "age": [19,28,33]})
 version.add_file(StringIO(df.to_csv(index=False)), filename="people.csv")
