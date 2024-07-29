@@ -144,7 +144,7 @@ The following table shows, for each connection type, the associated method name 
 |  Type               |  Method name          |   Field(s)                                                         |
 | ------------------- | --------------------- | ------------------------------------------------------------------ |
 | DHIS2               | dhis2_connection      |  `url` <br> `username` <br> `password`                             |
-| PostgreSQL          | postgresql_connection |  `username` <br> `password` <br> `host` <br> `port` <br>`db_name`  |
+| PostgreSQL          | postgresql_connection |  `username` <br> `password` <br> `host` <br> `port` <br>`database_name`  |
 | Amazon S3 Bucket    | s3_connection         |  `bucket_name` <br> `access_key_id`  <br> `secret_access_key`      |
 | Google Cloud Bucket | gcs_connection        |  `bucket_name` <br> `service_account_key`                          |
 | Iaso                | iaso_connection       |  `url` <br> `username` <br> `password`                             | 
