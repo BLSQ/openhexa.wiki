@@ -65,6 +65,8 @@ Finally, you can run openhexa with
 ./script/openhexa.sh start
 ```
 
+You can then access OpenHexa at `http://localhost:3000/`. The default login is `root@openhexa.org` with the password `root`.
+
 To stop, execute
 
 ```bash
