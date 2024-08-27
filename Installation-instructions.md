@@ -78,9 +78,11 @@ The web app is then served locally on the port `3000`. You can browse and login 
 
 [Kubernetes](https://kubernetes.io/) is the recommended way to deploy OpenHEXA.
 
+## Kubernetes
+
 🚧 For now, the different components must be installed separately. We are currently working on a [Helm](https://helm.sh/) chart that will facilitate the deployment of OpenHEXA. In the meantime, you will find below a high-level overview of how OpenHEXA is deployed on a Kubernetes cluster. Don't hesitate to [reach out](https://github.com/BLSQ/openhexa/discussions) if you need assistance with an OpenHEXA deployment.
 
-## Pre-requisites
+### Pre-requisites
 
 To deploy OpenHEXA, you will need:
 
@@ -88,7 +90,7 @@ To deploy OpenHEXA, you will need:
 - A [PostgreSQL](https://www.postgresql.org/) server
 - A way to provision object storage, such as AWS S3, Google Cloud GCS, or an open-source equivalent
 
-## App deployment
+### App deployment
 
 The [openhexa-app](https://github.com/BLSQ/openhexa-app) component is a rather standard [Django](https://www.djangoproject.com/) application. Deploying it with Kubernetes consists in:
 
@@ -97,17 +99,21 @@ The [openhexa-app](https://github.com/BLSQ/openhexa-app) component is a rather s
 1. Creating `CronJob` in Kubernetes for the `environment_sync` and `datasource_sync` commands
 1. Creating a `Secret` and a `ConfigMap` for the values required by the app component (see `settings.py` for the parameter reference)
 
-## Frontend deployment
+### Frontend deployment
 
 The [openhexa-frontend](https://github.com/BLSQ/openhexa-frontend) component is a [NextJS](https://nextjs.org/) React application. Deploying it with Kubernetes consists in:
 
 1. Creating a Kubernetes `Deployment`, a `Service` and exposing it with an `Ingress`
 1. Creating a `Secret` and a `ConfigMap` for the values required by the app component (see `.env.local.dist` for the parameter reference)
 
-## Notebooks deployment
+### Notebooks deployment
 
 The recommended way to deploy the OpenHEXA notebooks component is to use the Helm Chart provided by the [Zero To Kubernetes](https://zero-to-jupyterhub.readthedocs.io/en/latest/) project.
 
-## Pipelines deployment
+### Pipelines deployment
 
 The recommended way to deploy the OpenHEXA pipeline component is to use the Helm Chart provided by [Airflow](https://airflow.apache.org/docs/helm-chart/stable/index.html).
+
+## On a single machine
+
+It's possible to install OpenHexa without Kubernetes on a single machine. It requires a recent Debian-based Linux distribution and Docker. This method is still under development. You'll find all the [instructions directly on the main project OpenHexa](https://github.com/BLSQ/openhexa?tab=readme-ov-file#debian-package).
