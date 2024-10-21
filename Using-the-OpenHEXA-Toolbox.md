@@ -511,3 +511,54 @@ iaso.get_forms(org_units=[781], projects=[149])
 
 You can as well provide additional parameters to the method to filter on desired values as key value arguments. 
 You can have an overview on the arguments you can filter on API documentation of IASO.
+
+# OpenHEXA Toolbox - OpenHEXA Client
+
+The OpenHEXA class is part of the OpenHexa toolbox, designed for interacting with the OpenHexa platform's API. 
+The OpenHEXAClient module enables users to interact with the OpenHEXA backend using GraphQL syntax. 
+
+* [Installation](#installation-1)
+* [Usage](#usage-1)
+	* [Connect to the API](#auth-to-api)
+	* [Play with the API](#play-data-1)
+
+## [Installation](#)
+
+``` sh
+pip install openhexa.toolbox
+```
+
+## [Usage](#)
+
+### [Connect to the API](#)
+To initialize the OpenHEXA class, you need to provide the server_url of the OpenHexa instance and either a username/password combination or an API token for authentication. 
+Two-factor authentication should be disabled for this method.
+
+```python 
+from openhexa.toolbox.hexa import OpenHEXA
+# We can authenticate using username / password
+hexa = OpenHEXA("https://app.demo.openhexa.org", username="username",  password="password")
+
+# You can also use the token provided by OpenHEXA on the pipelines page.
+hexa = OpenHEXA("https://app.demo.openhexa.org", token="token")
+```
+
+### [Play with the API](#)
+After importing Hexa module, you can use provided method to fetch Projects, Organisation Units and Forms that you have 
+permissions for.
+
+```python
+from openhexa.toolbox.hexa import OpenHEXA
+# Get workspaces
+workspaces = hexa.get_workspaces()
+
+# Get pipelines in a specific workspace
+workspace_slug = workspaces['workspaces']['items'][0]['slug']
+pipelines = hexa.get_pipelines(workspace_slug)
+
+# Run a pipeline
+pipeline_id = pipelines['pipelines']['items'][0]['id']
+run_response = hexa.run_pipeline(id=pipeline_id,config={}, send_notification=True)
+
+print(run_response)
+```
