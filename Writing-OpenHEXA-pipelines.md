@@ -931,7 +931,6 @@ A pipeline can only be scheduled if all its parameters are optional, a parameter
 
 ## Triggering pipelines using a webhook
 
-🔬 _Experimental: Webhooks are experimental and come with a few caveats. They are not authenticated and are not random urls. Everyone with the URL can call the webhooks_
 
 OpenHEXA pipelines can be triggered using a webhook. This is useful when you want to trigger a pipeline from an external system, or when you want to trigger a pipeline from a system that doesn't have access to the OpenHEXA web interface.
 
@@ -942,8 +941,6 @@ Example using `curl`:
 curl -X POST -H "Content-Type: application/json" -d '{"user_ids": [1, 2, 3], "activity_name": "Activity 2"}' https://your-openhexa-instance.com/pipelines/201e39f6-4fca-4f86-8d81-61b05f646d55/run
 ```
 You can pass parameters as a JSON object in the request body or as query parameters.
-
-This feature is currently under the feature flag (`pipeline_webhook`). To enable it, ask your OpenHEXA administrator to enable the feature flag.
 
 
 ## Running the pipeline using Docker
