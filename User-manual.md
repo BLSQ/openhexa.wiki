@@ -148,8 +148,6 @@ All pipelines will time out after a specific duration, which means that long-run
 
 # Datasets
 
-🔬 _Datasets are an experimental feature in OpenHEXA, the implementation has not been stabilized yet and might change significantly_
-
 Datasets can be used to share or highlight data in your workspace. They can be useful to:
 
 - Upload input data that can already be considered as consolidated / validated
