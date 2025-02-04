@@ -189,21 +189,21 @@ The following table summarizes the permissions for each role:
 
 | Features                     | Viewers | Editors | Admins |
 |------------------------------|---------|---------|--------|
-| Read & download files        | x       | x       | x      |
-| Write files                  | -       | x       | x      |
-| View database content        | x       | x       | x      |
-| View database credentials    | -       | x       | x      |
-| Write to database            | -       | x       | x      |
-| Regenerate database password | -       | -       | x      |
-| Read & download datasets     | x       | x       | x      |
-| Write datasets               | -       | x       | x      |
-| Use connections              | -       | x       | x      |
-| Manage connections           | -       | -       | x      |
-| Launch pipelines             | x       | x       | x      |
-| Create pipelines             | -       | x       | x      |
-| Use notebooks                | -       | x       | x      |
-| Update workspace description | -       | x       | x      |
-| Manage & invite users        | -       | -       | x      |
+| Read & download files        | ✅       | ✅       | ✅      |
+| Write files                  | ❌       | ✅       | ✅      |
+| View database content        | ✅       | ✅       | ✅      |
+| View database credentials    | ❌       | ✅       | ✅      |
+| Write to database            | ❌       | ✅       | ✅      |
+| Regenerate database password | ❌       | ❌       | ✅      |
+| Read & download datasets     | ✅       | ✅       | ✅      |
+| Write datasets               | ❌       | ✅       | ✅      |
+| Use connections              | ❌       | ✅       | ✅      |
+| Manage connections           | ❌       | ❌       | ✅      |
+| Launch pipelines             | ✅       | ✅       | ✅      |
+| Create pipelines             | ❌       | ✅       | ✅      |
+| Use notebooks                | ❌       | ✅       | ✅      |
+| Update workspace description | ❌       | ✅       | ✅      |
+| Manage & invite users        | ❌       | ❌       | ✅      |
 
 ## Regenerating the workspace database password
 
