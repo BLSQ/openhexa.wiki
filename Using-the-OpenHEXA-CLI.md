@@ -16,7 +16,7 @@ openhexa --help
 
 ## Configuration
 By default, the CLI will look for a configuration file in `~/.openhexa.ini`. You can interact with the configuration using the `openhexa config` command.
-The CLI comes pre-configured to use `https://app.openhexa.com` as the API endpoint. You can change this by running:
+The CLI comes pre-configured to use `https://app.openhexa.org` as the API endpoint. You can change this by running:
 
 ```bash
 openhexa config set_url <my-endpoint-url>
