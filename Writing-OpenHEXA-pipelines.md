@@ -907,7 +907,7 @@ Widget field improves user experience to configure pipeline parameter with an ex
 
 - `DHIS2Widget` : `ORG_UNITS`, `ORG_UNIT_GROUPS`, `ORG_UNIT_LEVELS`, `DATASETS`, `DATA_ELEMENTS`,`DATA_ELEMENT_GROUPS`, `INDICATORS`, `INDICATOR_GROUPS`
 
-By setting the relevant widget name, we will indicate to the backend where to fetch the data from and to the frontend which UI element to use. It means that we need to indicate a connection that will be used together with the widget field, the connection field becomes mendatory and will be used in pair with the widget field.
+By setting the relevant widget name, we indicate to the backend where to fetch the data from, and to the frontend which UI element to use. This means we need to define a connection that will be used alongside the widget field. The connection field becomes mandatory and must be paired with the widget field
 
 Let's configure a pipelines that is using list of `ORG_UNITS` in the culculations:
 
