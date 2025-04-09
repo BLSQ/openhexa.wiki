@@ -727,7 +727,11 @@ The following keyword arguments are optional:
 - `choices`: A list of valid values accepted for the parameter
 - `default`: an optional default value
 - `required`: whether the parameter is required, `True` by default
+- `widget`: enum option for the widget to fill options for the parameter
+- `connection`: name of the connection code to be used in the wdiget
 - `multiple` whether the arguments should accept a list of values rather than a single value, `False` by default
+
+Optional `widget` field currently supports `DHIS2Widget`. A `connection` field is mandatory to be filled in if widget is set. 
 
 ## Adding basic parameter types
 
@@ -835,7 +839,7 @@ Great! Let's push this pipeline to the cloud so that we can run it with the web 
 
 ## Using connection parameter types
 
-When using connection types in parameters, the corresponding connection instance will be automatically passed tp your  
+When using connection types in parameters, the corresponding connection instance will be automatically passed to your  
 pipeline function (though the `workspace.yaml` file when developing locally, and the actual connections configured
 within when running the pipeline in online).
 
@@ -897,6 +901,40 @@ You can deploy your updated pipeline using `openhexa pipelines push`.
 When running the pipeline using the web interface, you can now select the PostgreSQL connection to use:
 
 ![connection parameter](https://github.com/BLSQ/openhexa/assets/690667/6ee83fb9-08a5-4ac2-a7cb-ec981d3b0fc3)
+
+## Using parameters with widget and connection fields
+Widget field improves user experience to configure pipeline parameter with an external source. We offer list of available widgets as enumeration optons. Currently OpenHexa supports :
+
+- `DHIS2Widget` : `ORG_UNITS`, `ORG_UNIT_GROUPS`, `ORG_UNIT_LEVELS`, `DATASETS`, `DATA_ELEMENTS`,`DATA_ELEMENT_GROUPS`, `INDICATORS`, `INDICATOR_GROUPS`
+
+By setting the relevant widget name, we will indicate to the backend where to fetch the data from and to the frontend which UI element to use. It means that we need to indicate a connection that will be used together with the widget field, the connection field becomes mendatory and will be used in pair with the widget field.
+
+Let's configure a pipelines that is using list of `ORG_UNITS` in the culculations:
+
+```python
+from openhexa.sdk.pipelines import current_run, parameter, pipeline, task
+from openhexa.sdk.workspaes
+from openhexa.sdk.workspaces.connection import DHIS2Connection
+from openhexa.sdk.workspaces.pipeline.parameter import DHIS2Widget
+
+@pipeline(name="DHIS2 pipeline")
+@parameter("dhis2_connection", name="DHIS2Connection", type=DHIS2Connection, required=True)
+@parameter("org_units", name="Organization units", type=str, multiple=True, required=True, widget=DHIS2Widget.ORG_UNITS, connection="dhis2_connection", help="Auto-filled form DHIS2")
+def calculate_dhis2_units(dhis2_connection, org_units):
+    get_data_for_each_org_units(org_units)
+
+@calculate_dhis2_units.task
+def get_data_for_each_org_unit(org_units):
+    for org_unit in org_units:
+        #fetch org unit data and do some calculations
+        current_run.log_info(f"Org units: {org_units}")
+        ...
+```
+
+In the configuration of parameters to launch the pipelines what is required is to have a list of `org_units` to work with. This list can be selected using the `DHIS2Widget` in the frontend, here options will be fetched from the selected `DHIS2Connection`.
+
+![DHIS2WidgetDropdown](assets/run_pipeline_with_widget.png)
+
 
 ## Using datasets parameters
 
