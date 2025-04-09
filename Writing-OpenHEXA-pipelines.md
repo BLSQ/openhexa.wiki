@@ -913,7 +913,6 @@ Let's configure a pipelines that is using list of `ORG_UNITS` in the culculation
 
 ```python
 from openhexa.sdk.pipelines import current_run, parameter, pipeline, task
-from openhexa.sdk.workspaes
 from openhexa.sdk.workspaces.connection import DHIS2Connection
 from openhexa.sdk.workspaces.pipeline.parameter import DHIS2Widget
 
