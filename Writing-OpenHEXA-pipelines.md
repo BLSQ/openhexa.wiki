@@ -914,7 +914,7 @@ Let's configure a pipelines that is using list of `ORG_UNITS` in the culculation
 ```python
 from openhexa.sdk.pipelines import current_run, parameter, pipeline, task
 from openhexa.sdk.workspaces.connection import DHIS2Connection
-from openhexa.sdk.workspaces.pipeline.parameter import DHIS2Widget
+from openhexa.sdk.pipelines.parameter import DHIS2Widget
 
 @pipeline(name="DHIS2 pipeline")
 @parameter("dhis2_connection", name="DHIS2Connection", type=DHIS2Connection, required=True)
