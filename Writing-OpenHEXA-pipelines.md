@@ -250,7 +250,7 @@ As you can see, the pipeline doesn't do much at this point:
 from openhexa.sdk import current_run, pipeline
 
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 def simple_etl():
     count = task_1()
     task_2(count)
@@ -295,7 +295,7 @@ import pandas as pd
 from openhexa.sdk import current_run, pipeline
 
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 def simple_etl():
     people_data = extract_people_data()
     activity_data = extract_activity_data()
@@ -371,7 +371,7 @@ Here is an example of a pipeline configured to time out after 12 hours:
 from openhexa.sdk import current_run, pipeline
 
 
-@pipeline("timeout-example", name="Timeout Example", timeout=12 * 60 * 60)
+@pipeline("timeout-example", timeout=12 * 60 * 60)
 def timeout_example():
     a_task()
 
@@ -420,7 +420,7 @@ import pandas as pd
 from openhexa.sdk import current_run, pipeline, workspace
 
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 def simple_etl():
     people_data = extract_people_data()
     activity_data = extract_activity_data()
@@ -509,7 +509,7 @@ from openhexa.sdk import current_run, pipeline, workspace
 from sqlalchemy import create_engine, Integer, String
 
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 def simple_etl():
     people_data = extract_people_data()
     activity_data = extract_activity_data()
@@ -617,7 +617,7 @@ from psycopg2 import sql
 from sqlalchemy import create_engine
 
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 def simple_etl():
     people_data = extract_people_data()
     activity_data = extract_activity_data()
@@ -747,7 +747,7 @@ from openhexa.sdk import current_run, pipeline, workspace, parameter
 from sqlalchemy import create_engine
 
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 @parameter("user_ids", name="User IDs", type=int, multiple=True)
 @parameter(
     "activity_name",
@@ -860,7 +860,7 @@ from openhexa.sdk import current_run, pipeline, workspace, parameter, PostgreSQL
 from sqlalchemy import create_engine
 
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 @parameter("user_ids", name="User IDs", type=int, multiple=True)
 @parameter(
     "activity_name",
@@ -916,7 +916,7 @@ from openhexa.sdk.pipelines import current_run, parameter, pipeline, task
 from openhexa.sdk.workspaces.connection import DHIS2Connection
 from openhexa.sdk.pipelines.parameter import DHIS2Widget
 
-@pipeline(name="DHIS2 pipeline")
+@pipeline("dhis2-pipeline")
 @parameter("dhis2_connection", name="DHIS2Connection", type=DHIS2Connection, required=True)
 @parameter("org_units", name="Organization units", type=str, multiple=True, required=True, widget=DHIS2Widget.ORG_UNITS, connection="dhis2_connection", help="Auto-filled form DHIS2")
 def calculate_dhis2_units(dhis2_connection, org_units):
@@ -942,7 +942,7 @@ Datasets are a great way to expose data to other users and to version your data.
 ```python
 from openhexa.sdk import current_run, pipeline, workspace, parameter, Dataset
 
-@pipeline("simple-etl", name="Simple ETL")
+@pipeline("simple-etl")
 @parameter("my_dataset", name="Input Dataset", type=Dataset)
 def my_pipeline(my_dataset):
     # ... do stuff with my_dataset
@@ -1076,7 +1076,7 @@ from datetime import datetime
 import papermill as pm
 
 
-@pipeline("with-papermill", name="With Papermill")
+@pipeline("with-papermill")
 def with_papermill():
     run_notebook()
 
