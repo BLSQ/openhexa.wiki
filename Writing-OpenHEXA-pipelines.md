@@ -597,10 +597,11 @@ Example of configuration for an PostgreSQL database server:
 ```yaml
 connections:
   postgres-ex:
+      type: postgresql
       host: HOST
       username: USERNAME
       password: PASSWORD
-      dbname: DB_NAME
+      database_name: DB_NAME
       port: PORT
 ```
 
