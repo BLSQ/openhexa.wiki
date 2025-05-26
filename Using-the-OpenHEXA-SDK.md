@@ -203,7 +203,7 @@ for version in dataset.versions:
 version = dataset.create_version("v1")
 
 # Add a file by path
-version.add_file(f"{workspace.files_path}/cities.csv")
+version.add_file(f"{workspace.files_path}/cities.csv", filename = "cities.csv")
 
 # Check of file exists 
 version.exists("cities.csv")
