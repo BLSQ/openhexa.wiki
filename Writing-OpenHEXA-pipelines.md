@@ -732,7 +732,7 @@ The following keyword arguments are optional:
 - `connection`: name of the connection code to be used in the wdiget
 - `multiple` whether the arguments should accept a list of values rather than a single value, `False` by default
 
-Optional `widget` field currently supports `DHIS2Widget`. A `connection` field is mandatory to be filled in if widget is set. 
+Optional `widget` field, at the moment `DHIS2Widget`, `IASOWidget` are supported. A `connection` field has to be filled-in to be able to set a `widget` field.
 
 ## Adding basic parameter types
 
@@ -906,11 +906,11 @@ When running the pipeline using the web interface, you can now select the Postgr
 ## Using parameters with widget and connection fields
 Widget field improves user experience to configure pipeline parameter with an external source. We offer list of available widgets as enumeration optons. Currently OpenHexa supports :
 
-- `DHIS2Widget` : `ORG_UNITS`, `ORG_UNIT_GROUPS`, `ORG_UNIT_LEVELS`, `DATASETS`, `DATA_ELEMENTS`,`DATA_ELEMENT_GROUPS`, `INDICATORS`, `INDICATOR_GROUPS`
+- `DHIS2Widget`: `ORG_UNITS`, `ORG_UNIT_GROUPS`, `ORG_UNIT_LEVELS`, `DATASETS`, `DATA_ELEMENTS`,`DATA_ELEMENT_GROUPS`, `INDICATORS`, `INDICATOR_GROUPS`
+- `IASOWidget`: `IASO_ORG_UNITS`, `IASO_FORMS`, `IASO_PROJECTS`
+By specifying the appropriate widget name, we inform the backend where to fetch the data from and the frontend which UI element to render. This requires defining a connection to be used alongside the widget field.
 
-By setting the relevant widget name, we indicate to the backend where to fetch the data from, and to the frontend which UI element to use. This means we need to define a connection that will be used alongside the widget field. The connection field becomes mandatory and must be paired with the widget field
-
-Let's configure a pipelines that is using list of `ORG_UNITS` in the culculations:
+Let's configure a pipelines that is using list of **DHIS2** `ORG_UNITS` in the culculations:
 
 ```python
 from openhexa.sdk.pipelines import current_run, parameter, pipeline, task
@@ -930,8 +930,7 @@ def get_data_for_each_org_unit(org_units):
         current_run.log_info(f"Org units: {org_units}")
         ...
 ```
-
-In the configuration of parameters to launch the pipelines what is required is to have a list of `org_units` to work with. This list can be selected using the `DHIS2Widget` in the frontend, here options will be fetched from the selected `DHIS2Connection`.
+When configuring the parameters to launch a pipeline, you need to provide a list of org_units to work with. This list can be selected in the frontend using the `DHIS2Widget`, which fetches its options from the specified `DHIS2Connection`
 
 ![DHIS2WidgetDropdown](assets/run_pipeline_with_widget.png)
 
