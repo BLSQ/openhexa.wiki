@@ -463,8 +463,9 @@ The OpenHEXA SDK provides a client interface that allows you to programmatically
   
 ## Error Handling and Response Types
 
-```python
   The client methods return typed responses that include success indicators and error details:
+
+```python
 
   from openhexa.sdk.client import openhexa
 
