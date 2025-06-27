@@ -220,6 +220,11 @@ Datasets can also be provided as parameters to a pipeline, and can be used to st
 
 The OpenHEXA SDK provides a client interface that allows you to programmatically interact with the OpenHEXA platform to manage workspaces, pipelines, datasets, and other resources.
 
+You benefit from a large number of typed methods, easing discoverability and integrations : 
+
+![Screenshot 2025-06-27 at 17 00 07](https://github.com/user-attachments/assets/cd2e530e-ba4f-46d5-aa4f-695ae52eb92c)
+
+
 ## Basic Usage
 
 ```python
@@ -522,7 +527,8 @@ The OpenHEXA SDK provides a client interface that allows you to programmatically
 ```
 
 ## Advanced usage
-  You can execute custom GraphQL queries for advanced use cases not covered by the predefined client methods:
+  If you would like to get other actions/attributes from this library, feel free to ask the OpenHexa team to include them.
+  In the mean time, you can execute custom GraphQL queries for advanced use cases not covered by the predefined client methods:
 
 ```python
   from openhexa.sdk.client import openhexa
