@@ -228,7 +228,7 @@ You benefit from a large number of typed methods, easing discoverability and int
 ## Basic Usage
 
 ```python
-    from openhexa.sdk.client import openhexa
+  from openhexa.sdk.client import openhexa
 
   # The client is automatically configured using environment variables
   # HEXA_SERVER_URL and HEXA_TOKEN (set in notebooks/pipelines)
@@ -286,7 +286,7 @@ You benefit from a large number of typed methods, easing discoverability and int
 ## Managing Datasets with Typed Responses
 
 ```python
-    from openhexa.sdk.client import openhexa
+  from openhexa.sdk.client import openhexa
 
   datasets_response = openhexa.datasets(page=1)
 
@@ -306,7 +306,6 @@ You benefit from a large number of typed methods, easing discoverability and int
               print(f"  Version: {version.name} - Created: {version.created_at}")
 
 
-  # Create a dataset and use the response for subsequent operations
   create_response = openhexa.create_dataset({
       "workspaceSlug": "testabcd",
       "name": "My Dataset",
@@ -321,14 +320,12 @@ You benefit from a large number of typed methods, easing discoverability and int
 ## Managing Workspaces and Members
 
 ```python
-  from openhexa.sdk.client import openhexa
+from openhexa.sdk.client import openhexa
 
-  # List workspaces and navigate member details
 workspaces_response = openhexa.workspaces()
 for workspace in workspaces_response.items:
     print(f"Workspace: {workspace.name}")
 
-  # Get detailed workspace info
     detailed_workspace = openhexa.workspace(slug=workspace.slug)
     print(f"  Countries: {detailed_workspace.countries}")
 
@@ -346,111 +343,6 @@ if create_response.success:
         "userEmail": "newuser@bluesuqare.org",
         "role": "EDITOR"
     })
-```
-
-## Managing Connections with Error Handling
-```python
-  from openhexa.sdk.client import openhexa
-
-  try:
-      # Create a DHIS2 connection
-      connection_response = openhexa.create_connection({
-          "workspace_slug": "my-workspace",
-          "name": "DHIS2 Connection",
-          "slug": "dhis2-conn",
-          "description": "Connection to DHIS2 instance",
-          "fields": [
-              {"code": "url", "value": "https://dhis2.example.com"},
-              {"code": "username", "value": "admin"},
-              {"code": "password", "value": "password123", "secret": True}
-          ]
-      })
-
-      if connection_response.success:
-          connection = connection_response.connection
-          print(f"Created connection: {connection.name} (ID: {connection.id})")
-
-          # Use the connection ID for updates
-          update_response = openhexa.update_connection({
-              "id": connection.id,
-              "name": "Updated DHIS2 Connection",
-              "fields": [
-                  {"code": "url", "value": "https://new-dhis2.example.com"}
-              ]
-          })
-
-          if update_response.success:
-              updated_connection = update_response.connection
-              print(f"Updated connection: {updated_connection.name}")
-          else:
-              print(f"Update failed: {update_response.errors}")
-
-      else:
-          print(f"Failed to create connection: {connection_response.errors}")
-
-  except Exception as e:
-      print(f"Error managing connection: {e}")
-
-```
-  
-## Error Handling and Response Types
-
-  The client methods return typed responses that include success indicators and error details:
-
-```python
-
-  from openhexa.sdk.client import openhexa
-
-  # All mutation operations return responses with success/error patterns
-  def handle_pipeline_creation(workspace_slug: str, pipeline_name: str):
-      response = openhexa.create_pipeline({
-          "workspace_slug": workspace_slug,
-          "name": pipeline_name,
-          "code": pipeline_name.lower().replace(" ", "-")
-      })
-
-      if response.success:
-          pipeline = response.pipeline
-          print(f"✓ Created pipeline: {pipeline.name}")
-          return pipeline.id
-      else:
-          print(f"✗ Creation failed:")
-          for error in response.errors:
-              print(f"  - {error}")
-          return None
-
-  # Query operations can return None if resource not found
-  def get_pipeline_safely(workspace_slug: str, pipeline_code: str):
-      pipeline = openhexa.pipeline(workspace_slug=workspace_slug, code=pipeline_code)
-
-      if pipeline is None:
-          print(f"Pipeline '{pipeline_code}' not found in workspace '{workspace_slug}'")
-          return None
-
-      print(f"Found pipeline: {pipeline.name}")
-      return pipeline
-
-  # List operations always return paginated responses
-  def explore_workspace_resources(workspace_slug: str):
-      # Get pipelines
-      pipelines = openhexa.pipelines(workspace_slug=workspace_slug)
-      print(f"Pipelines: {len(pipelines.items)}/{pipelines.total_count}")
-
-      # Get datasets  
-      datasets = openhexa.datasets(workspace_slug=workspace_slug)
-      print(f"Datasets: {len(datasets.items)}/{datasets.total_count}")
-
-      # You can navigate through pages
-      if datasets.total_pages > 1:
-          next_page = openhexa.datasets(workspace_slug=workspace_slug, page=2)
-          print(f"Next page has {len(next_page.items)} datasets")
-
-  # Example usage
-  pipeline_id = handle_pipeline_creation("my-workspace", "Data Processing Pipeline")
-  if pipeline_id:
-      pipeline = get_pipeline_safely("my-workspace", "data-processing-pipeline")
-      if pipeline:
-          explore_workspace_resources("my-workspace")
 ```
 
 ## Advanced usage
