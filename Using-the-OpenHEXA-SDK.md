@@ -228,30 +228,18 @@ You benefit from a large number of typed methods, easing discoverability and int
 ## Basic Usage
 
 ```python
-  from openhexa.sdk.client import openhexa
+    from openhexa.sdk.client import openhexa
 
   # The client is automatically configured using environment variables
   # HEXA_SERVER_URL and HEXA_TOKEN (set in notebooks/pipelines)
 
   # List all workspaces with typed response
   workspaces_response = openhexa.workspaces()
-  print(f"Total workspaces: {workspaces_response.total_count}")
 
   for workspace in workspaces_response.items:
       print(f"Workspace: {workspace.name} ({workspace.slug})")
       print(f"  Description: {workspace.description}")
-      print(f"  Created: {workspace.created_at}")
-
-  # Get a specific workspace and navigate its details
-  workspace = openhexa.workspace(slug="my-workspace")
-  if workspace:
-      print(f"Workspace: {workspace.name}")
-      print(f"Members count: {len(workspace.members) if workspace.members else 0}")
-
-      # Access workspace members if available
-      if workspace.members:
-          for member in workspace.members:
-              print(f"  Member: {member.user.display_name} - Role: {member.role}")
+      print(f"  Countries: {workspace.countries}")
 ```
 
 ## Managing Pipelines
@@ -259,8 +247,7 @@ You benefit from a large number of typed methods, easing discoverability and int
   from openhexa.sdk.client import openhexa
 
   # List pipelines in a workspace with pagination
-  pipelines_response = openhexa.pipelines(workspace_slug="my-workspace", page=1, per_page=10)
-  print(f"Total pipelines: {pipelines_response.total_count}")
+  pipelines_response = openhexa.pipelines(workspace_slug="testabcd", page=1, per_page=10)
   print(f"Pages: {pipelines_response.total_pages}")
 
   for pipeline in pipelines_response.items:
@@ -270,40 +257,30 @@ You benefit from a large number of typed methods, easing discoverability and int
       # Access current version details
       if pipeline.current_version:
           print(f"  Current version: {pipeline.current_version.name}")
-          print(f"  Version created: {pipeline.current_version.created_at}")
+          print(f"  Version number: {pipeline.current_version.version_number}")
 
   # Get a specific pipeline and navigate its details
-  pipeline_details = openhexa.pipeline(workspace_slug="my-workspace", code="my-pipeline")
+  pipeline_details = openhexa.pipeline(workspace_slug="testabcd", pipeline_code="bikes-in-brussels")
   if pipeline_details:
       print(f"Pipeline: {pipeline_details.name}")
-
-      # Access pipeline permissions
-      if pipeline_details.permissions:
-          can_run = pipeline_details.permissions.run.is_allowed if pipeline_details.permissions.run else False
-          print(f"  Can run: {can_run}")
-
-      # Access pipeline runs if available
-      if hasattr(pipeline_details, 'runs') and pipeline_details.runs:
-          for run in pipeline_details.runs[:5]:  # Show last 5 runs
-              print(f"  Run {run.id}: {run.status} ({run.created_at})")
+      print(f"Schedule : {pipeline_details.schedule}")
 
   # Create a new pipeline and use the response
   create_response = openhexa.create_pipeline({
-      "workspace_slug": "my-workspace",
+      "workspaceSlug": "testabcd",
       "name": "My New Pipeline",
       "code": "my-new-pipeline"
   })
 
   if create_response.success:
       new_pipeline = create_response.pipeline
-      print(f"Created pipeline: {new_pipeline.name} (ID: {new_pipeline.id})")
+      print(f"Created pipeline: {new_pipeline.code}")
 
-      # You can now use the pipeline ID for subsequent operations
-      pipeline_details = openhexa.pipeline(workspace_slug="my-workspace", code=new_pipeline.code)
+      # You can now use the pipeline Code for subsequent operations
+      pipeline_details = openhexa.pipeline(workspace_slug="testabcd", pipeline_code=new_pipeline.code)
   else:
       print(f"Failed to create pipeline: {create_response.errors}")
 
-  # Delete a pipeline using the ID from previous calls
   if pipeline_details:
       delete_response = openhexa.delete_pipeline({"id": pipeline_details.id})
       if delete_response.success:
@@ -381,44 +358,28 @@ You benefit from a large number of typed methods, easing discoverability and int
   from openhexa.sdk.client import openhexa
 
   # List workspaces and navigate member details
-  workspaces_response = openhexa.workspaces()
-  for workspace in workspaces_response.items:
-      print(f"Workspace: {workspace.name}")
+workspaces_response = openhexa.workspaces()
+for workspace in workspaces_response.items:
+    print(f"Workspace: {workspace.name}")
 
-      # Get detailed workspace info
-      detailed_workspace = openhexa.workspace(slug=workspace.slug)
-      if detailed_workspace and detailed_workspace.members:
-          print(f"  Members ({len(detailed_workspace.members)}):")
-          for membership in detailed_workspace.members:
-              user = membership.user
-              print(f"    {user.display_name} ({user.email}) - {membership.role}")
+  # Get detailed workspace info
+    detailed_workspace = openhexa.workspace(slug=workspace.slug)
+    print(f"  Countries: {detailed_workspace.countries}")
 
-  # Create workspace and manage members
-  create_response = openhexa.create_workspace({
+create_response = openhexa.create_workspace({
       "name": "My New Workspace",
       "description": "Workspace for data analysis"
   })
 
-  if create_response.success:
-      new_workspace = create_response.workspace
-      print(f"Created workspace: {new_workspace.name}")
+if create_response.success:
+    new_workspace = create_response.workspace
+    print(f"Created workspace: {new_workspace.name}")
 
-      # Get users to invite
-      users_response = openhexa.get_users(query="john")
-      if users_response.items:
-          user_to_invite = users_response.items[0]
-
-          # Invite the user to the new workspace
-          invite_response = openhexa.invite_workspace_member({
-              "workspace_slug": new_workspace.slug,
-              "user_id": user_to_invite.id,
-              "role": "EDITOR"
-          })
-
-          if invite_response.success:
-              print(f"Invited {user_to_invite.display_name} to workspace")
-          else:
-              print(f"Failed to invite user: {invite_response.errors}")
+    invite_response = openhexa.invite_workspace_member({
+        "workspaceSlug": new_workspace.slug,
+        "userEmail": "newuser@bluesuqare.org",
+        "role": "EDITOR"
+    })
 ```
 
 ## Managing Connections with Error Handling
