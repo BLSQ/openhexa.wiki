@@ -346,169 +346,32 @@ if create_response.success:
 ```
 
 ## Advanced usage
-  If you would like to get other actions/attributes from this library, feel free to ask the OpenHexa team to include them.
-  In the mean time, you can execute custom GraphQL queries for advanced use cases not covered by the predefined client methods:
+  If you would like to get other actions/attributes from this library, feel free to ask the OpenHexa team to include them. They have easy and automated ways to extend this library efficiently.
+  In the meantime, you can execute custom GraphQL queries for advanced use cases not covered by the predefined client methods:
 
 ```python
   from openhexa.sdk.client import openhexa
 
-  # Execute a custom GraphQL query to get workspace statistics
   custom_query = """
   query getWorkspaceStats($workspaceSlug: String!) {
       workspace(slug: $workspaceSlug) {
           name
           slug
-          pipelineSet {
-              totalCount
-          }
-          datasetSet {
-              totalCount
-          }
-          members {
-              totalCount
-          }
-          connectionSet {
-              totalCount
-          }
-      }
-  }
-  """
-
-  # Execute the custom query
-  result = openhexa.execute(
-      query=custom_query,
-      variables={"workspaceSlug": "my-workspace"}
-  )
-
-  if result:
-      workspace_data = result["workspace"]
-      print(f"Workspace: {workspace_data['name']}")
-      print(f"  Pipelines: {workspace_data['pipelineSet']['totalCount']}")
-      print(f"  Datasets: {workspace_data['datasetSet']['totalCount']}")
-      print(f"  Members: {workspace_data['members']['totalCount']}")
-      print(f"  Connections: {workspace_data['connectionSet']['totalCount']}")
-
-  # Execute a mutation to update multiple resources at once
-  bulk_update_mutation = """
-  mutation bulkUpdatePipelines($updates: [UpdatePipelineInput!]!) {
-      updatePipelines(updates: $updates) {
-          success
-          errors
-          updatedPipelines {
-              id
-              name
-              updatedAt
-          }
-      }
-  }
-  """
-
-  # Prepare variables for bulk update
-  pipeline_updates = [
-      {"id": "pipeline-1", "description": "Updated description 1"},
-      {"id": "pipeline-2", "description": "Updated description 2"}
-  ]
-
-  # Execute the bulk mutation
-  mutation_result = openhexa.execute(
-      query=bulk_update_mutation,
-      variables={"updates": pipeline_updates}
-  )
-
-  if mutation_result and mutation_result["updatePipelines"]["success"]:
-      updated_pipelines = mutation_result["updatePipelines"]["updatedPipelines"]
-      for pipeline in updated_pipelines:
-          print(f"Updated pipeline {pipeline['name']} at {pipeline['updatedAt']}")
-
-  # Query for complex filtering and sorting
-  advanced_search_query = """
-  query advancedPipelineSearch(
-      $workspaceSlug: String!,
-      $nameContains: String,
-      $createdAfter: DateTime,
-      $orderBy: PipelineOrderBy
-  ) {
-      workspace(slug: $workspaceSlug) {
-          pipelineSet(
-              name_Icontains: $nameContains,
-              createdAt_Gte: $createdAfter,
-              orderBy: $orderBy
-          ) {
-              totalCount
-              edges {
-                  node {
-                      id
-                      name
-                      code
-                      createdAt
-                      currentVersion {
-                          name
-                          createdAt
-                          user {
-                              displayName
-                          }
-                      }
-                      lastRuns(first: 3) {
-                          edges {
-                              node {
-                                  id
-                                  status
-                                  createdAt
-                                  duration
-                              }
-                          }
-                      }
-                  }
+          datasets {
+              items {
+               dataset {
+                name
+               }
               }
           }
       }
   }
   """
 
-  # Execute advanced search
-  search_result = openhexa.execute(
-      query=advanced_search_query,
-      variables={
-          "workspaceSlug": "my-workspace",
-          "nameContains": "data",
-          "createdAfter": "2024-01-01T00:00:00Z",
-          "orderBy": "CREATED_AT_DESC"
-      }
+  result = openhexa.execute(
+      query=custom_query,
+      variables={"workspaceSlug": "testabcd"}
   )
-
-  if search_result:
-      pipelines = search_result["workspace"]["pipelineSet"]
-      print(f"Found {pipelines['totalCount']} pipelines matching criteria")
-
-      for edge in pipelines["edges"]:
-          pipeline = edge["node"]
-          print(f"Pipeline: {pipeline['name']} ({pipeline['code']})")
-          print(f"  Created: {pipeline['createdAt']}")
-
-          if pipeline["currentVersion"]:
-              version = pipeline["currentVersion"]
-              print(f"  Current version: {version['name']} by {version['user']['displayName']}")
-
-          if pipeline["lastRuns"]["edges"]:
-              print("  Recent runs:")
-              for run_edge in pipeline["lastRuns"]["edges"]:
-                  run = run_edge["node"]
-                  duration = f" ({run['duration']}s)" if run["duration"] else ""
-                  print(f"    {run['status']} - {run['createdAt']}{duration}")
-
-  # Create a custom client instance for different server
-  from openhexa.sdk.utils import OpenHexaClient
-
-  custom_client = OpenHexaClient(
-      token="your-custom-token",
-      server_url="https://your-openhexa-instance.com"
-  )
-
-  # Use custom GraphQL queries with the custom client
-  custom_result = custom_client.execute(
-      query="query { workspaces { totalCount } }",
-      variables={}
-  )
-
-  print(f"Custom instance has {custom_result['workspaces']['totalCount']} workspaces")
+  for dataset in result.json()["data"]["workspace"]["datasets"]["items"]:
+      print(f"Dataset name {dataset["dataset"]["name"]}")
 ```
