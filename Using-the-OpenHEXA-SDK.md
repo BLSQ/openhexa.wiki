@@ -233,7 +233,6 @@ You benefit from a large number of typed methods, easing discoverability and int
   # The client is automatically configured using environment variables
   # HEXA_SERVER_URL and HEXA_TOKEN (set in notebooks/pipelines)
 
-  # List all workspaces with typed response
   workspaces_response = openhexa.workspaces()
 
   for workspace in workspaces_response.items:
@@ -246,7 +245,6 @@ You benefit from a large number of typed methods, easing discoverability and int
 ```python
   from openhexa.sdk.client import openhexa
 
-  # List pipelines in a workspace with pagination
   pipelines_response = openhexa.pipelines(workspace_slug="testabcd", page=1, per_page=10)
   print(f"Pages: {pipelines_response.total_pages}")
 
@@ -254,18 +252,15 @@ You benefit from a large number of typed methods, easing discoverability and int
       print(f"Pipeline: {pipeline.name} ({pipeline.code})")
       print(f"  Type: {pipeline.type}")
 
-      # Access current version details
       if pipeline.current_version:
           print(f"  Current version: {pipeline.current_version.name}")
           print(f"  Version number: {pipeline.current_version.version_number}")
 
-  # Get a specific pipeline and navigate its details
   pipeline_details = openhexa.pipeline(workspace_slug="testabcd", pipeline_code="bikes-in-brussels")
   if pipeline_details:
       print(f"Pipeline: {pipeline_details.name}")
       print(f"Schedule : {pipeline_details.schedule}")
 
-  # Create a new pipeline and use the response
   create_response = openhexa.create_pipeline({
       "workspaceSlug": "testabcd",
       "name": "My New Pipeline",
@@ -276,7 +271,6 @@ You benefit from a large number of typed methods, easing discoverability and int
       new_pipeline = create_response.pipeline
       print(f"Created pipeline: {new_pipeline.code}")
 
-      # You can now use the pipeline Code for subsequent operations
       pipeline_details = openhexa.pipeline(workspace_slug="testabcd", pipeline_code=new_pipeline.code)
   else:
       print(f"Failed to create pipeline: {create_response.errors}")
@@ -292,64 +286,36 @@ You benefit from a large number of typed methods, easing discoverability and int
 ## Managing Datasets with Typed Responses
 
 ```python
-  from openhexa.sdk.client import openhexa
+    from openhexa.sdk.client import openhexa
 
-  # List datasets with filtering and navigation
-  datasets_response = openhexa.datasets(workspace_slug="my-workspace", page=1)
-  print(f"Found {datasets_response.total_count} datasets across {datasets_response.total_pages} pages")
+  datasets_response = openhexa.datasets(page=1)
 
   for dataset in datasets_response.items:
       print(f"Dataset: {dataset.name} ({dataset.slug})")
       print(f"  Created: {dataset.created_at}")
       print(f"  Updated: {dataset.updated_at}")
+      print(f"  Created by : {dataset.created_by.display_name}")
 
-      # Access latest version details
-      if dataset.latest_version:
-          version = dataset.latest_version
-          print(f"  Latest version: {version.name}")
-          print(f"  Files count: {len(version.files) if version.files else 0}")
-
-          # List files in the latest version
-          if version.files:
-              for file in version.files[:3]:  # Show first 3 files
-                  print(f"    File: {file.filename} ({file.size} bytes)")
-
-  # Get a specific dataset and work with its versions
-  dataset = openhexa.dataset(id="dataset-id")
+  dataset = openhexa.dataset(id=datasets_response.items[0].id)
   if dataset:
       print(f"Dataset: {dataset.name}")
 
-      # Navigate through all versions
       if dataset.versions:
-          print(f"Total versions: {len(dataset.versions)}")
-          for version in dataset.versions:
+          print(f"Total versions: {len(dataset.versions.items)}")
+          for version in dataset.versions.items:
               print(f"  Version: {version.name} - Created: {version.created_at}")
 
-              # Use version details for further processing
-              if version.files:
-                  for file in version.files:
-                      # You could download or process each file
-                      print(f"    Processing file: {file.filename}")
 
   # Create a dataset and use the response for subsequent operations
   create_response = openhexa.create_dataset({
-      "workspace_slug": "my-workspace",
+      "workspaceSlug": "testabcd",
       "name": "My Dataset",
       "description": "Dataset description"
   })
 
   if create_response.success:
       new_dataset = create_response.dataset
-      print(f"Created dataset: {new_dataset.name} (ID: {new_dataset.id})")
-
-      # Now you can get the full dataset details using the ID
-      full_dataset = openhexa.dataset(id=new_dataset.id)
-      if full_dataset:
-          print(f"Full dataset details loaded: {full_dataset.slug}")
-
-          # Create a new version in the dataset
-          # Note: This would typically be done through the workspace helper
-          # but shows how you can chain operations using the client responses
+      print(f"Created dataset: {new_dataset.name} (slug: {new_dataset.slug})")
 ```
 
 ## Managing Workspaces and Members
