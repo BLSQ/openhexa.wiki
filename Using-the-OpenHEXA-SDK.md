@@ -241,6 +241,29 @@ You benefit from a large number of typed methods, easing discoverability and int
       print(f"  Countries: {workspace.countries}")
 ```
 
+## Example of use case : a pipeline waiting for the last runs to be done
+```python
+from time import sleep
+
+from openhexa.graphql import PipelineRunStatus
+from openhexa.sdk import pipeline, workspace as current_workspace, current_run
+from openhexa.sdk.client import openhexa
+
+POLL_INTERVAL = 10
+
+
+@pipeline(name="patient_pipeline")
+def patient_pipeline():
+    """A simple patient pipeline that waits for other runs to complete."""
+    current_run.log_info("Started waiting for my turn")
+    while any(run.status == PipelineRunStatus.running for run in openhexa.pipeline(workspace_slug=current_workspace.slug, pipeline_code="patient-pipeline").runs.items):
+        current_run.log_info(f"Still waiting... checking again in {POLL_INTERVAL}s")
+        sleep(POLL_INTERVAL)
+    current_run.log_info("No running pipeline, proceeding...")
+
+if __name__ == "__main__":
+    patient_pipeline()
+```
 ## Managing Pipelines
 ```python
   from openhexa.sdk.client import openhexa
