@@ -256,7 +256,7 @@ POLL_INTERVAL = 10
 def patient_pipeline():
     """A simple patient pipeline that waits for other runs to complete."""
     current_run.log_info("Started waiting for my turn")
-    while any(run.status == PipelineRunStatus.running for run in openhexa.pipeline(workspace_slug=current_workspace.slug, pipeline_code="patient-pipeline").runs.items):
+    while len([run for run in openhexa.pipeline(workspace_slug=current_workspace.slug, pipeline_code="patient-pipeline").runs.items if run.status == PipelineRunStatus.running]) > 1:
         current_run.log_info(f"Still waiting... checking again in {POLL_INTERVAL}s")
         sleep(POLL_INTERVAL)
     current_run.log_info("No running pipeline, proceeding...")
