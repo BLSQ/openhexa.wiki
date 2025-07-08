@@ -512,7 +512,9 @@ iaso.get_forms(org_units=[781], projects=[149])
 You can as well provide additional parameters to the method to filter on desired values as key value arguments. 
 You can have an overview on the arguments you can filter on API documentation of IASO.
 
-# OpenHEXA Toolbox - OpenHEXA Client
+# OpenHEXA Toolbox - OpenHEXA Client (no longer maintained)
+
+_⚠️ We now recommend using the [SDK OpenHexa Client](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK#using-the-openhexa-client) instead. It contains plenty of (typed) methods and can be semi-automatically extended by the OpenHexa team. The toolbox client will not be maintained/extended in the future_
 
 The OpenHEXA class is part of the OpenHexa toolbox, designed for interacting with the OpenHexa platform's API. 
 The OpenHEXAClient module enables users to interact with the OpenHEXA backend using GraphQL syntax. 
