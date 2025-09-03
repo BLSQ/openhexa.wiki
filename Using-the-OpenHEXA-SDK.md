@@ -10,6 +10,7 @@ If you only want to use it in Jupyter notebooks, you don't have to install anyth
 
 If you want to run OpenHEXA pipelines locally, please refer to the [Writing OpenHEXA pipelines](https://github.com/BLSQ/openhexa/wiki/Writing-OpenHEXA-pipelines) guide for installation instructions.
 
+
 # Reading and writing files
 
 In your notebook and pipeline environment, two directories are exposed:
@@ -339,6 +340,19 @@ if __name__ == "__main__":
       new_dataset = create_response.dataset
       print(f"Created dataset: {new_dataset.name} (slug: {new_dataset.slug})")
 ```
+  ## Managing Workspace Configuration
+  You can get and manage workspace configuration dictionary to set and use workspace wide properties.
+  Here is an example of a property `SNT_PIPELINE_COUNT` that was configured for the workspace.
+  ```python
+  from openhexa.sdk import workspace
+
+  # configuration is a JSON dictionary that can be manipulated as one
+  config = workspace.configuration
+  if "SNT_PIPELINE_COUNT" in config:
+      print(config.get("SNT_PIPELINE_COUNT"))
+      # To update the property 
+      config["SNT_PIPELINE_COUNT"] = 10
+      workspace.configuration = config
 
 ## Managing Workspaces and Members
 
