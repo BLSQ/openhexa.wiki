@@ -174,7 +174,7 @@ As of now, the workspace settings section allows users to :
 
 This sections is limited to users with admin privileges within the workspace.
 
-## Generql settings
+## General settings
 In the general settings tab you can set some workspace proeprties
 ### Custom docker image
 You can set custom docker image that will be used to run pipelines and jupyer notebook. This is useful for exmaple when you are using R specific code you could use for example one of provided OpenHexa images `blsq/openhexa-blsq-r-environement:latest`.
