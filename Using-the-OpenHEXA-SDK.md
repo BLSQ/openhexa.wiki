@@ -353,7 +353,7 @@ if __name__ == "__main__":
       # To update the property 
       config["SNT_PIPELINE_COUNT"] = 10
       workspace.configuration = config
-
+```
 ## Managing Workspaces and Members
 
 ```python
