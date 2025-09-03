@@ -167,11 +167,20 @@ https://github.com/BLSQ/openhexa/assets/690667/464a8907-3902-4293-8cc9-c369ef9d6
 # Workspace settings
 
 As of now, the workspace settings section allows users to :
-
+- Manage custom docker image
+- Create and manage custom properties
 - Invite and manager users
 - Regenerate the workspace database password
 
 This sections is limited to users with admin privileges within the workspace.
+
+## Generql settings
+In the general settings tab you can set some workspace proeprties
+### Custom docker image
+You can set custom docker image that will be used to run pipelines and jupyer notebook. This is useful for exmaple when you are using R specific code you could use for example one of provided OpenHexa images `blsq/openhexa-blsq-r-environement:latest`.
+### Workspace configuration
+You can set workspace configuration properties that you can reuse later on in piepline or in jupyter using 
+OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK)
 
 ## Inviting and managing users
 
