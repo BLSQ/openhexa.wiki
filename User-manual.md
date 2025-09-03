@@ -179,16 +179,16 @@ In the general settings tab you can set some workspace proeprties
 ### Custom docker image
 You can set custom docker image that will be used to run pipelines and jupyer notebook. This is useful for exmaple when you are using R specific code you could use for example one of provided OpenHexa images `blsq/openhexa-blsq-r-environement:latest`.
 ### Workspace configuration
-You can set workspace configuration properties that you can reuse later on in piepline or in jupyter using 
-OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK)
+![alt](url)
+You can set workspace configuration properties that you can reuse later on in pipelines or in jupyter-notebook using 
+<img width="1782" height="769" alt="Screenshot 2025-09-03 at 10 31 09" src="https://github.com/user-attachments/assets/142f36a0-3b68-4987-b916-80e3276d2202" />
+[OpenHEXA SDK](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-SDK)
 
 ## Inviting and managing users
 
 Inviting users is a straightforward process: click on "Invite Member", enter the invitee email address and chose its privilege level within the workspace (see below for more details about workspace privileges).
 
 As long as you are a workspace admin, you can also easily change the privilege level of another member, or remove a member from the workspace.
-
-https://github.com/BLSQ/openhexa/assets/690667/ceda5d1e-52a1-44ae-82e2-614fac4fca5d
 
 ## Roles and permissions
 
