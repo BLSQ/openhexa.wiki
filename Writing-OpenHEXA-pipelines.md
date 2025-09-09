@@ -904,6 +904,7 @@ When running the pipeline using the web interface, you can now select the Postgr
 ![connection parameter](https://github.com/BLSQ/openhexa/assets/690667/6ee83fb9-08a5-4ac2-a7cb-ec981d3b0fc3)
 
 ## Using parameters with widget and connection fields
+
 Widget field improves user experience to configure pipeline parameter with an external source. We offer list of available widgets as enumeration optons. Currently OpenHexa supports :
 
 - `DHIS2Widget`: `ORG_UNITS`, `ORG_UNIT_GROUPS`, `ORG_UNIT_LEVELS`, `DATASETS`, `DATA_ELEMENTS`,`DATA_ELEMENT_GROUPS`, `INDICATORS`, `INDICATOR_GROUPS`
@@ -950,6 +951,26 @@ def my_pipeline(my_dataset):
 ```
 
 Please refer to [OpenHEXA SDK documentation](https://github.com/blsq/openhexa/wiki/Using-the-OpenHEXA-SDK#working-with-datasets) for more information on how to use datasets.
+
+## Using file parameters
+
+The file parameter allows users to select a file from the workspace or upload a file as an input parameter of a pipeline.
+
+```python
+from openhexa.sdk import File, current_run, parameter, pipeline
+
+@pipeline("file-browser-example")
+@parameter("file_path", name="File Path", type=File, required=True)
+def file_browser_example(file_path):
+    current_run.log_info(file_path)
+    current_run.log_info(file_path.key)
+    current_run.log_info(file_path.name)
+    current_run.log_info(file_path.path)
+
+
+if __name__ == "__main__":
+    file_browser_example()
+```
 
 ## Listing and deleting pipelines
 
