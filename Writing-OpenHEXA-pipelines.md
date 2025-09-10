@@ -721,6 +721,7 @@ The `@parameter` decorator also requires the `type` keyword argument, which shou
 - A basic Python scalar type (`int`, `float`, `str` or `bool`)
 - an OpenHEXA connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
 - an OpenHEXA dataset type (`Dataset`)
+- an OpenHEXA file type (`File`)
 
 The following keyword arguments are optional:
 - `name`: A human-readable name to be used for the form label in the web interface
