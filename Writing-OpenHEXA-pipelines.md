@@ -961,13 +961,19 @@ The file parameter allows users to select a file from the workspace or upload a 
 from openhexa.sdk import File, current_run, parameter, pipeline
 
 @pipeline("file-browser-example")
-@parameter("file_path", name="File Path", type=File, required=True)
-def file_browser_example(file_path):
-    current_run.log_info(file_path)
-    current_run.log_info(file_path.key)
-    current_run.log_info(file_path.name)
-    current_run.log_info(file_path.path)
+@parameter("input_file", name="Select a file", type=File, required=True)
+def file_browser_widget(input_file):
+    current_run.log_info(input_file)
+    current_run.log_info(input_file.name)
+    current_run.log_info(input_file.path)
 
+    try:
+        current_run.log_info(f"Reading file {input_file.path}")
+        df = pd.read_csv(input_file.path)
+        current_run.log_info("First few rows of the CSV file:")
+        current_run.log_info(df.head().to_string())
+    except Exception as e:
+        current_run.log_info(f"Error reading CSV file: {str(e)}")
 
 if __name__ == "__main__":
     file_browser_example()
