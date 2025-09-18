@@ -178,6 +178,8 @@ This sections is limited to users with admin privileges within the workspace.
 In the general settings tab you can set some workspace proeprties
 ### Custom docker image
 You can set custom docker image that will be used to run pipelines and jupyer notebook. This is useful for exmaple when you are using R specific code you could use for example one of provided OpenHexa images `blsq/openhexa-blsq-r-environement:latest`.
+
+For detailed information on how to create and customize your own Docker images for OpenHEXA workspaces, including examples and step-by-step instructions, see the [Custom Workspace Images repository](https://github.com/BLSQ/custom-workspace-images).
 ### Workspace configuration
 ![Workspace Settings](https://github.com/user-attachments/assets/142f36a0-3b68-4987-b916-80e3276d2202)
 You can set workspace configuration properties that you can reuse later on in pipelines or in jupyter-notebook using 
