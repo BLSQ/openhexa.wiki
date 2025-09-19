@@ -109,3 +109,6 @@ You can find the workspace slug in the OpenHEXA web interface on the pipelines p
 
 ### How do I get the pipeline slug?
 You can find the pipeline slug in the OpenHEXA web interface on each pipeline page.
+
+### I'm getting SSL errors when trying to add a workspace.
+You can [disable SSL verification](#configuration) if needed to interact with the server.
