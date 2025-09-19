@@ -30,6 +30,13 @@ openhexa workspaces --help
 openhexa pipelines init --help
 ```
 
+In case you are presented with SSL verification errors, you can disable SSL verification (activated by default) with the following setting:
+
+```bash
+export HEXA_VERIFY_SSL=false
+```
+
+Note that you should use this only when really necessary to interact with local installations of OpenHEXA. It may be required for example when we're lacking the full chain in the SSL certificate.
 
 ## Managing workspaces
 The CLI needs to be configured with the workspaces you want to interact with. You can add, remove and list workspaces using the `openhexa workspaces` command.
