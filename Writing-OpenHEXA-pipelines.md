@@ -371,7 +371,7 @@ Here is an example of a pipeline configured to time out after 12 hours:
 from openhexa.sdk import current_run, pipeline
 
 
-@pipeline("timeout-example", timeout=12 * 60 * 60)
+@pipeline("timeout-example", timeout=43200) # 12 * 60 * 60
 def timeout_example():
     a_task()
 
