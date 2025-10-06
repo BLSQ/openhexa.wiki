@@ -64,8 +64,17 @@ You can list the pipelines in the active workspace using the `openhexa pipelines
 ### Creating a pipeline
 You can create a pipeline using the `openhexa pipelines init <pipeline-name>` command. This will create a new directory with the pipeline name and a `pipeline.py` file. You can then edit this file to define your pipeline. You can then run the pipeline using the `openhexa pipelines run <pipeline-name>` command.
 
-The recommended approach is to have a pipeline per git repository. This allows you to version control your pipeline and share it with others. At the creation of the pipeline, the CLI will ask you if you want to create a github workflow to push your pipeline to OpenHEXA automatically based on a git tag, a push to 
+The recommended approach is to have a pipeline per git repository. This allows you to version control your pipeline and share it with others. At the creation of the pipeline, the CLI will ask you if you want to create a github workflow to push your pipeline to OpenHEXA automatically based on a git tag, a push to
 `main` or a manual action via the GitHub UI.
+
+When pushing a pipeline, you can optionally specify:
+- **Functional type** using `-ft` or `--functional-type`: Categorize your pipeline as `extraction`, `transformation`, `loading`, or `computation`
+- **Tags** using `-t` or `--tag`: Add multiple tags to organize and filter pipelines (can be used multiple times)
+
+Example:
+```bash
+openhexa pipelines push ./my-pipeline -ft extraction -t data-quality -t covid19
+```
 
 
 ### Running a pipeline
@@ -92,6 +101,15 @@ openhexa pipelines run <pipeline-path> --image <image-name>
 
 ### Updating a pipeline
 You can update a pipeline using the `openhexa pipelines push <pipeline-path>` command. This will update the pipeline in the OpenHEXA API with the new pipeline definition.
+
+The `push` command supports several options:
+- `-c, --code`: Specify the pipeline code to update
+- `-n, --name`: Set the version name
+- `-d, --description`: Add a version description
+- `-l, --link`: Provide a link to the version commit
+- `-ft, --functional-type`: Set the functional type (`extraction`, `transformation`, `loading`, or `computation`)
+- `-t, --tag`: Add tags (can be used multiple times for multiple tags)
+- `--yes`: Skip confirmation prompts (useful for CI/CD)
 
 ### Download a pipeline
 You can download a pipeline using the `openhexa pipelines download <pipeline-slug> <path>` command. This will download the pipeline to the `path` given. If the path is not empty, the CLI will ask you if you want to overwrite the existing files.
