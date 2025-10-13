@@ -979,6 +979,14 @@ if __name__ == "__main__":
     file_browser_example()
 ```
 
+The creator of the pipeline can also optionally restrict the file selection to a specific folder by using the `directory` argument. An example:
+
+```python
+@parameter("input_file_restricted", name="Select a file (restricted)", type=File, directory="my-folder")
+```
+
+In this case both the browsing as well as searching will be restricted to folder `my-folder`. A nested folder can also be specified here. In case the folder does not exist, the `directory` parameter will be ignored and the user can freely select and search files.
+
 ## Listing and deleting pipelines
 
 To help you manage your workspace pipelines, the CLI provides two useful commands:
