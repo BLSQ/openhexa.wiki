@@ -217,6 +217,60 @@ version.add_file(StringIO(df.to_csv(index=False)), filename="people.csv")
 Datasets can also be provided as parameters to a pipeline, and can be used to store the output of a pipeline. For more information, see the [Writing OpenHEXA pipelines](https://github.com/blsq/openhexa/wiki/Writing-OpenHEXA-pipelines) guide.
 
 
+# Working with webapps
+
+Webapps are web applications linked to your workspace. You can retrieve webapp information programmatically using the OpenHEXA SDK.
+
+The `workspace` helper provides a method to get webapp information by its slug identifier:
+
+```python
+from openhexa.sdk import workspace
+
+# Get a webapp by its slug
+webapp = workspace.get_webapp("my-dashboard")
+
+# Access webapp properties
+print(f"Name: {webapp.name}")
+print(f"URL: {webapp.url}")
+print(f"Description: {webapp.description}")
+print(f"Icon: {webapp.icon}")
+print(f"Is Favorite: {webapp.is_favorite}")
+
+# Access creator information
+print(f"Created by: {webapp.created_by.display_name}")
+print(f"Creator email: {webapp.created_by.email}")
+
+# Access workspace information
+print(f"Workspace: {webapp.workspace.name}")
+
+# Check permissions
+if webapp.permissions.update:
+    print("You can update this webapp")
+if webapp.permissions.delete:
+    print("You can delete this webapp")
+```
+
+If you need more control or want to use the GraphQL client directly, you can also use the `OpenHexaClient`:
+
+```python
+from openhexa.sdk import OpenHexaClient
+
+client = OpenHexaClient()
+webapp = client.get_webapp_by_slug(
+    workspace_slug="my-workspace",
+    webapp_slug="my-dashboard"
+)
+
+if webapp:
+    print(f"Found webapp: {webapp.name}")
+    print(f"URL: {webapp.url}")
+else:
+    print("Webapp not found")
+```
+
+The webapp slug can be found in the webapp's detail page in the OpenHEXA interface.
+
+
 # Using the OpenHEXA Client
 
 The OpenHEXA SDK provides a client interface that allows you to programmatically interact with the OpenHEXA platform to manage workspaces, pipelines, datasets, and other resources.
