@@ -3,7 +3,7 @@ repository:
 
 - [BLSQ/openhexa-app](https://github.com/BLSQ/openhexa-app): the
   **App component** (Django app for business logic & API)
-- [BLSQ/openhexa-frontend](https://github.com/BLSQ/openhexa-frontend): the
+- [BLSQ/openhexa-frontend](https://github.com/BLSQ/openhexa-app/frontend): the
   **Frontend component**, a React/NextJS application
 - [BLSQ/openhexa-notebooks](https://github.com/BLSQ/openhexa-notebooks): the
   **Notebooks component**, a customized [JupyterHub](https://jupyter.org/hub)
