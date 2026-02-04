@@ -59,8 +59,10 @@ pip install --upgrade openhexa.sdk
 
 For more information, please read the dedicated manual page on the [OpenHEXA CLI](https://github.com/BLSQ/openhexa/wiki/Using-the-OpenHEXA-CLI).
 
-💡 New OpenHEXA SDK versions are released on a regular basis. Don't forget to update your local installations with 
+> 💡 New OpenHEXA SDK versions are released on a regular basis. Don't forget to update your local installations with 
 `pip install --upgrade` from times to times!
+
+> 💡 If you are running OpenHEXA locally, you have to set up the url before creating pipelines: `openhexa config set_url http://localhost:8000`
 
 Now that the SDK is installed withing your virtual environment you can use the `openhexa` CLI utility to interact with the OpenHEXA platform.
 
