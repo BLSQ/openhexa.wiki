@@ -724,6 +724,8 @@ The `@parameter` decorator also requires the `type` keyword argument, which shou
 - an OpenHEXA connection type (`DHIS2Connection`, `PostgreSQLConnection`, `IASOConnection`...)
 - an OpenHEXA dataset type (`Dataset`)
 - an OpenHEXA file type (`File`)
+- an OpenHEXA secret type (`Secret`) for sensitive values such as tokens or passwords
+
 
 The following keyword arguments are optional:
 - `name`: A human-readable name to be used for the form label in the web interface
@@ -988,6 +990,29 @@ The creator of the pipeline can also optionally restrict the file selection to a
 ```
 
 In this case both the browsing as well as searching will be restricted to folder `my-folder`. A nested folder can also be specified here. In case the folder does not exist, the `directory` parameter will be ignored and the user can freely select and search files.
+
+## Using secret parameters
+
+The `Secret` parameter type is used for sensitive values such as API tokens, passwords or other credentials that should not be displayed in clear text. When a parameter is declared with `type=Secret`, the value is hidden in the OpenHEXA web interface (the input is masked and the value is not shown in pipeline run summaries).
+
+At runtime, the pipeline function receives the value as a plain `str`, so you can use it like any other string.
+
+```python
+from openhexa.sdk import current_run, parameter, pipeline
+from openhexa.sdk.pipelines.parameter import Secret
+
+@pipeline("secret-example")
+@parameter("iaso_token", name="IASO token", type=Secret, required=True)
+def secret_example(iaso_token):
+    current_run.log_info("Calling the external API with the provided token...")
+    # use `iaso_token` as a regular string, e.g. in an Authorization header
+    # ...
+
+if __name__ == "__main__":
+    secret_example()
+```
+
+Note that the `Secret` parameter type does not support the `multiple` and `choices` arguments, and empty values are rejected.
 
 ## Listing and deleting pipelines
 
